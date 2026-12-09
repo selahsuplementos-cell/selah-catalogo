@@ -18,7 +18,7 @@ img{display:block;max-width:100%}
 a{color:var(--aq)}
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
 /* header */
-header{position:sticky;top:0;z-index:40;background:rgba(10,13,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header{position:sticky;top:32px;z-index:40;background:rgba(10,13,15,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .hd{display:flex;align-items:center;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx)}
 .brand img{height:42px;width:auto}
@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(10,13,15,.92);backdrop-f
 .badge{background:#04110f;color:var(--aq);border-radius:999px;font-size:11px;padding:1px 7px;font-weight:800}
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}
-.hero img{width:100%;height:min(56vw,560px);object-fit:cover;object-position:center}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:1672/941;max-height:88vh;object-fit:cover;object-position:50% 0%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,15,.0) 40%,rgba(10,13,15,.65) 100%),linear-gradient(0deg,var(--bk) 0%,transparent 30%)}
 .hero .cta{position:absolute;right:max(20px,calc((100vw - 1280px)/2 + 20px));bottom:40px;z-index:2;max-width:400px;background:rgba(10,13,15,.82);border:1px solid var(--aq);border-radius:20px;padding:22px}
 .cta h2{font-size:20px;font-weight:900;font-style:italic;text-transform:uppercase;line-height:1.15}
@@ -239,7 +239,7 @@ footer{border-top:1px solid var(--ln);margin-top:50px;padding:36px 0 110px;color
  .qty{justify-content:space-between}
  .qty input{flex:1}
  .fg,.perks{grid-template-columns:1fr}
- .hero img{height:62vw}
+ .hero img{height:auto;max-height:none}
  .fab{display:block}
  .filters{position:static}
  .fl2 select{flex:1;min-width:0}
@@ -255,6 +255,14 @@ footer{border-top:1px solid var(--ln);margin-top:50px;padding:36px 0 110px;color
 .tsel{width:100%;margin:0 0 8px;height:38px;border-radius:10px;background:var(--bk);color:var(--tx);border:1px solid var(--ln);padding:0 10px;font-weight:600}
 
 .strip{background:linear-gradient(90deg,#0f3d39,#2cc5b6 50%,#0f3d39);color:#04110f;font-weight:800;font-size:12.5px;text-align:center;padding:7px 12px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+#strip{position:sticky;top:0;z-index:41;height:32px;padding:0 10px;flex-wrap:nowrap;overflow:hidden;gap:8px}
+#strip .mq{flex:1;min-width:0;overflow:hidden;white-space:nowrap;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+#strip .mqi{display:inline-flex;animation:mqm 22s linear infinite}
+#strip .mqi span{padding-right:80px}
+#strip:hover .mqi{animation-play-state:paused}
+@keyframes mqm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#strip .mqi{animation-duration:60s}}
+#strip button{flex:none;white-space:nowrap}
 .strip button{background:#04110f;color:#2cc5b6;border-radius:999px;padding:3px 10px;font-weight:800;font-size:12px}
 .pm{width:min(460px,100%);text-align:center;padding:0 0 18px;overflow:auto;max-height:94vh}
 #pmc.two .ph2{aspect-ratio:auto;height:150px}#pmc.two .ph2 img{max-height:136px}#pmc.two h3{font-size:19px}#pmc.two .pp{font-size:24px;margin:6px 0 0}#pmc.two .kick2{margin-top:12px}
@@ -283,7 +291,7 @@ footer{border-top:1px solid var(--ln);margin-top:50px;padding:36px 0 110px;color
 </style>
 </head>
 <body>
-<div class="strip" id="strip"><span>🚚 Envío a todo el país: $15.000 · llega en 2 a 5 días hábiles · GRATIS en compras desde $350.000</span><button id="stripD" style="display:none;background:#ffc861;color:#1a1200">⚡ Promo del día</button><button id="stripP" style="display:none">🔥 Campaña de la semana</button></div>
+<div class="strip" id="strip"><div class="mq"><div class="mqi"><span>🚚 Envío a todo el país: $15.000 · llega en 2 a 5 días hábiles · GRATIS en compras desde $350.000</span><span>🚚 Envío a todo el país: $15.000 · llega en 2 a 5 días hábiles · GRATIS en compras desde $350.000</span></div></div><button id="stripD" style="display:none;background:#ffc861;color:#1a1200">⚡ Promo del día</button><button id="stripP" style="display:none">🔥 Campaña de la semana</button></div>
 <header>
  <div class="wrap hd">
   <a class="brand" href="#top"><img src="img/b/mark.png" alt="Selah"><div><b>SELAH</b><small>SUPLEMENTOS</small></div></a>
@@ -574,7 +582,7 @@ const hoyCo=()=>new Date(Date.now()-5*3600e3).toISOString().slice(0,10);
 function diaOn(){const d=PROMO&&PROMO.dia;return !!(d&&d.on&&d.id&&(!d.fecha||d.fecha===hoyCo()))}
 function promoPct(p){if(!p)return 0;const a=Math.max(promoOn()&&PROMO.id===p.id?+PROMO.desc||0:0,diaOn()&&PROMO.dia.id===p.id?+PROMO.dia.desc||0:0);const b=+OFER[p.id]||0;return Math.max(0,Math.min(90,Math.max(a,b)))}
 function ep(p){const d=promoPct(p);return d?Math.round(p.price*(1-d/100)/100)*100:p.price}
-function paintSoc(){$('#ftSoc').innerHTML=socHtml()||'<span>Pronto en redes</span>';$('#ftDom').textContent=SOC.dom||SOC_DEF.dom;$('#strip span').textContent=ENV_TXT}
+function paintSoc(){$('#ftSoc').innerHTML=socHtml()||'<span>Pronto en redes</span>';$('#ftDom').textContent=SOC.dom||SOC_DEF.dom;$$('#strip .mqi span').forEach(x=>x.textContent=ENV_TXT)}
 function pmCard(o,kind){const p=byId[o.id];if(!p||isAg(p))return '';const d=promoPct(p);const img=o.img||p.imgs[0]||'img/b/hero.webp';
  let hs='';if(kind==='dia'){const now=new Date(Date.now()-5*3600e3);const h=23-now.getUTCHours(),m=59-now.getUTCMinutes();hs=`⏰ Termina hoy a medianoche · quedan ${h} h ${m} min`}else if(o.hasta){hs='Válida hasta el '+new Date(o.hasta+'T12:00:00').toLocaleDateString('es-CO',{day:'numeric',month:'long'})+' o hasta agotar existencias'}
  return `<div class="pmk ${kind}"><div class="ph2"><img src="${esc(img)}" alt="">${d?`<span class="badge2" ${kind==='dia'?'style="background:#ffc861;color:#1a1200"':''}>−${d}%</span>`:''}</div>
