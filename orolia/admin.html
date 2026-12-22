@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/icono.png">
+<title>Orolia · Administrador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--esp:#3B2A20;--ter:#A65E3A;--are:#E9DCC9;--cre:#F7F1E8;--dor:#C9A14A;--sua:#6B5647}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Jost",system-ui,sans-serif;font-weight:300;background:var(--cre);color:var(--esp);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.1}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 20px;background:var(--esp);color:var(--cre)}
+header h1{font-size:28px;letter-spacing:6px}header small{color:var(--dor);letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:500;font-size:14px;padding:11px 18px;min-height:44px;border-radius:999px;border:1px solid var(--esp);background:var(--esp);color:var(--cre);cursor:pointer;text-decoration:none}
+.btn.line{background:transparent;color:var(--esp)}.btn.wa{background:#1F9E52;border-color:#1F9E52;color:#fff}.btn.sm{padding:6px 12px;min-height:36px;font-size:13px}
+.btn.gold{background:var(--dor);border-color:var(--dor);color:var(--esp)}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(59,42,32,.2);background:#fff;color:var(--esp)}
+textarea{min-height:110px;resize:vertical}
+label{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500;display:block;margin-bottom:6px}
+.card{background:#fff;border-radius:18px;padding:22px;border:1px solid rgba(59,42,32,.08)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tabs button{font:inherit;font-weight:500;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--esp);background:transparent;color:var(--esp);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--esp);color:var(--cre)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.full{grid-column:1/-1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.stat{background:var(--are);border-radius:14px;padding:14px 16px}.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;line-height:1}
+.stat span{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border-radius:14px;padding:14px 16px;border:1px solid rgba(59,42,32,.08)}
+.item h3{font-size:22px}.item p{font-size:14px;color:var(--sua)}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--are)}.pill.on{background:#DCEFE2;color:#1B5E36}.pill.off{background:#F3DCD2;color:#7A2E14}
+.msg{margin-top:10px;font-size:14px;color:var(--ter);min-height:20px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(59,42,32,.1);vertical-align:top}
+th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+#login{max-width:420px;margin:70px auto}
+.fuente{margin-top:14px;padding:16px;border-radius:14px;background:var(--cre);border:1px solid rgba(59,42,32,.1)}
+.radio{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;margin:0;padding:8px 14px;border:1px solid rgba(59,42,32,.2);border-radius:999px;background:#fff;cursor:pointer}
+.radio input{width:18px;height:18px;accent-color:var(--esp)}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.lbl{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:500}
+.item.done{opacity:.55}.item.done h3::after{content:" ✓ enviado";font-family:Jost;font-size:13px;color:#1B5E36}
+.imgwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px;align-items:start}
+#im-canvas{width:100%;height:auto;border-radius:16px;box-shadow:0 24px 50px -30px rgba(59,42,32,.6);background:#fff}
+@media(max-width:860px){.imgwrap{grid-template-columns:1fr}}
+.hide{display:none!important}
+.hint{font-size:13px;color:var(--sua);margin-top:6px}
+.ck{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:14.5px;margin:0}
+.ck input{width:18px;height:18px}
+@media(max-width:700px){.grid,.stats{grid-template-columns:1fr 1fr}.grid>*{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header><div><h1>OROLIA</h1><small>Administrador de promos y clientas</small></div><div class="row"><a class="btn line sm" href="/" style="color:var(--cre);border-color:var(--cre)">Ver página</a><button class="btn gold sm hide" id="salir">Salir</button></div></header>
+
+<div class="wrap">
+  <form id="login" class="card hide">
+    <h2 style="font-size:32px">Entrar</h2>
+    <p class="hint">Ingresa con tu usuario y tu clave de administradora.</p>
+    <div style="margin-top:16px"><label for="usuario">Usuario</label><input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+    <div style="margin-top:12px"><label for="pin">Clave</label><input id="pin" type="password" autocomplete="current-password"></div>
+    <button class="btn" style="margin-top:16px;width:100%" type="submit">Entrar</button>
+    <p class="msg" id="login-msg"></p>
+  </form>
+
+  <main id="app" class="hide">
+    <div class="stats">
+      <div class="stat"><b id="s-club">0</b><span>Club activas</span></div>
+      <div class="stat"><b id="s-res">0</b><span>Reservas</span></div>
+      <div class="stat"><b id="s-promo">0</b><span>Promos activas</span></div>
+      <div class="stat"><b id="s-mail">0</b><span>Con correo</span></div>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn line sm" id="csv-res">Descargar reservas en Excel</button><button class="btn line sm" id="reload">Actualizar</button></div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="t-promos">Promos</button>
+      <button role="tab" aria-selected="false" data-tab="t-enviar">Enviar promo</button>
+      <button role="tab" aria-selected="false" data-tab="t-club">Club Orolia</button>
+      <button role="tab" aria-selected="false" data-tab="t-reservas">Reservas</button>
+      <button role="tab" aria-selected="false" data-tab="t-combos">Combos y bonos</button>
+      <button role="tab" aria-selected="false" data-tab="t-gift">Tarjetas de regalo</button>
+      <button role="tab" aria-selected="false" data-tab="t-img">Mensajes con imagen</button>
+    </div>
+
+    <section id="t-promos">
+      <form class="card" id="promo-form">
+        <h2 style="font-size:28px;margin-bottom:12px" id="pf-title">Nueva promo</h2>
+        <input type="hidden" id="pf-id">
+        <div class="grid">
+          <div class="full"><label for="pf-titulo">Título</label><input id="pf-titulo" placeholder="Ej.: Combo Mirada de diciembre" required></div>
+          <div class="full"><label for="pf-desc">Descripción</label><textarea id="pf-desc" placeholder="Qué incluye, condiciones"></textarea></div>
+          <div><label for="pf-precio">Precio promo</label><input id="pf-precio" placeholder="$150.000"></div>
+          <div><label for="pf-antes">Precio antes (opcional)</label><input id="pf-antes" placeholder="$180.000"></div>
+          <div><label for="pf-etiqueta">Etiqueta (opcional)</label><input id="pf-etiqueta" placeholder="Solo diciembre"></div>
+          <div><label for="pf-vig">Válida hasta</label><input id="pf-vig" type="date"></div>
+          <div class="full row"><label class="ck" style="font-size:15px"><input type="checkbox" id="pf-activa" checked style="width:20px;height:20px"> Publicar en la página</label></div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar promo</button><button class="btn line" type="button" id="pf-clear">Limpiar</button></div>
+        <p class="msg" id="pf-msg"></p>
+      </form>
+      <div class="list" id="promo-list"></div>
+    </section>
+
+    <section id="t-enviar" class="hide">
+      <div class="card">
+        <h2 style="font-size:28px">Enviar una promo</h2>
+        <div class="fuente">
+          <div class="lbl" style="margin-bottom:8px">¿A quién se la envías?</div>
+          <div class="row">
+            <label class="radio"><input type="radio" name="fuente" value="club" checked> Club Orolia</label>
+            <label class="radio"><input type="radio" name="fuente" value="excel"> Lista desde Excel</label>
+          </div>
+          <div id="excel-box" class="hide" style="margin-top:12px">
+            <div class="row">
+              <label class="btn line sm" for="xl-file" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Subir Excel (.xlsx o .csv)</label>
+              <input type="file" id="xl-file" accept=".xlsx,.csv" class="visually-hidden">
+              <button class="btn line sm" id="xl-plantilla" type="button">Descargar plantilla</button>
+              <span class="hint" id="xl-msg"></span>
+            </div>
+            <p class="hint">El Excel debe tener columnas <b>Nombre</b>, <b>WhatsApp</b> (o Celular) y <b>Correo</b>. También sirve el Excel del Club que descargas aquí. Envía promociones solo a personas que te autorizaron (Ley 1581).</p>
+          </div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="full"><label for="en-promo">Usar promo (opcional)</label><select id="en-promo"><option value="">Escribir mensaje libre</option></select></div>
+          <div class="full"><label for="en-asunto">Asunto del correo</label><input id="en-asunto" placeholder="Tu promo de diciembre en Orolia ✨"></div>
+          <div class="full"><label for="en-texto">Mensaje</label><textarea id="en-texto" placeholder="Hola {nombre}, ..."></textarea><p class="hint">Escribe {nombre} y se reemplaza por el nombre de cada clienta.</p></div>
+        </div>
+        <div class="row" style="margin-top:14px"><a class="btn" id="en-correo" href="#">Abrir correo con todas en copia oculta</a><button class="btn line" id="copy-mails" type="button">Copiar correos</button><span class="hint" id="en-cuenta"></span></div>
+        <p class="hint">Se abre tu aplicación de correo con el mensaje listo y las clientas en copia oculta (CCO), así nadie ve los correos de las demás. Revisa y envía. Gmail permite hasta unos 500 destinatarios al día.</p>
+        <p class="msg" id="en-msg"></p>
+        <h3 style="font-size:24px;margin-top:22px">Por WhatsApp</h3>
+        <p class="hint">WhatsApp no permite envíos masivos automáticos desde un número personal o Business. Toca cada botón: se abre el chat con el mensaje listo para enviar. Para muchas clientas, usa "Copiar números" y crea una lista de difusión en WhatsApp Business (solo llega a quienes tienen tu número guardado).</p>
+        <div class="row" style="margin-top:10px"><button class="btn wa" id="wa-next" type="button">Enviar al siguiente por WhatsApp</button><button class="btn line sm" id="wa-reset" type="button">Reiniciar</button><button class="btn line sm" id="copy-nums" type="button">Copiar números</button><span class="hint" id="copy-msg"></span></div>
+        <p class="hint">Envío en cadena: toca el botón verde, envía el mensaje en WhatsApp, vuelve aquí y tócalo otra vez para la siguiente. Va marcando a quién ya le enviaste.</p>
+        <div class="list" id="wa-list"></div>
+      </div>
+    </section>
+
+    <section id="t-club" class="hide">
+      <div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Club Orolia</h2><button class="btn line sm" id="csv-club">Descargar en Excel</button></div>
+      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Fecha</th><th>Nombre</th><th>WhatsApp</th><th>Correo</th><th>Prefiere</th><th>Cumpleaños</th><th>Estado</th><th></th></tr></thead><tbody id="club-body"></tbody></table></div>
+    </section>
+
+    <section id="t-img" class="hide">
+      <div class="imgwrap">
+        <div class="card">
+          <h2 style="font-size:28px">Mensaje con imagen</h2>
+          <p class="hint">Elige la pieza, completa los datos y envíala. En el celular se abre directo WhatsApp o tu correo con la imagen adjunta.</p>
+          <div class="grid" style="margin-top:14px">
+            <div class="full"><label for="im-tipo">Pieza</label><select id="im-tipo"></select></div>
+            <div class="full"><label for="im-quien">Clienta (opcional)</label><select id="im-quien"><option value="">Escribir datos a mano</option></select></div>
+            <div><label for="im-cel">WhatsApp</label><input id="im-cel" type="tel" placeholder="300 000 0000"></div>
+            <div><label for="im-correo">Correo</label><input id="im-correo" type="email" placeholder="clienta@correo.com"></div>
+          </div>
+          <div class="grid" id="im-campos" style="margin-top:14px"></div>
+          <div class="row" style="margin-top:18px">
+            <button class="btn wa" id="im-wa" type="button">Enviar por WhatsApp</button>
+            <button class="btn" id="im-mail" type="button">Enviar por correo</button>
+            <button class="btn line" id="im-dl" type="button">Descargar imagen</button>
+          </div>
+          <p class="msg" id="im-msg"></p>
+        </div>
+        <div><canvas id="im-canvas" width="1080" height="1350" aria-label="Vista previa de la imagen"></canvas></div>
+      </div>
+    </section>
+
+    <section id="t-combos" class="hide">
+      <form class="card" id="combo-form">
+        <h2 style="font-size:28px;margin-bottom:6px" id="cf-title">Nuevo combo</h2>
+        <p class="hint">El combo sale en la página, se puede marcar en el formulario de reserva y pagar en Wompi con su precio.</p>
+        <input type="hidden" id="cf-id">
+        <div class="grid">
+          <div class="full"><label for="cf-nombre">Nombre del combo</label><input id="cf-nombre" placeholder="Ej.: Combo Novia Radiante"></div>
+          <div class="full"><label for="cf-desc">Qué incluye / condiciones</label><textarea id="cf-desc" placeholder="Lifting + laminado + Hidralips, una sola cita a domicilio"></textarea></div>
+          <div class="full"><label>Servicios que incluye</label><div id="cf-svcs" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div><p class="hint" id="cf-antes">Precio normal: $0</p></div>
+          <div><label for="cf-precio">Precio del combo</label><input id="cf-precio" inputmode="numeric" placeholder="250000"></div>
+          <div><label for="cf-vig">Válido hasta (opcional)</label><input id="cf-vig" type="date"></div>
+          <div class="full row" style="gap:18px"><label class="ck" style="font-size:15px"><input type="checkbox" id="cf-activo" checked style="width:20px;height:20px"> Publicar en la página</label><label class="ck" style="font-size:15px"><input type="checkbox" id="cf-dest" style="width:20px;height:20px"> Mostrar al entrar a la página (ventana de bienvenida)</label></div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar combo</button><button class="btn line" type="button" id="cf-clear">Limpiar</button></div>
+        <p class="msg" id="cf-msg"></p>
+      </form>
+      <div class="list" id="combo-list"></div>
+
+      <form class="card" id="bono-form" style="margin-top:26px">
+        <h2 style="font-size:28px;margin-bottom:6px" id="bf-title">Nuevo bono de descuento</h2>
+        <p class="hint">Es una gift card personalizada con descuento. Puedes publicarla en la página, mostrarla al entrar o enviarla solo a una persona (descarga la imagen o mándala por WhatsApp).</p>
+        <input type="hidden" id="bf-id">
+        <div class="grid">
+          <div class="full"><label for="bf-titulo">Título</label><input id="bf-titulo" placeholder="Ej.: Bono Amor y Amistad / Bono para Mariana"></div>
+          <div><label for="bf-tipo">Tipo de descuento</label><select id="bf-tipo"><option value="pct">Porcentaje (%)</option><option value="valor">Valor fijo ($)</option></select></div>
+          <div><label for="bf-valor">Descuento</label><input id="bf-valor" inputmode="numeric" placeholder="15 (%) o 20000 ($)"></div>
+          <div><label for="bf-codigo">Código (vacío = automático)</label><input id="bf-codigo" placeholder="AMOR15" style="text-transform:uppercase"></div>
+          <div><label for="bf-min">Compra mínima (opcional)</label><input id="bf-min" inputmode="numeric" placeholder="100000"></div>
+          <div><label for="bf-vig">Válido hasta</label><input id="bf-vig" type="date"></div>
+          <div><label for="bf-usos">Usos máximos (0 = sin límite)</label><input id="bf-usos" inputmode="numeric" value="0"></div>
+          <div class="full"><label for="bf-msg">Mensaje en la tarjeta (opcional)</label><input id="bf-msg" maxlength="120" placeholder="Un detalle para consentirte"></div>
+          <div class="full row" style="gap:18px"><label class="ck" style="font-size:15px"><input type="checkbox" id="bf-activo" checked style="width:20px;height:20px"> Activo</label><label class="ck" style="font-size:15px"><input type="checkbox" id="bf-pub" style="width:20px;height:20px"> Publicar en la página</label><label class="ck" style="font-size:15px"><input type="checkbox" id="bf-dest" style="width:20px;height:20px"> Mostrar al entrar a la página</label></div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar bono</button><button class="btn line" type="button" id="bf-clear">Limpiar</button></div>
+        <p class="msg" id="bf-msgout"></p>
+      </form>
+      <div class="list" id="bono-list"></div>
+    </section>
+
+    <section id="t-gift" class="hide">
+      <h2 style="font-size:28px">Tarjetas de regalo</h2>
+      <p class="hint">Las que se compran en la página quedan <b>Activas</b> solas cuando Wompi aprueba el pago. Si vendes una por Nequi, Bancolombia o en efectivo, créala aquí. Cuando una clienta la use, toca "Usar" y escribe el valor del servicio: se descuenta del saldo.</p>
+      <div class="row" style="margin-top:12px"><button class="btn sm" id="gift-nueva">+ Crear tarjeta vendida por fuera</button></div>
+      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Fecha</th><th>Código</th><th>Valor</th><th>Saldo</th><th>De</th><th>Para</th><th>Pago</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody id="gift-body"></tbody></table></div>
+    </section>
+
+    <section id="t-reservas" class="hide">
+      <h2 style="font-size:28px">Reservas</h2>
+      <p class="hint">Los pagos con Wompi se anotan solos cuando la clienta vuelve a la página después de pagar. Los de Nequi, Bancolombia, Bre-B o efectivo regístralos con el botón "+ Pago".</p>
+      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Registro</th><th>Nombre</th><th>Celular</th><th>Servicios</th><th>Fecha cita</th><th>Franja</th><th>Lugar</th><th>Total</th><th>Pagado</th><th>Debe</th><th>Pagos</th><th>Estado</th><th></th></tr></thead><tbody id="res-body"></tbody></table></div>
+    </section>
+  </main>
+</div>
+
+<script src="/mensajes.js"></script>
+<script>
+{
+const API = "/api";
+const SITE = location.host;
+const $ = (id) => document.getElementById(id);
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const ls = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }, del(k){ try { localStorage.removeItem(k); } catch(e){} } };
+let TOKEN = "";
+try { const s = JSON.parse(ls.get("orolia_sesion") || "null"); if (s && s.exp > Date.now()) TOKEN = s.token; else ls.del("orolia_sesion"); } catch(e) {}
+let DATA = { promos: [], club: [], reservas: [], combos: [], bonos: [], giftcards: [] };
+const show = (id) => ["login","app"].forEach((x) => $(x).classList.toggle("hide", x !== id));
+async function call(action, extra) {
+  const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ action, token: TOKEN }, extra || {})) });
+  return r.json();
+}
+const first = (n) => String(n || "").split(" ")[0];
+function waLink(num, text) { let n = String(num || "").replace(/\D/g, ""); if (n.length === 10) n = "57" + n; return "https://wa.me/" + n + "?text=" + encodeURIComponent(text); }
+const activas = () => DATA.club.filter((c) => c.estado === "Activa");
+let IMPORTADAS = [], ENVIADOS = new Set();
+const fuente = () => (document.querySelector('input[name="fuente"]:checked') || {}).value || "club";
+const base = () => fuente() === "excel" ? IMPORTADAS : activas();
+const conCorreo = () => base().filter((c) => String(c.correo || "").includes("@") && c.canal !== "WhatsApp");
+const conWA = () => base().filter((c) => String(c.cel || "").replace(/\D/g, "").length >= 7 && c.canal !== "Correo");
+function promoText(p) {
+  return "Hola {nombre} ✨ En Orolia tenemos una promo para ti:\n\n" + p.titulo + (p.precio ? " por " + p.precio : "") + (p.antes ? " (antes " + p.antes + ")" : "") +
+    (p.descripcion ? "\n" + p.descripcion : "") + (p.vigencia ? "\nVálida hasta " + p.vigencia + "." : "") +
+    "\n\nAgenda respondiendo este mensaje. Atendemos a domicilio los fines de semana con previa cita.";
+}
+async function load() {
+  $("reload").disabled = true;
+  try {
+    const d = await call("admin_datos");
+    if (!d.ok) { logout(); $("login-msg").textContent = "Tu sesión terminó. Ingresa de nuevo."; return; }
+    DATA = d; render(); llenarQuien(); show("app"); $("salir").classList.remove("hide");
+  } catch (e) { show("login"); $("login-msg").textContent = "No se pudo conectar. Intenta de nuevo."; }
+  finally { $("reload").disabled = false; }
+}
+function pesos(n) { n = Number(n) || 0; return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+function renderGift() {
+  const gs = Array.isArray(DATA.giftcards) ? DATA.giftcards : [];
+  $("gift-body").innerHTML = gs.length ? gs.slice().reverse().map((g) => `<tr>
+    <td>${esc(String(g.registro).slice(0,10))}</td><td><b>${esc(g.code)}</b></td><td>${pesos(g.valor)}</td><td><b>${pesos(g.saldo)}</b></td>
+    <td>${esc(g.comprador)}<br><span class="hint">${esc(g.cel)}</span></td><td>${esc(g.para)}${g.mensaje ? `<br><span class="hint">“${esc(g.mensaje)}”</span>` : ""}</td>
+    <td>${esc(g.medio || "")}</td><td>${esc(g.vence)}</td>
+    <td><span class="pill ${g.estado === "Activa" ? "on" : "off"}">${esc(g.estado)}</span></td>
+    <td><div class="row" style="flex-wrap:nowrap">${g.estado === "Activa" ? `<button class="btn line sm" data-gusar="${esc(g.code)}">Usar</button>` : ""}
+      <a class="btn wa sm" target="_blank" rel="noopener" href="${esc(waLink(g.cel, "Hola " + first(g.comprador) + ", te escribe Diana de Orolia. Tu tarjeta de regalo para " + g.para + " por " + pesos(g.valor) + " tiene el código " + g.code + " y es válida hasta " + g.vence + ". ¡Gracias por regalar Orolia!"))}">WhatsApp</a>
+      <button class="btn line sm" data-gestado="${esc(g.code)}" data-nuevo="${g.estado === "Anulada" ? "Activa" : "Anulada"}">${g.estado === "Anulada" ? "Reactivar" : "Anular"}</button></div></td></tr>`).join("")
+    : '<tr><td colspan="10" class="hint">Todavía no hay tarjetas de regalo.</td></tr>';
+}
+
+/* ---------- Combos y bonos ---------- */
+const SVC_P = { "svc-cejas": 30000, "svc-henna": 50000, "svc-lifting": 85000, "svc-laminado": 90000, "svc-combo": 160000, "svc-labios": 100000, "svc-micro": 110000, "svc-cera-bozo": 12000, "svc-cera-menton": 12000, "svc-cera-facial": 30000 };
+const SVC_N = { "svc-cejas": "Diseño de cejas con hilo", "svc-henna": "Cejas con hilo + henna", "svc-lifting": "Lifting de pestañas", "svc-laminado": "Laminado de cejas", "svc-combo": "Combo Mirada Orolia", "svc-labios": "Hidralips", "svc-micro": "Microneedling de cejas", "svc-cera-bozo": "Cera bozo", "svc-cera-menton": "Cera mentón", "svc-cera-facial": "Cera facial completa" };
+$("cf-svcs").innerHTML = Object.keys(SVC_P).map((k) => `<label class="ck"><input type="checkbox" class="cf-svc" value="${k}"> ${SVC_N[k]} · ${pesos(SVC_P[k])}</label>`).join("");
+function cfSel() { return [...document.querySelectorAll(".cf-svc")].filter((c) => c.checked).map((c) => c.value); }
+function cfAntes() { $("cf-antes").textContent = "Precio normal: " + pesos(cfSel().reduce((a, k) => a + SVC_P[k], 0)); }
+document.querySelectorAll(".cf-svc").forEach((c) => c.addEventListener("change", cfAntes));
+function cfClear() { $("combo-form").reset(); $("cf-id").value = ""; $("cf-title").textContent = "Nuevo combo"; cfAntes(); $("cf-msg").textContent = ""; }
+$("cf-clear").addEventListener("click", cfClear);
+$("combo-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const combo = { id: $("cf-id").value, nombre: $("cf-nombre").value, descripcion: $("cf-desc").value, servicios: cfSel(), precio: $("cf-precio").value, vigencia: $("cf-vig").value, activo: $("cf-activo").checked, destacado: $("cf-dest").checked };
+  const r = await call("admin_combo_guardar", { combo });
+  if (r && r.ok) { cfClear(); $("cf-msg").textContent = "Combo guardado. Ya está en la página."; load(); } else $("cf-msg").textContent = (r && r.error) || "No se pudo guardar.";
+});
+function renderCombos() {
+  const cs = DATA.combos || [];
+  $("combo-list").innerHTML = cs.length ? cs.map((c) => `<div class="item"><div><b>${esc(c.nombre)}</b> · ${pesos(c.precio)} ${c.antes > c.precio ? `<s class="hint">${pesos(c.antes)}</s>` : ""}<br>
+    <span class="hint">${(c.servicios || []).map((k) => SVC_N[k] || k).join(" + ")}${c.vigencia ? " · hasta " + esc(c.vigencia) : ""}</span><br>
+    <span class="pill ${c.activo ? "on" : "off"}">${c.activo ? "En la página" : "Oculto"}</span> ${c.destacado ? '<span class="pill on">Bienvenida</span>' : ""}</div>
+    <div class="row"><button class="btn line sm" data-cedit="${esc(c.id)}">Editar</button><button class="btn line sm" data-cdel="${esc(c.id)}">Borrar</button></div></div>`).join("")
+    : '<p class="hint">Todavía no hay combos.</p>';
+}
+$("combo-list").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-cedit]"), del = e.target.closest("[data-cdel]");
+  if (ed) { const c = DATA.combos.find((x) => x.id === ed.dataset.cedit); if (!c) return;
+    $("cf-id").value = c.id; $("cf-nombre").value = c.nombre; $("cf-desc").value = c.descripcion || ""; $("cf-precio").value = c.precio; $("cf-vig").value = c.vigencia || "";
+    $("cf-activo").checked = !!c.activo; $("cf-dest").checked = !!c.destacado; document.querySelectorAll(".cf-svc").forEach((x) => x.checked = (c.servicios || []).includes(x.value));
+    $("cf-title").textContent = "Editar combo"; cfAntes(); $("combo-form").scrollIntoView({ behavior: "smooth" }); }
+  if (del && confirm("¿Borrar este combo?")) { await call("admin_combo_borrar", { id: del.dataset.cdel }); load(); }
+});
+function bfClear() { $("bono-form").reset(); $("bf-id").value = ""; $("bf-usos").value = "0"; $("bf-title").textContent = "Nuevo bono de descuento"; $("bf-msgout").textContent = ""; }
+$("bf-clear").addEventListener("click", bfClear);
+$("bono-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const bono = { id: $("bf-id").value, titulo: $("bf-titulo").value, tipo: $("bf-tipo").value, valor: $("bf-valor").value, codigo: $("bf-codigo").value, minimo: $("bf-min").value,
+    vigencia: $("bf-vig").value, usosMax: $("bf-usos").value, mensaje: $("bf-msg").value, activo: $("bf-activo").checked, publico: $("bf-pub").checked, destacado: $("bf-dest").checked };
+  const r = await call("admin_bono_guardar", { bono });
+  if (r && r.ok) { bfClear(); $("bf-msgout").textContent = "Bono guardado con el código " + r.codigo + "."; load(); } else $("bf-msgout").textContent = (r && r.error) || "No se pudo guardar.";
+});
+const offTxt = (b) => b.tipo === "pct" ? b.valor + " % OFF" : pesos(b.valor) + " OFF";
+function renderBonos() {
+  const bs = DATA.bonos || [];
+  $("bono-list").innerHTML = bs.length ? bs.map((b) => `<div class="item"><div><b>${esc(b.titulo)}</b> · ${offTxt(b)} · código <b>${esc(b.codigo)}</b><br>
+    <span class="hint">${b.minimo ? "Desde " + pesos(b.minimo) + " · " : ""}${b.vigencia ? "hasta " + esc(b.vigencia) + " · " : ""}usado ${b.usos || 0}${b.usosMax ? " de " + b.usosMax : ""} veces</span><br>
+    <span class="pill ${b.activo ? "on" : "off"}">${b.activo ? "Activo" : "Inactivo"}</span> ${b.publico ? '<span class="pill on">En la página</span>' : '<span class="pill off">Privado</span>'} ${b.destacado ? '<span class="pill on">Bienvenida</span>' : ""}</div>
+    <div class="row"><button class="btn sm" data-bimg="${esc(b.id)}">Descargar tarjeta</button>
+    <a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("🎁 " + b.titulo + ": " + offTxt(b) + " en Orolia (cejas, pestañas y labios a domicilio). Usa el código " + b.codigo + " al reservar en " + SITE + (b.vigencia ? ". Válido hasta " + b.vigencia : "") + ".")}">WhatsApp</a>
+    <button class="btn line sm" data-bedit="${esc(b.id)}">Editar</button><button class="btn line sm" data-bdel="${esc(b.id)}">Borrar</button></div></div>`).join("")
+    : '<p class="hint">Todavía no hay bonos.</p>';
+}
+function bonoImagen(b) {
+  const img = new Image();
+  img.onload = async () => {
+    await window.OroliaMensajes.fonts();
+    const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const x = c.getContext("2d");
+    x.drawImage(img, 0, 0); x.fillStyle = "#3B2A20"; x.textAlign = "center";
+    x.font = '600 96px "Cormorant Garamond", Georgia, serif'; try { x.letterSpacing = "8px"; } catch (e) {}
+    x.fillText("OROLIA", c.width / 2, 190); try { x.letterSpacing = "0px"; } catch (e) {}
+    x.font = '500 38px "Cormorant Garamond", Georgia, serif'; x.fillText(b.titulo, c.width / 2, 285);
+    x.font = '400 84px "Jost", sans-serif'; x.fillText(offTxt(b), c.width / 2, 385);
+    if (b.mensaje) { x.font = 'italic 500 30px "Cormorant Garamond", Georgia, serif'; x.fillText("“" + b.mensaje + "”", c.width / 2, 440); }
+    x.font = '500 24px "Jost", sans-serif'; x.fillText("CÓDIGO " + b.codigo + (b.vigencia ? "   ·   VÁLIDO HASTA " + b.vigencia.split("-").reverse().join("/") : ""), c.width / 2, 540);
+    const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", .92); a.download = "Bono-Orolia-" + b.codigo + ".jpg"; document.body.appendChild(a); a.click(); a.remove();
+  };
+  img.src = "giftcard-base.jpg";
+}
+$("bono-list").addEventListener("click", async (e) => {
+  const im = e.target.closest("[data-bimg]"), ed = e.target.closest("[data-bedit]"), del = e.target.closest("[data-bdel]");
+  if (im) { const b = DATA.bonos.find((x) => x.id === im.dataset.bimg); if (b) bonoImagen(b); }
+  if (ed) { const b = DATA.bonos.find((x) => x.id === ed.dataset.bedit); if (!b) return;
+    $("bf-id").value = b.id; $("bf-titulo").value = b.titulo; $("bf-tipo").value = b.tipo; $("bf-valor").value = b.valor; $("bf-codigo").value = b.codigo; $("bf-min").value = b.minimo || "";
+    $("bf-vig").value = b.vigencia || ""; $("bf-usos").value = b.usosMax || 0; $("bf-msg").value = b.mensaje || ""; $("bf-activo").checked = !!b.activo; $("bf-pub").checked = !!b.publico; $("bf-dest").checked = !!b.destacado;
+    $("bf-title").textContent = "Editar bono"; $("bono-form").scrollIntoView({ behavior: "smooth" }); }
+  if (del && confirm("¿Borrar este bono? Ya no se podrá usar.")) { await call("admin_bono_borrar", { id: del.dataset.bdel }); load(); }
+});
+const ESTADO_PAGO = { APPROVED: "Aprobado", PENDING: "Pendiente", DECLINED: "Rechazado", VOIDED: "Anulado", ERROR: "Error" };
+function pagosHtml(r) {
+  const ps = Array.isArray(r.pagos) ? r.pagos : [];
+  if (!ps.length) return '<span class="hint">Sin pagos</span><br>';
+  return ps.map((x) => `<div style="font-size:12.5px;line-height:1.35;margin-bottom:3px"><b>${pesos(x.valor)}</b> · ${esc(x.medio)} · <span class="pill ${x.estado === "APPROVED" ? "on" : "off"}">${esc(ESTADO_PAGO[x.estado] || x.estado)}</span>${x.manual ? ` <a href="#" data-quitar="${esc(x.ref)}" data-r="${esc(r.id)}" title="Quitar este pago">✕</a>` : ""}<br><span class="hint">${esc(String(x.fecha || "").slice(0, 10))}${x.manual ? "" : " · " + esc(x.ref)}</span></div>`).join("");
+}
+function render() {
+  try { renderGift(); } catch (e) {}
+  try { renderCombos(); renderBonos(); } catch (e) {}
+  $("s-club").textContent = activas().length;
+  $("s-res").textContent = DATA.reservas.length;
+  $("s-promo").textContent = DATA.promos.filter((p) => p.activa).length;
+  $("s-mail").textContent = conCorreo().length;
+  $("promo-list").innerHTML = DATA.promos.length ? DATA.promos.slice().reverse().map((p) => `
+    <div class="item"><div><h3>${esc(p.titulo)}</h3><p>${esc(p.precio)}${p.antes ? " · antes " + esc(p.antes) : ""}${p.vigencia ? " · hasta " + esc(p.vigencia) : ""}</p></div>
+    <div class="row"><span class="pill ${p.activa ? "on" : "off"}">${p.activa ? "Publicada" : "Oculta"}</span>
+    <button class="btn line sm" data-edit="${esc(p.id)}">Editar</button><button class="btn line sm" data-del="${esc(p.id)}">Borrar</button></div></div>`).join("")
+    : '<p class="hint">Aún no hay promos. Crea la primera arriba.</p>';
+  const sel = $("en-promo").value;
+  $("en-promo").innerHTML = '<option value="">Escribir mensaje libre</option>' + DATA.promos.map((p) => `<option value="${esc(p.id)}">${esc(p.titulo)}</option>`).join("");
+  $("en-promo").value = sel;
+  renderSend();
+  $("club-body").innerHTML = DATA.club.length ? DATA.club.slice().reverse().map((c) => `<tr>
+    <td>${esc(String(c.fecha).slice(0,10))}</td><td>${esc(c.nombre)}</td><td>${esc(c.cel)}</td><td>${esc(c.correo)}</td><td>${esc(c.canal)}</td><td>${esc(c.cumple)}</td>
+    <td><span class="pill ${c.estado === "Activa" ? "on" : "off"}">${esc(c.estado)}</span></td>
+    <td><button class="btn line sm" data-img="cumple" data-c="${esc(c.id)}">Cumpleaños</button> <button class="btn line sm" data-socia="${esc(c.id)}" data-nuevo="${c.estado === "Activa" ? "Retirada" : "Activa"}">${c.estado === "Activa" ? "Retirar" : "Reactivar"}</button></td></tr>`).join("")
+    : '<tr><td colspan="8" class="hint">Todavía no hay registros.</td></tr>';
+  $("res-body").innerHTML = DATA.reservas.length ? DATA.reservas.slice().reverse().map((r) => `<tr>
+    <td>${esc(String(r.registro).slice(0,10))}</td><td>${esc(r.nombre)}</td><td>${esc(r.cel)}</td><td>${esc(r.servicios)}</td><td>${esc(r.dia || r.fecha)}</td>
+    <td>${esc(r.franja)}</td><td>${esc(r.municipio)} ${esc(r.barrio)}</td>
+    <td>${pesos(r.totalNum)}</td><td><b>${pesos(r.pagado)}</b></td><td><b style="color:${r.saldo > 0 ? "#A63A2A" : "#2E7D4F"}">${pesos(r.saldo)}</b></td>
+    <td style="min-width:190px">${pagosHtml(r)}<button class="btn line sm" data-addpago="${esc(r.id)}" style="margin-top:4px">+ Pago</button></td>
+    <td><select data-res="${esc(r.id)}" aria-label="Estado de la reserva">${["Pendiente de abono","Confirmada","Pagada","Realizada","Cancelada","Saldo a favor"].map((e) => `<option${e === r.estado ? " selected" : ""}>${e}</option>`).join("")}</select></td>
+    <td><div class="row" style="flex-wrap:nowrap"><a class="btn wa sm" target="_blank" rel="noopener" href="${esc(waLink(r.cel, "Hola " + first(r.nombre) + ", te escribe Diana de Orolia sobre tu cita. Para confirmarla, el abono del 50 % es " + r.abono + ". Puedes pagar por Nequi 3216495458 o transferencia a ahorros Bancolombia 91266525341 (Diana Yhiset Correa Tobón) y enviarme el comprobante por aquí. ¡Gracias!"))}">WhatsApp</a>
+    <button class="btn line sm" data-img="confirmacion" data-r="${esc(r.id)}">Confirmar</button><button class="btn line sm" data-img="pago" data-r="${esc(r.id)}">Pago</button><button class="btn line sm" data-img="cuidados" data-r="${esc(r.id)}">Cuidados</button></div></td></tr>`).join("")
+    : '<tr><td colspan="13" class="hint">Todavía no hay reservas.</td></tr>';
+}
+function renderSend() {
+  const base0 = $("en-texto").value || "Hola {nombre}";
+  const mails = conCorreo().map((c) => c.correo);
+  $("en-cuenta").textContent = mails.length + (fuente() === "excel" ? " personas de tu lista" : " clientas") + " reciben por correo";
+  const body = base0.replace(/\{nombre\}/g, "").replace(/Hola\s+✨/, "Hola ✨").replace(/Hola\s+,/, "Hola,");
+  $("en-correo").href = "mailto:?bcc=" + encodeURIComponent(mails.join(",")) + "&subject=" + encodeURIComponent($("en-asunto").value) + "&body=" + encodeURIComponent(body);
+  const lista = conWA();
+  $("wa-next").textContent = lista.length ? `Enviar al siguiente por WhatsApp (${Math.min(ENVIADOS.size, lista.length)} de ${lista.length})` : "Enviar al siguiente por WhatsApp";
+  $("wa-list").innerHTML = lista.length ? lista.map((c, i) => `<div class="item${ENVIADOS.has(i) ? " done" : ""}"><div><h3 style="font-size:20px">${esc(c.nombre)}</h3><p>${esc(c.cel)}</p></div>
+    <a class="btn wa sm" data-wai="${i}" target="_blank" rel="noopener" href="${esc(waLink(c.cel, base0.replace(/\{nombre\}/g, first(c.nombre))))}">Enviar por WhatsApp</a></div>`).join("")
+    : `<p class="hint">${fuente() === "excel" ? "Sube un Excel con nombres y WhatsApp." : "No hay clientas que prefieran WhatsApp todavía."}</p>`;
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+  ["t-promos","t-enviar","t-club","t-reservas","t-combos","t-gift","t-img"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
+}));
+function logout() { TOKEN = ""; ls.del("orolia_sesion"); $("salir").classList.add("hide"); $("pin").value = ""; show("login"); }
+$("login").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!$("usuario").value.trim() || !$("pin").value) { $("login-msg").textContent = "Escribe tu usuario y tu clave."; return; }
+  $("login-msg").textContent = "Entrando…";
+  try {
+    const d = await call("admin_login", { usuario: $("usuario").value.trim(), clave: $("pin").value });
+    if (!d.ok) { $("login-msg").textContent = d.error === "sin-clave" ? "Falta crear ADMIN_USER y ADMIN_PASSWORD en Netlify (Project configuration > Environment variables) y volver a publicar." : "Usuario o clave incorrectos."; return; }
+    TOKEN = d.token; ls.set("orolia_sesion", JSON.stringify({ token: d.token, exp: d.exp })); $("pin").value = ""; $("login-msg").textContent = ""; load();
+  } catch (err) { $("login-msg").textContent = "No se pudo conectar. Intenta de nuevo."; }
+});
+$("salir").addEventListener("click", logout);
+window.addEventListener("storage", (e) => { if (e.key === "orolia_sesion" && !e.newValue) logout(); });
+$("reload").addEventListener("click", load);
+function clearForm() { ["pf-id","pf-titulo","pf-desc","pf-precio","pf-antes","pf-etiqueta","pf-vig"].forEach((i) => $(i).value = ""); $("pf-activa").checked = true; $("pf-title").textContent = "Nueva promo"; }
+$("pf-clear").addEventListener("click", clearForm);
+$("promo-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!$("pf-titulo").value.trim()) { $("pf-msg").textContent = "Escribe un título."; return; }
+  $("pf-msg").textContent = "Guardando…";
+  const r = await call("admin_guardar_promo", { promo: { id: $("pf-id").value, titulo: $("pf-titulo").value, descripcion: $("pf-desc").value, precio: $("pf-precio").value,
+    antes: $("pf-antes").value, etiqueta: $("pf-etiqueta").value, vigencia: $("pf-vig").value, activa: $("pf-activa").checked } });
+  $("pf-msg").textContent = r.ok ? "Promo guardada. Si está publicada, ya se ve en la página." : "No se pudo guardar.";
+  if (r.ok) { clearForm(); load(); }
+});
+$("promo-list").addEventListener("click", async (e) => {
+  const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+  if (ed) {
+    const p = DATA.promos.find((x) => x.id === ed.dataset.edit); if (!p) return;
+    $("pf-id").value = p.id; $("pf-titulo").value = p.titulo; $("pf-desc").value = p.descripcion; $("pf-precio").value = p.precio; $("pf-antes").value = p.antes;
+    $("pf-etiqueta").value = p.etiqueta; $("pf-vig").value = p.vigencia; $("pf-activa").checked = p.activa; $("pf-title").textContent = "Editar promo";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  if (del && confirm("¿Borrar esta promo? No se puede deshacer.")) { await call("admin_borrar_promo", { id: del.dataset.del }); load(); }
+});
+$("club-body").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-socia]"); if (!b) return;
+  b.disabled = true; await call("admin_estado_club", { id: b.dataset.socia, estado: b.dataset.nuevo }); load();
+});
+$("gift-nueva").addEventListener("click", async () => {
+  const valor = prompt("Valor de la tarjeta (solo el número)", "100000"); if (!valor) return;
+  const para = prompt("¿Para quién es?"); if (!para) return;
+  const comprador = prompt("¿Quién la compró?") || "";
+  const cel = prompt("WhatsApp de quien la compró (opcional)") || "";
+  const medio = prompt("¿Cómo te pagaron? Nequi, Bancolombia, Bre-B, Efectivo…", "Nequi") || "Otro";
+  const mensaje = prompt("Mensaje para la tarjeta (opcional)") || "";
+  const r = await call("admin_gift_crear", { valor, para, comprador, cel, medio, mensaje });
+  if (r && r.code) alert("Tarjeta creada con el código " + r.code + ". Escríbelo en la tarjeta impresa.");
+  load();
+});
+$("gift-body").addEventListener("click", async (e) => {
+  const u = e.target.closest("[data-gusar]");
+  if (u) {
+    const g = (DATA.giftcards || []).find((x) => x.code === u.dataset.gusar);
+    const valor = prompt("¿Cuánto se usa de la tarjeta " + u.dataset.gusar + "? Saldo: " + pesos(g ? g.saldo : 0), g ? String(g.saldo) : ""); if (!valor) return;
+    const opts = DATA.reservas.slice().reverse().slice(0, 15).map((r, i) => (i + 1) + ". " + r.nombre + " · " + (r.dia || r.fecha)).join("\n");
+    const elegido = prompt("¿A cuál reserva se aplica? Escribe el número (o déjalo vacío si no aplica):\n" + opts, "");
+    const res = elegido ? DATA.reservas.slice().reverse()[parseInt(elegido, 10) - 1] : null;
+    const r = await call("admin_gift_usar", { code: u.dataset.gusar, valor, reserva_id: res ? res.id : "" });
+    if (r && r.ok) alert("Listo. Saldo de la tarjeta: " + pesos(r.saldo)); else alert("No se pudo usar la tarjeta (revisa que esté activa).");
+    load(); return;
+  }
+  const st = e.target.closest("[data-gestado]");
+  if (st) { if (!confirm("¿Cambiar el estado de la tarjeta " + st.dataset.gestado + " a " + st.dataset.nuevo + "?")) return; await call("admin_gift_estado", { code: st.dataset.gestado, estado: st.dataset.nuevo }); load(); }
+});
+$("res-body").addEventListener("click", async (e) => {
+  const add = e.target.closest("[data-addpago]");
+  if (add) {
+    const r = DATA.reservas.find((x) => x.id === add.dataset.addpago);
+    const valor = prompt("¿Cuánto pagó " + (r ? r.nombre : "la clienta") + "? (solo el número)" + (r && r.saldo ? "\nDebe: " + pesos(r.saldo) : ""), r && r.saldo ? String(r.saldo) : "");
+    if (!valor) return;
+    const medio = prompt("¿Por qué medio pagó? Escribe: Nequi, Bancolombia, Bre-B, Efectivo u otro", "Nequi");
+    if (!medio) return;
+    add.disabled = true; await call("admin_registrar_pago", { id: add.dataset.addpago, valor, medio }); load(); return;
+  }
+  const q = e.target.closest("[data-quitar]");
+  if (q) {
+    e.preventDefault();
+    if (!confirm("¿Quitar este pago registrado a mano?")) return;
+    await call("admin_quitar_pago", { id: q.dataset.r, ref: q.dataset.quitar }); load();
+  }
+});
+$("res-body").addEventListener("change", async (e) => {
+  const s = e.target.closest("[data-res]"); if (!s) return;
+  s.disabled = true; await call("admin_estado_reserva", { id: s.dataset.res, estado: s.value }); load();
+});
+$("en-promo").addEventListener("change", () => {
+  const p = DATA.promos.find((x) => x.id === $("en-promo").value);
+  if (p) { $("en-asunto").value = p.titulo + " · Orolia"; $("en-texto").value = promoText(p); }
+  renderSend();
+});
+$("en-texto").addEventListener("input", renderSend);
+document.querySelectorAll('input[name="fuente"]').forEach((r) => r.addEventListener("change", () => { $("excel-box").classList.toggle("hide", fuente() !== "excel"); ENVIADOS = new Set(); renderSend(); }));
+$("wa-list").addEventListener("click", (e) => { const a = e.target.closest("[data-wai]"); if (a) { ENVIADOS.add(Number(a.dataset.wai)); setTimeout(renderSend, 300); } });
+$("wa-next").addEventListener("click", () => {
+  const lista = conWA(); const i = lista.findIndex((_, k) => !ENVIADOS.has(k));
+  if (i < 0) { $("copy-msg").textContent = lista.length ? "¡Listo! Ya enviaste a toda la lista." : "No hay contactos con WhatsApp."; return; }
+  const c = lista[i]; ENVIADOS.add(i);
+  window.open(waLink(c.cel, ($("en-texto").value || "Hola {nombre}").replace(/\{nombre\}/g, first(c.nombre))), "_blank", "noopener");
+  renderSend();
+});
+$("wa-reset").addEventListener("click", () => { ENVIADOS = new Set(); renderSend(); });
+function normaliza(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim(); }
+function filasAContactos(matriz) {
+  const hi = matriz.findIndex((r) => r.some((v) => /nombre|cliente|clienta/.test(normaliza(v))) && r.some((v) => /whatsapp|celular|telefono|correo|email/.test(normaliza(v))));
+  if (hi < 0) return [];
+  const h = matriz[hi].map(normaliza);
+  const col = (re) => h.findIndex((v) => re.test(v));
+  const iN = col(/nombre|cliente|clienta/), iW = col(/whatsapp|celular|telefono|movil/), iC = col(/correo|email|e-mail/), iP = col(/prefiere|canal/), iE = col(/estado/);
+  return matriz.slice(hi + 1).map((r) => ({ nombre: String(r[iN] ?? "").trim(), cel: iW >= 0 ? String(r[iW] ?? "").trim() : "", correo: iC >= 0 ? String(r[iC] ?? "").trim().toLowerCase() : "",
+    canal: iP >= 0 ? String(r[iP] ?? "").trim() : "Ambos", estado: iE >= 0 ? String(r[iE] ?? "").trim() : "Activa" }))
+    .filter((c) => c.nombre && (c.cel.replace(/\D/g, "").length >= 7 || c.correo.includes("@")) && !/retirad/i.test(c.estado) && !/^total$/i.test(c.nombre));
+}
+$("xl-file").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return; $("xl-msg").textContent = "Leyendo…";
+  try {
+    let matriz = [];
+    if (/\.csv$/i.test(f.name)) {
+      const txt = await f.text(); const sep = (txt.split("\n")[0].match(/;/g) || []).length > (txt.split("\n")[0].match(/,/g) || []).length ? ";" : ",";
+      matriz = txt.split(/\r?\n/).map((l) => l.split(sep).map((v) => v.replace(/^"|"$/g, "")));
+    } else {
+      const ExcelJS = await loadExcel(); const wb = new ExcelJS.Workbook(); await wb.xlsx.load(await f.arrayBuffer());
+      const ws = wb.worksheets[0];
+      ws.eachRow({ includeEmpty: false }, (row) => { const vals = []; row.eachCell({ includeEmpty: true }, (cell, i) => { let v = cell.value; if (v && typeof v === "object") v = v.text || v.result || (v.richText ? v.richText.map((t) => t.text).join("") : ""); vals[i - 1] = v; }); matriz.push(vals); });
+    }
+    IMPORTADAS = filasAContactos(matriz); ENVIADOS = new Set();
+    $("xl-msg").textContent = IMPORTADAS.length ? `${IMPORTADAS.length} contactos cargados de "${f.name}".` : "No encontré columnas Nombre y WhatsApp/Correo. Usa la plantilla.";
+    renderSend();
+  } catch (err) { $("xl-msg").textContent = "No pude leer ese archivo. Guárdalo como .xlsx e inténtalo de nuevo."; }
+  e.target.value = "";
+});
+$("xl-plantilla").addEventListener("click", (e) => excel("Lista para promos", "Lista", [
+  { k: "nombre", t: "Nombre", w: 26 }, { k: "cel", t: "WhatsApp", w: 18 }, { k: "correo", t: "Correo", w: 30 }, { k: "canal", t: "Prefiere", w: 14 },
+], [{ nombre: "Ana Pérez (ejemplo, bórrala)", cel: "300 000 0000", correo: "ana@correo.com", canal: "Ambos" }], "Plantilla-lista-Orolia.xlsx", e.currentTarget));
+$("en-asunto").addEventListener("input", renderSend);
+$("en-correo").addEventListener("click", (e) => { if (!conCorreo().length) { e.preventDefault(); $("en-msg").textContent = "Todavía no hay clientas con correo."; } });
+async function copy(list, out) { try { await navigator.clipboard.writeText(list.join("\n")); $(out).textContent = list.length + " copiados."; } catch (e) { $(out).textContent = list.join(", "); } }
+$("copy-mails").addEventListener("click", () => copy(conCorreo().map((c) => c.correo), "en-msg"));
+$("copy-nums").addEventListener("click", () => copy(conWA().map((c) => c.cel.replace(/\D/g, "")), "copy-msg"));
+
+/* ---------- Exportar a Excel con la marca ---------- */
+let excelLib = null;
+function loadExcel() {
+  if (window.ExcelJS) return Promise.resolve(window.ExcelJS);
+  return excelLib || (excelLib = new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; sc.onload = () => ok(window.ExcelJS); sc.onerror = no; document.head.appendChild(sc); }));
+}
+const fechaHoy = () => new Date().toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" });
+async function excel(titulo, hoja, cols, rows, nombreArchivo, btn) {
+  const txt = btn.textContent; btn.disabled = true; btn.textContent = "Preparando…";
+  try {
+    const ExcelJS = await loadExcel();
+    const wb = new ExcelJS.Workbook(); wb.creator = "Orolia"; wb.created = new Date();
+    const ws = wb.addWorksheet(hoja, { views: [{ state: "frozen", ySplit: 6, showGridLines: false }], pageSetup: { orientation: "landscape", fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9 } });
+    const n = cols.length, last = String.fromCharCode(64 + Math.max(n, 4));
+    ws.columns = cols.map((c) => ({ key: c.k, width: c.w || 16 }));
+    const crema = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF7F1E8" } };
+    const beige = { type: "pattern", pattern: "solid", fgColor: { argb: "FFE9DCC9" } };
+    const borde = { style: "thin", color: { argb: "FFD9C7AE" } };
+    for (let r = 1; r <= 5; r++) { ws.getRow(r).height = r === 1 || r === 5 ? 10 : 26; for (let c = 1; c <= n; c++) ws.getCell(r, c).fill = crema; }
+    const img = wb.addImage({ base64: await window.OroliaMensajes.logoPNG(), extension: "png" });
+    ws.addImage(img, { tl: { col: 0.3, row: 1.1 }, ext: { width: 200, height: 69 } });
+    ws.mergeCells(`D2:${last}2`); ws.mergeCells(`D3:${last}3`); ws.mergeCells(`D4:${last}4`);
+    ws.getCell("D2").value = titulo; ws.getCell("D2").font = { name: "Georgia", size: 18, bold: true, color: { argb: "FF3B2A20" } };
+    ws.getCell("D3").value = "Cejas · Pestañas · Labios — a domicilio en Medellín"; ws.getCell("D3").font = { name: "Calibri", size: 11, italic: true, color: { argb: "FF7A5C1A" } };
+    ws.getCell("D4").value = `Descargado el ${fechaHoy()} · ${rows.length} registro${rows.length === 1 ? "" : "s"} · WhatsApp 321 649 5458`; ws.getCell("D4").font = { name: "Calibri", size: 10, color: { argb: "FF6B5647" } };
+    ["D2", "D3", "D4"].forEach((a) => (ws.getCell(a).alignment = { horizontal: "right", vertical: "middle" }));
+    for (let c = 1; c <= n; c++) ws.getCell(5, c).border = { bottom: { style: "medium", color: { argb: "FFC9A14A" } } };
+    const head = ws.getRow(6); head.height = 24;
+    cols.forEach((c, i) => { const cell = head.getCell(i + 1); cell.value = c.t; cell.fill = beige; cell.font = { name: "Calibri", size: 11, bold: true, color: { argb: "FF000000" } };
+      cell.alignment = { horizontal: "center", vertical: "middle", wrapText: true }; cell.border = { top: borde, bottom: { style: "thin", color: { argb: "FFB89F7C" } }, left: borde, right: borde }; });
+    rows.forEach((r, i) => {
+      const row = ws.addRow(cols.map((c) => (c.f ? c.f(r[c.k], r) : r[c.k] ?? "")));
+      row.height = 20;
+      row.eachCell({ includeEmpty: true }, (cell, ci) => {
+        cell.font = { name: "Calibri", size: 11, color: { argb: "FF2A1E17" } };
+        cell.alignment = { vertical: "middle", wrapText: true, horizontal: cols[ci - 1] && cols[ci - 1].num ? "right" : "left" };
+        cell.border = { bottom: borde, left: borde, right: borde };
+        if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFFBF8F3" } };
+        if (cols[ci - 1] && cols[ci - 1].num) cell.numFmt = '"$"#,##0';
+      });
+    });
+    if (rows.length) ws.autoFilter = { from: { row: 6, column: 1 }, to: { row: 6, column: n } };
+    const numCols = cols.map((c, i) => (c.num ? i + 1 : 0)).filter(Boolean);
+    if (rows.length && numCols.length) {
+      const tr = ws.addRow([]); tr.height = 22; const firstR = 7, lastRow = 6 + rows.length;
+      tr.getCell(1).value = "TOTAL";
+      numCols.forEach((ci) => { const col = String.fromCharCode(64 + ci); tr.getCell(ci).value = { formula: `SUM(${col}${firstR}:${col}${lastRow})` }; tr.getCell(ci).numFmt = '"$"#,##0'; });
+      for (let c = 1; c <= n; c++) { const cell = tr.getCell(c); cell.fill = beige; cell.font = { name: "Calibri", size: 11, bold: true, color: { argb: "FF000000" } }; cell.border = { top: { style: "medium", color: { argb: "FFC9A14A" } } }; if (cols[c - 1].num) cell.alignment = { horizontal: "right" }; }
+    }
+    ws.headerFooter.oddFooter = "&8Orolia · Página &P de &N";
+    const buf = await wb.xlsx.writeBuffer();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })); a.download = nombreArchivo; a.click();
+  } catch (e) { alert("No se pudo crear el Excel. Intenta de nuevo."); }
+  finally { btn.disabled = false; btn.textContent = txt; }
+}
+const num = (t) => parseInt(String(t || "").replace(/\D/g, "") || "0", 10);
+const dinero = (v) => { const n = num(v); return n || ""; };
+const fechaCorta = (v) => { const d = new Date(v); return isNaN(d) ? String(v || "") : d.toLocaleString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
+$("csv-res").addEventListener("click", (e) => excel("Reservas", "Reservas", [
+  { k: "registro", t: "Fecha de solicitud", w: 23, f: fechaCorta }, { k: "nombre", t: "Clienta", w: 24 }, { k: "cel", t: "Celular", w: 15 },
+  { k: "servicios", t: "Servicios", w: 34 }, { k: "dia", t: "Fecha de la cita", w: 26, f: (v, r) => v || r.fecha }, { k: "franja", t: "Franja", w: 20 },
+  { k: "municipio", t: "Lugar", w: 24, f: (v, r) => [v, r.barrio].filter(Boolean).join(" · ") }, { k: "totalNum", t: "Valor total", w: 14, num: true, f: (v, r) => Number(v) || dinero(r.total) },
+  { k: "pagado", t: "Pagado", w: 14, num: true, f: (v) => Number(v) || 0 }, { k: "saldo", t: "Debe", w: 14, num: true, f: (v) => Number(v) || 0 },
+  { k: "medios", t: "Medio de pago", w: 22 },
+  { k: "pagos", t: "Detalle de pagos", w: 40, f: (v) => (Array.isArray(v) ? v : []).map((x) => pesos(x.valor) + " " + x.medio + " (" + (ESTADO_PAGO[x.estado] || x.estado) + (x.manual ? "" : " · " + x.ref) + ")").join("; ") },
+  { k: "estado", t: "Estado", w: 18 }, { k: "notas", t: "Comentarios", w: 30 },
+], DATA.reservas, "Reservas-Orolia.xlsx", e.currentTarget));
+$("csv-club").addEventListener("click", (e) => excel("Club Orolia", "Club", [
+  { k: "fecha", t: "Fecha de registro", w: 23, f: fechaCorta }, { k: "nombre", t: "Nombre", w: 26 }, { k: "cel", t: "WhatsApp", w: 16 },
+  { k: "correo", t: "Correo", w: 30 }, { k: "canal", t: "Prefiere", w: 14 }, { k: "cumple", t: "Cumpleaños", w: 18 }, { k: "estado", t: "Estado", w: 14 },
+], DATA.club, "Club-Orolia.xlsx", e.currentTarget));
+
+/* ---------- Mensajes con imagen ---------- */
+const M = window.OroliaMensajes;
+$("im-tipo").innerHTML = Object.entries(M.PLANTILLAS).map(([k, v]) => `<option value="${k}">${esc(v.nombre)}</option>`).join("");
+const money = (n) => "$" + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+function camposHTML() {
+  const t = $("im-tipo").value, prev = leer();
+  $("im-campos").innerHTML = M.PLANTILLAS[t].campos.map((k) => {
+    if (k === "procedimiento") return `<div class="full"><label for="im-${k}">${M.ETIQ[k]}</label><select id="im-${k}">${Object.keys(M.CUIDADOS).map((p) => `<option${p === (prev[k] || M.DEF[k]) ? " selected" : ""}>${esc(p)}</option>`).join("")}</select></div>`;
+    const full = ["nombre", "servicio", "lugar", "regalo"].includes(k) ? "full" : "";
+    return `<div class="${full}"><label for="im-${k}">${M.ETIQ[k]}</label><input id="im-${k}" value="${esc(prev[k] ?? M.DEF[k] ?? "")}"></div>`;
+  }).join("");
+  dibujar();
+}
+function leer() { const o = {}; document.querySelectorAll("#im-campos [id^=im-]").forEach((el) => o[el.id.slice(3)] = el.value); return o; }
+let drawTimer = 0;
+function dibujar() { clearTimeout(drawTimer); drawTimer = setTimeout(() => M.draw($("im-canvas"), $("im-tipo").value, leer()), 120); }
+function llenarQuien() {
+  const opts = DATA.reservas.slice().reverse().map((r) => `<option value="r:${esc(r.id)}">Reserva · ${esc(r.nombre)} · ${esc(r.dia || r.fecha)}</option>`)
+    .concat(DATA.club.map((c) => `<option value="c:${esc(c.id)}">Club · ${esc(c.nombre)}</option>`));
+  const val = $("im-quien").value; $("im-quien").innerHTML = '<option value="">Escribir datos a mano</option>' + opts.join(""); $("im-quien").value = val;
+}
+function aplicar(sel) {
+  const [k, id] = sel.split(":"); const set = (f, val) => { const el = $("im-" + f); if (el && val != null && val !== "") el.value = val; };
+  if (k === "r") {
+    const r = DATA.reservas.find((x) => x.id === id); if (!r) return;
+    const total = num(r.total), abono = r.pagado || num(r.abono);
+    $("im-cel").value = r.cel || ""; const socia = DATA.club.find((c) => String(c.cel).replace(/\D/g, "") === String(r.cel).replace(/\D/g, "")); $("im-correo").value = socia ? socia.correo : "";
+    set("nombre", r.nombre); set("servicio", r.servicios); set("fecha", r.dia || r.fecha); set("franja", r.franja); set("lugar", [r.municipio, r.barrio].filter(Boolean).join(" · "));
+    set("abono", money(abono)); set("valor", money(abono)); set("saldo", total ? money(total - abono) : "");
+    const proc = /microneedling/i.test(String(r.servicios)) ? "Microneedling de cejas" : Object.keys(M.CUIDADOS).find((p) => String(r.servicios).toLowerCase().includes(p.split(" ")[0].toLowerCase()) || (p === "Hilo y cera" && /hilo|cera/i.test(r.servicios)) || (p === "Cejas con henna" && /henna/i.test(r.servicios)));
+    if (proc) set("procedimiento", proc);
+  }
+  if (k === "c") { const c = DATA.club.find((x) => x.id === id); if (!c) return; $("im-cel").value = c.cel; $("im-correo").value = c.correo; set("nombre", c.nombre); }
+  dibujar();
+}
+$("im-tipo").addEventListener("change", () => { camposHTML(); if ($("im-quien").value) aplicar($("im-quien").value); });
+$("im-quien").addEventListener("change", () => { if ($("im-quien").value) aplicar($("im-quien").value); });
+$("im-campos").addEventListener("input", dibujar); $("im-campos").addEventListener("change", dibujar);
+function archivo() {
+  return new Promise((ok) => $("im-canvas").toBlob((b) => ok(new File([b], "orolia-" + $("im-tipo").value + ".png", { type: "image/png" })), "image/png"));
+}
+async function descargar() { const f = await archivo(); const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); }
+async function compartir(canal) {
+  await M.draw($("im-canvas"), $("im-tipo").value, leer());
+  const d = leer(), t = $("im-tipo").value, txt = M.texto(t, d), f = await archivo();
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    try { await navigator.share({ files: [f], text: txt, title: M.PLANTILLAS[t].nombre + " · Orolia" }); $("im-msg").textContent = "Listo. Elige " + (canal === "wa" ? "WhatsApp" : "tu correo") + " en el menú para enviarla."; return; }
+    catch (e) { if (e.name === "AbortError") return; }
+  }
+  await descargar();
+  if (canal === "wa") {
+    if (String($("im-cel").value).replace(/\D/g, "").length < 7) { $("im-msg").textContent = "Imagen descargada. Escribe el WhatsApp de la clienta para abrir el chat."; return; }
+    window.open(waLink($("im-cel").value, txt), "_blank", "noopener");
+    $("im-msg").textContent = "Imagen descargada y chat abierto: adjunta la imagen (clip 📎) y envía.";
+  } else {
+    location.href = "mailto:" + encodeURIComponent($("im-correo").value || "") + "?subject=" + encodeURIComponent(M.PLANTILLAS[t].nombre + " · Orolia") + "&body=" + encodeURIComponent(txt + "\n\n(Adjunto tu imagen de Orolia)");
+    $("im-msg").textContent = "Imagen descargada y correo abierto: adjunta la imagen y envía.";
+  }
+}
+$("im-wa").addEventListener("click", () => compartir("wa"));
+$("im-mail").addEventListener("click", () => compartir("mail"));
+$("im-dl").addEventListener("click", async () => { await M.draw($("im-canvas"), $("im-tipo").value, leer()); descargar(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-img]"); if (!b) return;
+  $("im-tipo").value = b.dataset.img; camposHTML();
+  llenarQuien(); const sel = b.dataset.r ? "r:" + b.dataset.r : b.dataset.c ? "c:" + b.dataset.c : "";
+  $("im-quien").value = sel; if (sel) aplicar(sel);
+  document.querySelector('[data-tab="t-img"]').click(); window.scrollTo({ top: 0, behavior: "smooth" });
+});
+camposHTML();
+if (!TOKEN) show("login"); else load();
+}
+</script>
+</body>
+</html>

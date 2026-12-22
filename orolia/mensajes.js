@@ -1,0 +1,162 @@
+/* Orolia · Mensajes con imagen (confirmación, pago, cuidados, cumpleaños).
+   Dibuja una pieza 1080×1350 con la identidad de Orolia y la comparte por WhatsApp o correo. */
+(function () {
+  const C = { esp: "#3B2A20", ter: "#A65E3A", are: "#E9DCC9", cre: "#F7F1E8", dor: "#C9A14A", dor2: "#7A5C1A", sua: "#6B5647" };
+  const W = 1080, H = 1350;
+  const SERIF = '"Cormorant Garamond", Georgia, serif', SANS = '"Jost", system-ui, sans-serif';
+
+  const CUIDADOS = {
+    "Lifting de pestañas": ["Primeras 24 h: no mojarlas, sin vapor, sauna ni piscina.", "No uses pestañina ni encrespador en 24 h.", "No las frotes; duerme boca arriba la primera noche.", "Desde el día 3, peínalas y nútrelas con sérum."],
+    "Laminado de cejas": ["Primeras 24 h: sin agua, maquillaje ni cremas.", "Péinalas cada mañana hacia arriba.", "Desde el día 2, nútrelas con aceite o sérum.", "Evita exfoliantes y ácidos en la zona."],
+    "Cejas con henna": ["No las mojes las primeras 12 a 24 h.", "Limpia con agua y limpiador suave, sin aceites.", "Evita sol directo prolongado, piscina y sauna.", "No rasques la piel aunque veas pigmento."],
+    "Hilo y cera": ["Un leve enrojecimiento es normal y pasa pronto.", "24 h sin maquillaje, sol directo, piscina ni sauna.", "Aplica aloe vera o crema calmante sin perfume.", "No exfolies la zona durante 48 h."],
+    "Microneedling de cejas": ["Enrojecimiento leve las primeras horas es normal.", "24 h: no toques la zona, sin maquillaje ni ejercicio intenso.", "48 h sin sol, piscina ni sauna; luego protector solar.", "7 días sin exfoliantes, retinol, tinte ni henna. Usa tu sérum a diario."],
+    "Hidralips": ["Con herpes labial no se realiza: espera a estar totalmente sana.", "Si hay leve inflamación, aplica frío envuelto en tela limpia.", "24 h sin labial y sin comidas muy calientes o picantes.", "No arranques la piel; hidrata con el bálsamo indicado."],
+  };
+  const PLANTILLAS = {
+    confirmacion: { nombre: "Confirmación de cita", campos: ["nombre", "servicio", "fecha", "franja", "lugar", "abono", "saldo"] },
+    pago: { nombre: "Pago recibido", campos: ["nombre", "servicio", "valor", "concepto", "saldo", "fecha"] },
+    cuidados: { nombre: "Cuidados del procedimiento", campos: ["nombre", "procedimiento"] },
+    cumple: { nombre: "Feliz cumpleaños", campos: ["nombre", "regalo"] },
+  };
+  const ETIQ = { nombre: "Nombre", servicio: "Servicio", fecha: "Fecha", franja: "Hora o franja", lugar: "Lugar", abono: "Abono recibido", saldo: "Saldo pendiente",
+    valor: "Valor recibido", concepto: "Concepto", procedimiento: "Procedimiento", regalo: "Regalo de cumpleaños" };
+  const DEF = { concepto: "Abono del 50 %", regalo: "15 % de descuento en tu próximo servicio este mes", procedimiento: "Lifting de pestañas" };
+
+  const imgs = {};
+  const load = (src) => imgs[src] || (imgs[src] = new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }));
+
+  /* Logotipo Orolia dibujado: arco dorado + OROLIA + línea pequeña. (x,y) = esquina superior izquierda, w = ancho. */
+  function wordmark(ctx, x, y, w, col, sub) {
+    const h = w * .34, fs = w * .25;
+    ctx.save();
+    ctx.strokeStyle = C.dor; ctx.lineWidth = Math.max(3, w * .022); ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x + w * .01, y + h * .3); ctx.quadraticCurveTo(x + w * .1, y + h * .02, x + w * .19, y + h * .22); ctx.stroke();
+    ctx.fillStyle = col; ctx.font = `600 ${fs}px ${SERIF}`; ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    try { ctx.letterSpacing = (w * .03) + "px"; } catch (e) {}
+    ctx.fillText("OROLIA", x, y + h * .78);
+    ctx.font = `500 ${w * .045}px ${SANS}`; ctx.fillStyle = sub || C.dor2; try { ctx.letterSpacing = (w * .012) + "px"; } catch (e) {}
+    ctx.fillText("CEJAS · PESTAÑAS · LABIOS", x + w * .1, y + h * 1.02);
+    ctx.restore();
+  }
+
+  function wrap(ctx, text, maxW) {
+    const words = String(text || "").split(/\s+/), lines = []; let line = "";
+    for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    if (line) lines.push(line); return lines;
+  }
+  function arc(ctx, x, y, w, col, lw) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineCap = "round"; ctx.beginPath(); ctx.moveTo(x, y + w * .12); ctx.quadraticCurveTo(x + w / 2, y - w * .22, x + w, y + w * .06); ctx.stroke(); ctx.restore(); }
+  function frame(ctx, col) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2; const r = 34, x = 44, y = 44, w = W - 88, h = H - 88; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.stroke(); ctx.restore(); }
+  function label(ctx, t, x, y, col, align) { ctx.save(); ctx.font = `500 26px ${SANS}`; ctx.fillStyle = col; ctx.textAlign = align || "left"; ctx.letterSpacing = "6px"; ctx.fillText(t.toUpperCase(), x, y); ctx.restore(); }
+  function rows(ctx, list, x, y, w, dark) {
+    for (const [k, v] of list) {
+      if (!v) continue;
+      ctx.font = `400 28px ${SANS}`; ctx.fillStyle = dark ? "#D8C7B3" : C.sua; ctx.textAlign = "left"; ctx.fillText(k, x, y);
+      ctx.font = `600 36px ${SERIF}`; ctx.fillStyle = dark ? C.cre : C.esp; ctx.textAlign = "right";
+      const lines = wrap(ctx, v, w * .62); lines.forEach((l, i) => ctx.fillText(l, x + w, y + i * 40));
+      y += Math.max(1, lines.length) * 40 + 18;
+      ctx.strokeStyle = dark ? "rgba(233,220,201,.22)" : "rgba(59,42,32,.14)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x + w, y - 26); ctx.stroke();
+      y += 8;
+    }
+    return y;
+  }
+  function footer(ctx, dark) {
+    ctx.save(); ctx.textAlign = "center"; ctx.font = `500 26px ${SANS}`; ctx.fillStyle = dark ? C.dor : C.dor2; ctx.letterSpacing = "4px";
+    ctx.fillText("WHATSAPP 321 649 5458 · @OROLIA.MEDELLIN", W / 2, H - 92); ctx.restore();
+  }
+
+  async function fonts() {
+    await Promise.all([document.fonts.load(`600 80px ${SERIF}`), document.fonts.load(`italic 500 80px ${SERIF}`), document.fonts.load(`500 26px ${SANS}`), document.fonts.load(`400 28px ${SANS}`)]).catch(() => {});
+  }
+
+  async function draw(canvas, tipo, d) {
+    await fonts();
+    const foto = await load("/hero-rostro.jpg");
+    const ctx = canvas.getContext("2d"); canvas.width = W; canvas.height = H;
+    const nombre = String(d.nombre || "").trim().split(" ")[0] || "";
+    const dark = tipo === "pago" || tipo === "cumple";
+    ctx.fillStyle = dark ? C.esp : C.cre; ctx.fillRect(0, 0, W, H);
+
+    if (tipo === "confirmacion") {
+      ctx.save(); ctx.beginPath(); const fx = 610, fy = 150, fw = 380, fh = 500; ctx.roundRect(fx, fy, fw, fh, [190, 190, 24, 24]); ctx.clip();
+      if (foto) { const s = Math.max(fw / foto.width, fh / foto.height); ctx.drawImage(foto, fx + (fw - foto.width * s) / 2, fy, foto.width * s, foto.height * s); } else { ctx.fillStyle = C.are; ctx.fill(); }
+      ctx.restore(); ctx.strokeStyle = C.dor; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(fx - 14, fy - 14, fw + 28, fh + 28, [204, 204, 32, 32]); ctx.stroke();
+      wordmark(ctx, 96, 110, 330, C.esp);
+      label(ctx, "Tu cita está confirmada", 96, 300, C.ter);
+      ctx.font = `500 86px ${SERIF}`; ctx.fillStyle = C.esp; ctx.textAlign = "left";
+      ctx.fillText(nombre ? nombre + "," : "¡Te", 96, 400); ctx.font = `italic 500 86px ${SERIF}`; ctx.fillStyle = C.ter; ctx.fillText(nombre ? "te esperamos" : "esperamos!", 96, 490);
+      ctx.font = `400 30px ${SANS}`; ctx.fillStyle = C.sua; wrap(ctx, "Llevamos todo lo necesario. Solo ten listo un espacio con buena luz.", 440).forEach((l, i) => ctx.fillText(l, 96, 560 + i * 42));
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(96, 700, W - 192, 520, 28); ctx.fill();
+      rows(ctx, [["Servicio", d.servicio], ["Fecha", d.fecha], ["Hora", d.franja], ["Lugar", d.lugar], ["Abono recibido", d.abono], ["Saldo el día de la cita", d.saldo]], 140, 760, W - 280);
+      footer(ctx, false);
+    }
+
+    if (tipo === "pago") {
+      frame(ctx, "rgba(201,161,74,.7)");
+      wordmark(ctx, (W - 360) / 2, 120, 360, C.cre, C.dor);
+      ctx.save(); ctx.translate(W / 2, 400); ctx.strokeStyle = C.dor; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.stroke();
+      ctx.lineWidth = 7; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath(); ctx.moveTo(-30, 2); ctx.lineTo(-8, 26); ctx.lineTo(34, -22); ctx.stroke(); ctx.restore();
+      ctx.textAlign = "center"; label(ctx, "Pago recibido", W / 2, 540, C.dor, "center");
+      ctx.font = `500 84px ${SERIF}`; ctx.fillStyle = C.cre; ctx.fillText(nombre ? "¡Gracias, " + nombre + "!" : "¡Gracias!", W / 2, 640);
+      ctx.font = `600 110px ${SERIF}`; ctx.fillStyle = C.dor; ctx.fillText(d.valor || "", W / 2, 770);
+      rows(ctx, [["Concepto", d.concepto], ["Servicio", d.servicio], ["Fecha", d.fecha], ["Saldo pendiente", d.saldo]], 150, 860, W - 300, true);
+      ctx.textAlign = "center"; ctx.font = `400 26px ${SANS}`; ctx.fillStyle = "#BFAE99";
+      ctx.fillText("Si reprogramas con 12 horas o más, tu abono queda como saldo a favor.", W / 2, H - 140);
+      footer(ctx, true);
+    }
+
+    if (tipo === "cuidados") {
+      frame(ctx, "rgba(201,161,74,.7)");
+      ctx.fillStyle = C.are; ctx.beginPath(); ctx.arc(W - 40, 260, 300, 0, Math.PI * 2); ctx.fill();
+      wordmark(ctx, 110, 120, 300, C.esp);
+      label(ctx, "Cuidados después de tu cita", 110, 320, C.ter);
+      ctx.textAlign = "left"; ctx.font = `500 80px ${SERIF}`; ctx.fillStyle = C.esp;
+      const proc = d.procedimiento || DEF.procedimiento;
+      const tl = wrap(ctx, proc, 820); tl.forEach((l, i) => ctx.fillText(l, 110, 420 + i * 86));
+      let y = 420 + tl.length * 86 + 40;
+      if (nombre) { ctx.font = `italic 500 46px ${SERIF}`; ctx.fillStyle = C.ter; ctx.fillText(nombre + ", para que te dure más:", 110, y); y += 80; }
+      (CUIDADOS[proc] || []).forEach((t, i) => {
+        ctx.fillStyle = C.dor; ctx.beginPath(); ctx.arc(130, y - 12, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = C.esp; ctx.textAlign = "center"; ctx.font = `600 28px ${SANS}`; ctx.fillText(String(i + 1), 130, y - 2);
+        ctx.textAlign = "left"; ctx.font = `400 34px ${SANS}`; ctx.fillStyle = C.esp;
+        const ls = wrap(ctx, t, 760); ls.forEach((l, j) => ctx.fillText(l, 180, y + j * 46)); y += ls.length * 46 + 40;
+      });
+      ctx.font = `400 26px ${SANS}`; ctx.fillStyle = C.ter; ctx.fillText("¿Ardor, picazón o hinchazón que no mejora en 24 h? Escríbenos y consulta al médico.", 110, H - 160, W - 220);
+      footer(ctx, false);
+    }
+
+    if (tipo === "cumple") {
+      frame(ctx, "rgba(201,161,74,.7)");
+      for (let i = 0; i < 60; i++) { const x = (i * 197) % W, y = (i * 331) % (H - 200) + 60; ctx.fillStyle = i % 3 ? "rgba(201,161,74,.55)" : "rgba(247,241,232,.35)"; ctx.beginPath(); ctx.arc(x, y, i % 4 ? 4 : 7, 0, Math.PI * 2); ctx.fill(); }
+      wordmark(ctx, (W - 320) / 2, 130, 320, C.cre, C.dor);
+      arc(ctx, W / 2 - 160, 380, 320, C.dor, 10);
+      ctx.textAlign = "center"; label(ctx, "Hoy celebramos", W / 2, 470, C.dor, "center");
+      ctx.font = `italic 500 120px ${SERIF}`; ctx.fillStyle = C.cre; ctx.fillText("¡Feliz", W / 2, 620); ctx.fillText("cumpleaños!", W / 2, 740);
+      if (nombre) { ctx.font = `600 90px ${SERIF}`; ctx.fillStyle = C.dor; ctx.fillText(nombre, W / 2, 860); }
+      ctx.font = `400 32px ${SANS}`; ctx.fillStyle = "#E9DCC9";
+      wrap(ctx, "Gracias por dejarnos ser parte de tu belleza. Tienes un regalo:", 760).forEach((l, i) => ctx.fillText(l, W / 2, 950 + i * 44));
+      ctx.fillStyle = C.dor; ctx.beginPath(); ctx.roundRect(150, 1050, W - 300, 120, 60); ctx.fill();
+      ctx.fillStyle = C.esp; ctx.font = `600 40px ${SERIF}`; const rl = wrap(ctx, d.regalo || DEF.regalo, W - 380); rl.slice(0, 2).forEach((l, i) => ctx.fillText(l, W / 2, 1100 + i * 42 - (rl.length > 1 ? 18 : -4)));
+      footer(ctx, true);
+    }
+  }
+
+  /* PNG del logotipo para encabezados de Excel */
+  async function logoPNG() {
+    await fonts();
+    const c = document.createElement("canvas"); c.width = 600; c.height = 207; const x = c.getContext("2d");
+    x.fillStyle = C.cre; x.fillRect(0, 0, c.width, c.height); wordmark(x, 20, 10, 560, C.esp);
+    return c.toDataURL("image/png");
+  }
+
+  function texto(tipo, d) {
+    const n = String(d.nombre || "").trim().split(" ")[0];
+    if (tipo === "confirmacion") return `Hola ${n} ✨ Tu cita en Orolia está confirmada.\n\n${d.servicio || ""}\n${d.fecha || ""} · ${d.franja || ""}\n${d.lugar || ""}\n\nAbono recibido: ${d.abono || "-"}\nSaldo el día de la cita: ${d.saldo || "-"}\n\nTen listo un espacio con buena luz. ¡Te esperamos!`;
+    if (tipo === "pago") return `Hola ${n} ✨ Recibimos tu pago de ${d.valor || ""} (${d.concepto || ""}) por ${d.servicio || "tu servicio"}. ¡Gracias!${d.saldo ? "\nSaldo pendiente: " + d.saldo : ""}\n\nRecuerda: si reprogramas con 12 horas o más, tu abono queda como saldo a favor.`;
+    if (tipo === "cuidados") return `Hola ${n} ✨ Estos son tus cuidados después de ${d.procedimiento || ""}:\n\n` + (CUIDADOS[d.procedimiento] || []).map((t, i) => `${i + 1}. ${t}`).join("\n") + `\n\nTodos nuestros productos tienen registro INVIMA, pero cada persona es diferente: si notas alguna reacción, escríbenos.`;
+    if (tipo === "cumple") return `¡Feliz cumpleaños, ${n}! 🎉✨ Gracias por dejarnos ser parte de tu belleza. Tu regalo: ${d.regalo || DEF.regalo}. Agenda respondiendo este mensaje.`;
+    return "";
+  }
+
+  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts };
+})();

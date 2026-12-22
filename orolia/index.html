@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/icono.png">
+<meta property="og:title" content="Orolia · Cejas, pestañas y labios a domicilio">
+<meta property="og:description" content="Lifting, laminado e Hidralips a domicilio en Medellín. Fines de semana con previa cita.">
+<meta property="og:image" content="/hero-rostro.jpg">
+<title>Orolia · Cejas, pestañas y labios a domicilio en Medellín</title>
+<meta name="description" content="Orolia: diseño de cejas, lifting de pestañas, laminado, henna y depilación facial a domicilio en Medellín y el Valle de Aburrá. Agenda por WhatsApp.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+<style>
+:root{
+  --espresso:#3B2A20; --terracota:#A65E3A; --arena:#E9DCC9; --crema:#F7F1E8;
+  --dorado:#C9A14A; --dorado-osc:#7A5C1A; --tinta:#2A1E17; --suave:#6B5647;
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Jost", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--tinta);background:var(--crema);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 28px}
+.eyebrow{font-family:var(--sans);font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--dorado-osc)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--espresso);line-height:1.1}
+h2{font-size:clamp(34px,4.6vw,52px);margin:10px 0 18px}
+h3{font-size:26px}
+.lead{font-size:19px;color:var(--suave);max-width:640px}
+.gold-rule{width:64px;height:2px;background:var(--dorado);border:0;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-weight:500;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:16px 28px;border-radius:999px;border:1px solid var(--espresso);cursor:pointer;transition:all .25s ease}
+.btn-dark{background:var(--espresso);color:var(--crema)}
+.btn-dark:hover{background:var(--terracota);border-color:var(--terracota)}
+.btn-line{background:transparent;color:var(--espresso)}
+.btn-line:hover{background:var(--espresso);color:var(--crema)}
+.btn svg{width:18px;height:18px}
+.wm text{font-family:var(--serif)}
+.wm .sub{font-family:var(--sans)}
+
+header.nav{position:sticky;top:0;z-index:40;background:rgba(247,241,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(59,42,32,.08)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.nav .brand{width:150px;color:var(--espresso)}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav nav a{text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--suave)}
+.nav nav a:hover{color:var(--terracota)}
+.nav .btn{padding:11px 20px;font-size:12px}
+.nav nav a.btn{color:var(--crema)}
+.nav nav a.btn:hover{color:var(--crema)}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--espresso)}
+
+.hero{position:relative;overflow:hidden;padding:90px 0 110px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,82px);font-weight:500;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--terracota)}
+.hero .lead{margin:24px 0 36px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero .facts{display:flex;gap:28px 34px;margin-top:48px;flex-wrap:wrap}
+.hero .facts div{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+.hero .facts b{display:block;font-family:var(--serif);font-size:30px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--espresso)}
+.hero-art{position:relative;aspect-ratio:4/5;border-radius:220px 220px 24px 24px;background:var(--arena);overflow:hidden;box-shadow:0 40px 80px -40px rgba(59,42,32,.45);outline:1px solid var(--dorado);outline-offset:12px}
+.hero-art .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.hero-art .badge{position:absolute;left:50%;transform:translateX(-50%);bottom:18px;white-space:nowrap;background:rgba(247,241,232,.92);border-radius:999px;padding:8px 20px 8px 8px;display:flex;align-items:center;gap:12px}
+.hero-art .badge .icon{width:38px;height:38px;flex:none;border-radius:50%;overflow:hidden}
+.hero-art .badge .icon img{width:100%;height:100%}
+.hero-art .badge p{font-size:14px;line-height:1.4;color:var(--suave)}
+.hero-art .badge strong{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--espresso);display:block}
+
+.strip{background:var(--espresso);color:var(--arena);padding:18px 0;overflow:hidden}
+.strip .row{display:flex;gap:46px;justify-content:center;flex-wrap:wrap;font-size:13px;letter-spacing:.24em;text-transform:uppercase}
+.strip span::before{content:"✦";color:var(--dorado);margin-right:14px}
+
+section{padding:110px 0}
+.center{text-align:center}
+.center .lead,.center .gold-rule{margin-left:auto;margin-right:auto}
+
+.about .intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.portrait{aspect-ratio:1;border-radius:50%;background:var(--arena);position:relative;display:grid;place-items:center}
+.portrait .ring{position:absolute;inset:-14px;border-radius:50%;border:1px solid var(--dorado)}
+.portrait .iso{width:100%;height:100%;border-radius:50%;overflow:hidden}
+.portrait .iso img{width:100%;height:100%;object-fit:cover}
+.about p{margin-bottom:16px;color:var(--suave)}
+.about p strong{color:var(--espresso);font-weight:500}
+.mv{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px}
+.mv article{background:#fff;border-radius:20px;padding:34px 30px;border:1px solid rgba(59,42,32,.07)}
+.mv h3{margin-bottom:12px}
+.mv p{font-size:16px;color:var(--suave)}
+.mv ul{list-style:none;font-size:16px;color:var(--suave)}
+.mv li{padding:5px 0;border-bottom:1px dashed rgba(59,42,32,.12)}
+.mv li:last-child{border:0}
+.mv li b{color:var(--espresso);font-weight:500}
+
+.services{background:var(--arena)}
+.grid-s{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.card{background:var(--crema);border-radius:22px;padding:32px 30px 28px;display:flex;flex-direction:column;position:relative;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(59,42,32,.5)}
+.card .ico{width:52px;height:52px;margin-bottom:22px;color:var(--terracota)}
+.card h3{margin-bottom:8px}
+.card .desc{font-size:15.5px;color:var(--suave);flex:1}
+.card .meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid rgba(59,42,32,.1)}
+.card .price{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--espresso);line-height:1}
+.card .time{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
+.card .reserve{margin-top:18px;justify-content:center;padding:13px 18px;font-size:12px}
+.card.feature{background:var(--espresso);color:var(--arena)}
+.card.feature h3,.card.feature .price{color:var(--crema)}
+.card.feature .desc,.card.feature .time{color:#D8C7B3}
+.card.feature .meta{border-color:rgba(233,220,201,.2)}
+.card.feature .ico{color:var(--dorado)}
+.card.feature .btn{background:var(--dorado);border-color:var(--dorado);color:var(--espresso)}
+.card.feature .btn:hover{background:var(--crema);border-color:var(--crema)}
+.tag{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;padding:6px 12px;border-radius:999px;background:var(--dorado);color:var(--espresso)}
+.note{margin-top:30px;font-size:14px;color:var(--suave);text-align:center}
+
+/* aviso INVIMA */
+.aviso{display:flex;gap:16px;align-items:flex-start;margin:30px auto 0;max-width:860px;padding:20px 24px;border-radius:18px;background:#fff;border:1px solid rgba(201,161,74,.55);text-align:left}
+.aviso svg{width:34px;height:34px;flex:none;color:var(--dorado-osc)}
+.aviso b{display:block;font-family:var(--serif);font-size:21px;font-weight:600;color:var(--espresso);margin-bottom:2px}
+.aviso p{font-size:15px;color:var(--suave);margin:0}
+.bio .aviso{background:rgba(247,241,232,.06);border-color:rgba(201,161,74,.45)}
+.bio .aviso b{color:var(--crema)}.bio .aviso p{color:#D8C7B3}.bio .aviso svg{color:var(--dorado)}
+
+.home .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.steps{counter-reset:s;display:grid;gap:18px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;background:#fff;border-radius:18px;padding:22px 24px;border:1px solid rgba(59,42,32,.07)}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:34px;font-weight:600;color:var(--dorado);line-height:1}
+.step h4{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--espresso);margin-bottom:4px}
+.step p{font-size:15.5px;color:var(--suave)}
+.zones{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.zones span{padding:9px 16px;border-radius:999px;border:1px solid var(--espresso);font-size:13px;letter-spacing:.08em}
+.checklist{list-style:none;display:grid;gap:10px;margin-top:8px}
+.checklist li{display:flex;gap:12px;font-size:16px;color:var(--suave)}
+.checklist li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;border:1.5px solid var(--dorado);background:radial-gradient(circle,var(--dorado) 0 3px,transparent 4px)}
+.policy{margin-top:32px;padding:24px 26px;border-left:2px solid var(--terracota);background:rgba(166,94,58,.06);border-radius:0 14px 14px 0}
+.policy h4{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--espresso);margin-bottom:8px}
+.policy ul{padding-left:18px;font-size:15px;color:var(--suave);display:grid;gap:6px}
+.policy b{color:var(--espresso);font-weight:500}
+
+.bio{background:var(--espresso);color:var(--arena)}
+.bio h2{color:var(--crema)}
+.bio .eyebrow{color:var(--dorado)}
+.bio .lead{color:#D8C7B3}
+.grid-b{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.bcard{border:1px solid rgba(201,161,74,.35);border-radius:20px;padding:28px 24px}
+.bcard .ico{width:40px;height:40px;color:var(--dorado);margin-bottom:18px}
+.bcard h4{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--crema);margin-bottom:8px}
+.bcard p{font-size:15px;color:#D8C7B3}
+.legal{margin-top:40px;font-size:13.5px;color:#BFAE99;text-align:center;max-width:820px;margin-left:auto;margin-right:auto}
+
+.grid-c{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:56px;align-items:start}
+.ccard li b{color:var(--terracota);font-weight:500}
+.ccard{background:#fff;border-radius:20px;padding:28px 24px;border:1px solid rgba(59,42,32,.07)}
+.ccard h3{font-size:24px;margin-bottom:14px}
+.ccard ul{list-style:none;display:grid;gap:10px}
+.ccard li{font-size:15px;color:var(--suave);padding-left:18px;position:relative}
+.ccard li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--dorado)}
+.alert{margin:32px auto 0;max-width:760px;text-align:center;font-size:15px;color:var(--terracota)}
+
+.book .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.book .side p{color:var(--suave);margin-bottom:14px}
+.pay{margin:24px 0 22px;padding:22px 22px;border-radius:16px;background:var(--arena)}
+.paycards{display:grid;gap:8px;margin:12px 0}
+.pc{display:flex;align-items:center;gap:10px;background:var(--crema);border:1px solid rgba(59,42,32,.15);border-radius:12px;padding:10px 12px}
+.pc-l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);min-width:92px}
+.pc b{font-family:var(--serif);font-size:22px;font-weight:600;flex:1}
+.copy{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--espresso);background:transparent;color:var(--espresso);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.copy:hover{background:var(--espresso);color:var(--crema)}
+.btn.pse{width:100%;justify-content:center;margin:4px 0 12px;background:var(--dorado);border-color:var(--dorado);color:var(--espresso)}
+.small{font-size:14px!important;margin:0!important}
+.daynote{font-size:13.5px;color:var(--terracota);min-height:0}
+.contact-line{display:flex;align-items:center;gap:14px;margin-top:26px;text-decoration:none;padding:18px 20px;background:#fff;border-radius:16px;border:1px solid rgba(59,42,32,.08)}
+.contact-line .wa{width:44px;height:44px;border-radius:50%;background:#25D366;display:grid;place-items:center;flex:none}
+.contact-line .wa svg{width:24px;height:24px}
+.contact-line small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.contact-line b{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--espresso)}
+form.booking{background:#fff;border-radius:26px;padding:38px 36px;box-shadow:0 40px 80px -50px rgba(59,42,32,.5);border:1px solid rgba(59,42,32,.06)}
+form h3{margin-bottom:6px}
+form .sub{font-size:15px;color:var(--suave);margin-bottom:26px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label,.lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--espresso)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--crema);border:1px solid rgba(59,42,32,.15);border-radius:12px;padding:13px 14px;outline:none;transition:border .2s}
+input:focus,select:focus,textarea:focus{border-color:var(--dorado);background:#fff}
+textarea{resize:vertical;min-height:80px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips label{cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;font-size:14.5px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid rgba(59,42,32,.2);background:var(--crema);transition:all .2s}
+.chips input:checked+span{background:var(--espresso);color:var(--crema);border-color:var(--espresso)}
+.paypick{margin-top:14px}.paynote{font-size:12.5px;opacity:.75;margin:8px 0 0}#pagar-btn{width:100%;margin-top:10px;cursor:pointer;border:0}
+.chips input:focus-visible+span{outline:2px solid var(--dorado);outline-offset:2px}
+.total{display:flex;justify-content:space-between;align-items:center;margin:24px 0 6px;padding:16px 18px;border-radius:14px;background:var(--arena)}
+.total span{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.total.abono{margin-top:8px;background:var(--espresso);color:var(--arena)}
+.total.abono b{color:var(--dorado)}
+.total b{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--espresso)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--suave);margin:16px 0 22px;text-transform:none;letter-spacing:0;font-weight:300}
+.consent input{margin-top:4px;width:18px;height:18px;accent-color:var(--espresso);flex:none}
+form .btn{display:flex;width:100%;justify-content:center;font-size:14px;background:#1F9E52;border-color:#1F9E52;color:#fff}
+form .btn:hover{background:var(--espresso);border-color:var(--espresso)}
+.err{color:var(--terracota);font-size:14px;margin-top:12px;min-height:20px}
+
+.bono{border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;position:relative;color:#3B2A20;background:linear-gradient(125deg,#8C6A22 0%,#C9A14A 18%,#F3DE9A 34%,#D4AF5A 48%,#9C7A2E 62%,#E8CC7E 78%,#B8913E 100%);box-shadow:0 22px 40px -22px rgba(59,42,32,.6)}
+.bono:before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(59,42,32,.45);border-radius:14px;pointer-events:none}
+.bono .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase}.bono h3{color:#3B2A20;margin:6px 0 4px;font-size:26px}
+.bono .off{font-size:44px;font-weight:500;letter-spacing:.04em;line-height:1.1}.bono .cod{display:inline-block;margin-top:10px;border:1.5px dashed #3B2A20;border-radius:10px;padding:6px 12px;font-weight:500;letter-spacing:.12em;align-self:flex-start}
+.bono .vig{font-size:12.5px;margin-top:8px;opacity:.85}.bono .btn{margin-top:14px;justify-content:center;position:relative;z-index:1}
+.bonorow{display:flex;gap:10px;margin-top:12px}.bonorow input{flex:1}.bonorow .btn{padding:0 18px;cursor:pointer}
+#bono-msg{font-size:13px;margin:6px 0 0}
+.modal{position:fixed;inset:0;background:rgba(43,30,22,.62);display:flex;align-items:center;justify-content:center;z-index:200;padding:18px}
+.modal[hidden]{display:none!important}
+.modal-box{background:var(--crema);border-radius:26px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:30px 26px 24px;position:relative;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.modal-x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--espresso)}
+.modal-box .grid-s{grid-template-columns:1fr;margin-top:18px;gap:16px}
+.promo{background:var(--espresso);color:var(--arena);border-radius:22px;padding:30px;display:flex;flex-direction:column;position:relative}
+.promo h3{color:var(--crema);margin-bottom:8px}.promo .tag+h3{padding-right:84px}.promo .desc{font-size:15.5px;color:#D8C7B3;flex:1}
+.promo .meta{display:flex;align-items:baseline;gap:12px;margin-top:20px}.promo .price{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--dorado)}
+.promo s{color:#BFAE99;font-size:16px}.promo .vig{font-size:13px;color:#BFAE99;margin-top:6px}
+.promo .btn{margin-top:16px;justify-content:center;background:var(--dorado);border-color:var(--dorado);color:var(--espresso)}
+.gift{background:linear-gradient(180deg,var(--crema),#F1E6D4)}
+.gift-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.gift-card{aspect-ratio:1000/635;border-radius:18px;box-shadow:0 30px 60px -25px rgba(59,42,32,.55);background:url(giftcard-base.jpg) center/cover;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16%;container-type:inline-size}
+.gift-card .gwm{position:absolute;top:17%;left:0;right:0;text-align:center;color:#3B2A20}
+.gift-card .gwm b{display:block;font-family:var(--serif);font-weight:600;font-size:12cqw;letter-spacing:.08em;line-height:1}
+.gift-card .gwm span{display:block;font-size:2.3cqw;letter-spacing:.3em;margin-top:1.4cqw}
+.gift-card>b{font-family:var(--sans);font-weight:400;letter-spacing:.06em;font-size:clamp(30px,4.4vw,46px);color:#3B2A20;font-variant-numeric:lining-nums}
+.gift-card small{position:absolute;bottom:8%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:#3B2A20;opacity:.8;text-transform:uppercase}
+.gift .chips{margin-top:6px}
+#gift-out canvas{width:100%;height:auto;border-radius:16px;box-shadow:0 20px 40px -20px rgba(59,42,32,.5);margin:10px 0}
+@media (max-width:960px){.gift-in{grid-template-columns:1fr;gap:34px}}
+.club-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.club .booking .btn{background:var(--espresso);border-color:var(--espresso);color:var(--crema)}
+@media (max-width:960px){.club-in{grid-template-columns:1fr;gap:36px}}
+.faq{background:var(--arena)}
+.faq .list{max-width:820px;margin:46px auto 0}
+details{border-bottom:1px solid rgba(59,42,32,.15);padding:22px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:23px;font-weight:600;color:var(--espresso)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:26px;color:var(--dorado);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--suave);font-size:16px}
+
+footer{background:var(--tinta);color:#CDBBA6;padding:70px 0 34px}
+footer .top{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;align-items:start}
+footer .flogo{width:210px;color:var(--crema)}
+footer h5{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--dorado);font-weight:500;margin-bottom:14px}
+footer p,footer a{font-size:15px;color:#CDBBA6;text-decoration:none}
+footer a:hover{color:var(--crema)}
+footer .social{display:flex;gap:12px;margin-top:4px}
+footer .social a{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,161,74,.45);display:grid;place-items:center}
+footer .social svg{width:20px;height:20px}
+footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,187,166,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#9C8A76}
+
+.wa-float{position:fixed;right:20px;bottom:78px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--espresso);color:var(--crema);text-decoration:none;box-shadow:0 16px 34px -10px rgba(59,42,32,.55);border:1px solid rgba(201,161,74,.55);transition:transform .2s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float .lash{width:46px;height:46px;border-radius:50%;background:var(--crema);display:grid;place-items:center;flex:none;position:relative}
+.wa-float .lash svg{width:30px;height:30px}
+.wa-float .lbl2{display:flex;flex-direction:column;line-height:1.1}
+.wa-float .lbl2 b{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:.01em}
+.wa-float .lbl2 small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dorado)}
+.wa-float .lash::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(201,161,74,.6);animation:pulse 2.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,161,74,.6)}100%{box-shadow:0 0 0 14px rgba(201,161,74,0)}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.wa-float .lash::before{animation:none}}
+
+@media (max-width:960px){
+  .hero .wrap,.about .intro,.home .wrap,.book .wrap{grid-template-columns:1fr;gap:46px}
+  .hero{padding:50px 0 80px}
+  .hero-art{max-width:420px;margin:0 auto;width:100%}
+  .grid-s{grid-template-columns:1fr 1fr}
+  .grid-b,.grid-c{grid-template-columns:1fr 1fr}
+  .mv{grid-template-columns:1fr}
+  .portrait{max-width:320px;margin:0 auto;width:100%}
+  footer .top{grid-template-columns:1fr}
+  .nav nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--crema);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid rgba(59,42,32,.1)}
+  .nav nav.open{display:flex}
+  .menu-btn{display:block}
+  section{padding:80px 0}
+}
+@media (max-width:620px){
+  .wa-float{right:14px;bottom:72px;padding:6px 14px 6px 6px}.wa-float .lbl2 b{font-size:17px}.wa-float .lash{width:40px;height:40px}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .grid-s,.grid-b,.grid-c,.fgrid{grid-template-columns:1fr}
+  form.booking{padding:28px 22px}
+  .strip .row{gap:18px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<div class="modal" id="bienvenida" hidden role="dialog" aria-modal="true" aria-labelledby="bv-t">
+  <div class="modal-box"><button class="modal-x" id="bv-x" aria-label="Cerrar">×</button>
+    <div class="eyebrow">Solo por ahora</div><h2 id="bv-t" style="font-size:36px;margin:6px 0 4px">Especial para ti</h2><hr class="gold-rule">
+    <div class="grid-s" id="bv-list"></div></div></div>
+
+<form hidden method="post" name="nueva-reserva" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="nueva-reserva"><input name="nombre"><input name="cel"><input name="servicios"><input name="fecha"><input name="dia"><input name="franja"><input name="municipio"><input name="barrio"><input name="primera"><input name="notas"><input name="total"><input name="abono"><input name="bot-field"></form>
+<form hidden method="post" name="nuevo-club" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="nuevo-club"><input name="nombre"><input name="cel"><input name="correo"><input name="cumple"><input name="canal"><input name="bot-field"></form>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Orolia, inicio">
+      <svg class="wm" viewBox="0 0 300 92" width="100%" role="img" aria-label="Orolia"><path d="M6 30 Q30 4 56 22" fill="none" stroke="#C9A14A" stroke-width="5" stroke-linecap="round"/><text x="2" y="70" font-size="62" font-weight="600" letter-spacing="9" fill="currentColor">OROLIA</text><text class="sub" x="30" y="90" font-size="11.5" font-weight="500" letter-spacing="3.2" fill="#7A5C1A">CEJAS · PESTAÑAS · LABIOS</text></svg>
+    </a>
+    <nav id="menu">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#domicilio">A domicilio</a>
+      <a href="#bioseguridad">Bioseguridad</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="#promos" id="nav-promos" hidden>Promos</a>
+      <a href="#regalo">Regalos</a>
+      <a href="#club">Club</a>
+      <a href="#reservar" class="btn btn-dark">Reservar</a>
+    </nav>
+    <button class="menu-btn" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('open')">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Estudio de cejas, pestañas y labios · Medellín</div>
+      <h1>Tu mirada,<br><em>en su mejor versión.</em><br>Sin salir de casa.</h1>
+      <p class="lead">En Orolia diseñamos cejas y pestañas que se ven naturales y van con tu rostro. Llevamos el estudio hasta tu puerta, con la misma higiene y cuidado de un consultorio.</p>
+      <div class="ctas">
+        <a href="#reservar" class="btn btn-dark">Agendar mi cita</a>
+        <a href="#servicios" class="btn btn-line">Ver servicios</a>
+      </div>
+      <div class="facts">
+        <div><b>A domicilio</b>Medellín y área metropolitana</div>
+        <div><b>Kit sellado</b>para cada clienta</div>
+        <div><b>Fines de semana</b>con previa cita</div>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <img class="art" src="hero-rostro.jpg" alt="Mujer con cejas laminadas, pestañas con lifting y labios hidratados">
+      <div class="badge">
+        <div class="icon"><img src="icono.png" alt=""></div>
+        <p><strong>Belleza que se ve natural</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"><div class="row"><span>Diseño de cejas</span><span>Lifting de pestañas</span><span>Laminado</span><span>Henna</span><span>Hidralips</span><span>Microneedling de cejas</span><span>Depilación facial</span></div></div>
+
+<section class="about" id="nosotros">
+  <div class="wrap intro">
+    <div class="portrait reveal" aria-hidden="true"><div class="ring"></div><div class="iso"><img src="icono.png" alt=""></div></div>
+    <div class="reveal">
+      <div class="eyebrow">Quiénes somos</div>
+      <h2>Detrás de Orolia hay una mujer como tú</h2>
+      <hr class="gold-rule">
+      <p>Soy <strong>Diana</strong>. Soy administradora de empresas y especialista en alta gerencia, y sobre todo esposa y mamá de una familia que me inspira cada día. Sé lo que es tener la agenda llena y poco tiempo para una misma.</p>
+      <p>Por eso creé <strong>Orolia</strong>: un estudio que va hasta tu casa para que te cuides sin trancones, sin salas de espera y sin descuidar lo que más quieres. Cada cita la atiendo con orden, puntualidad, higiene y el detalle de quien entiende que tu rostro es tu carta de presentación.</p>
+      <p>El nombre viene de <em>oro</em>: lo valioso que ya tienes y que solo necesita resaltarse.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="mv">
+      <article class="reveal"><div class="eyebrow">Misión</div><h3>Resaltar, no transformar</h3><p>Realzar la belleza natural de cada mujer con servicios de cejas, pestañas y labios hechos a la medida de su rostro, llevados hasta su hogar con altos estándares de bioseguridad, puntualidad y calidez.</p></article>
+      <article class="reveal"><div class="eyebrow">Visión</div><h3>Referente en Medellín</h3><p>Para 2029, ser el estudio de belleza de la mirada a domicilio más recomendado del Valle de Aburrá, y contar con un espacio propio en tonos tierra y dorado donde cada clienta se sienta en casa.</p></article>
+      <article class="reveal"><div class="eyebrow">Valores</div><h3>Lo que nos guía</h3><ul><li><b>Cuidado:</b> higiene sin excepciones</li><li><b>Honestidad:</b> te decimos qué te favorece</li><li><b>Puntualidad:</b> tu tiempo vale</li><li><b>Cercanía:</b> trato de amiga, rigor de profesional</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="promos" id="promos" hidden>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Promociones</div>
+      <h2>Combos, bonos y ofertas</h2>
+      <hr class="gold-rule">
+    </div>
+    <div class="grid-s" id="promo-list"></div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Servicios y precios</div>
+      <h2>Elige tu servicio y agenda en un minuto</h2>
+      <hr class="gold-rule">
+      <p class="lead">Todos los servicios incluyen valoración de visajismo, material desechable y kit sellado. Precios en pesos colombianos.</p>
+    </div>
+    <div class="grid-s">
+      <article class="card reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 Q26 14 46 24" stroke-width="3"/><path d="M10 38 h32" stroke-width="1.5" stroke-dasharray="2 4"/></svg><h3>Diseño de cejas con hilo</h3><p class="desc">Visajismo para encontrar la forma que va con tu rostro y depilación con hilo, precisa y suave con la piel.</p><div class="meta"><span class="price">$30.000</span><span class="time">30 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="cejas">Reservar</a></article>
+      <article class="card reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 28 Q26 12 46 22" stroke-width="5"/><circle cx="40" cy="40" r="5"/><path d="M40 35 v-6"/></svg><h3>Cejas con hilo + henna</h3><p class="desc">Diseño con hilo y pigmento de henna que rellena espacios y define la forma. El color en piel dura de 5 a 10 días.</p><div class="meta"><span class="price">$50.000</span><span class="time">50 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="henna">Reservar</a></article>
+      <article class="card reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 Q26 42 46 26"/><path d="M12 30 l-4 -8 M19 34 l-2 -9 M26 35 v-9 M33 34 l2 -9 M40 30 l4 -8"/></svg><h3>Lifting de pestañas</h3><p class="desc">Curvatura natural desde la raíz con tinte, para una mirada abierta sin pestañina ni encrespador.</p><div class="meta"><span class="price">$85.000</span><span class="time">60 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="lifting">Reservar</a></article>
+      <article class="card reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 Q26 14 46 24" stroke-width="3"/><path d="M12 28 l1 -6 M18 25 l1 -6 M24 22 l1 -6 M30 21 l1 -6 M36 21 l1 -6 M42 22 l1 -6"/></svg><h3>Laminado de cejas</h3><p class="desc">Cejas peinadas, ordenadas y con efecto de más volumen. Incluye diseño, tinte y nutrición.</p><div class="meta"><span class="price">$90.000</span><span class="time">60 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="laminado">Reservar</a></article>
+      <article class="card feature reveal"><span class="tag">Más pedido</span><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 18 Q26 6 44 14" stroke-width="3"/><path d="M8 32 Q26 46 44 32"/><path d="M14 36 l-3 -6 M22 39 l-1 -7 M30 39 l1 -7 M38 36 l3 -6"/></svg><h3>Combo Mirada Orolia</h3><p class="desc">Lifting de pestañas + laminado de cejas en una sola cita. Ahorras $15.000.</p><div class="meta"><span class="price">$160.000</span><span class="time">2 h</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="combo">Reservar</a></article>
+      <article class="card reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40 h24 l-3 -18 h-18z"/><path d="M20 22 q6 -12 12 0"/><path d="M26 8 v6"/></svg><h3>Depilación facial con cera</h3><p class="desc">Cera tibia de calidad, palito nuevo para cada clienta. Bozo $12.000 · Mentón $12.000 · Facial completa (bozo, mentón, patillas y entrecejo) $30.000. Ideal para sumar a cualquier servicio.</p><div class="meta"><span class="price">Desde $12.000</span><span class="time">10 a 25 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="cera-facial">Reservar</a></article>
+      <article class="card reveal"><span class="tag">Nuevo</span><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30 Q26 14 46 24" stroke-width="3"/><path d="M14 27 v-5 M20 24 v-5 M26 22 v-5 M32 21 v-5 M38 21 v-5" stroke-width="1.5"/><circle cx="14" cy="36" r="1"/><circle cx="22" cy="38" r="1"/><circle cx="30" cy="38" r="1"/><circle cx="38" cy="36" r="1"/></svg><h3>Restauración de cejas con microneedling</h3><p class="desc">Para cejas despobladas o con huecos por depilación excesiva. Con dermapen de agujas muy finas abrimos microcanales en la zona y aplicamos un sérum fortalecedor que estimula la circulación y el folículo. Se recomiendan de 4 a 6 sesiones, una cada 15 a 21 días: paquete de 4 sesiones $380.000.</p><div class="meta"><span class="price">$110.000</span><span class="time">45 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="micro">Reservar</a></article>
+      <article class="card reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 26 Q16 16 26 22 Q36 16 46 26 Q36 40 26 40 Q16 40 6 26Z"/><path d="M6 26 Q26 30 46 26"/></svg><h3>Hidralips</h3><p class="desc">Hidratación profunda y color natural para labios suaves y uniformes. Se recomiendan 3 sesiones cada 15 días: paquete $270.000. No se realiza con herpes labial activo.</p><div class="meta"><span class="price">$100.000</span><span class="time">60 min</span></div><a href="#reservar" class="btn btn-dark reserve" data-book="labios">Reservar</a></article>
+    </div>
+    <div class="aviso reveal">
+      <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6 l16 6 v12 c0 10 -7 18 -16 22 c-9 -4 -16 -12 -16 -22 V12z"/><path d="M19 26 l5 5 l9 -10"/></svg>
+      <div><b>Productos con registro INVIMA y bioseguridad en cada cita</b><p>Todos los productos que usamos cuentan con registro INVIMA y cumplimos los protocolos de bioseguridad. Aun así, cada persona es diferente: cualquier producto puede causar una reacción o alergia, porque no sabemos de antemano cómo va a responder tu piel. Cuéntanos antes de la cita si tienes alergias o sensibilidad.</p></div>
+    </div>
+    <p class="note">Estamos en La Estrella: allí el domicilio no tiene costo. Para Sabaneta, Itagüí, Caldas, Envigado, Medellín y Bello el valor del domicilio se confirma por WhatsApp antes de la cita.</p>
+  </div>
+</section>
+
+<section class="home" id="domicilio">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Servicio a domicilio</div>
+      <h2>El estudio llega a tu casa</h2>
+      <hr class="gold-rule">
+      <p class="lead">Llevamos todo: camilla o silla, lámpara de luz blanca, instrumental desinfectado y los productos para tu servicio. Tú solo eliges el lugar.</p>
+      <div class="zones"><span>Medellín</span><span>Envigado</span><span>Sabaneta</span><span>Itagüí</span><span>Bello</span><span>La Estrella</span></div>
+      <div class="lbl" style="margin-bottom:10px">Qué necesitamos de tu parte</div>
+      <ul class="checklist">
+        <li>Un espacio limpio, con buena luz y cerca de un tomacorriente.</li>
+        <li>Una mesa o superficie donde poner el kit.</li>
+        <li>Llegar al servicio sin maquillaje en la zona a tratar.</li>
+        <li>Contarnos antes si tienes alergias, embarazo o tratamientos en la piel.</li>
+      </ul>
+      <div class="policy">
+        <h4>Horarios y políticas de la cita</h4>
+        <ul>
+          <li><b>Atendemos sábados y domingos con previa cita.</b> Entre semana, pregúntanos primero la disponibilidad.</li>
+          <li>Tu cita queda reservada al pagar el <b>50 % del valor</b> de los servicios. El otro 50 % se paga el día de la cita.</li>
+          <li><b>No hacemos devolución de dinero.</b> Si cancelas o reprogramas con mínimo 12 horas de anticipación, tu abono queda como saldo a favor para una nueva fecha.</li>
+          <li>Si avisas con menos de 12 horas o no estás en el lugar, el abono no se puede usar para reprogramar.</li>
+          <li>Nuestros productos tienen <b>registro INVIMA</b>, pero cada persona es diferente y cualquier producto puede causar alergia. Avísanos si tienes alergias o piel sensible.</li>
+          <li>Tolerancia de espera: 15 minutos.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><div><h4>Elige tu servicio</h4><p>Revisa el catálogo y marca uno o varios servicios en el formulario de reserva.</p></div></div>
+      <div class="step"><div><h4>Escoge fecha y lugar</h4><p>Elige sábado o domingo, la franja horaria y el barrio donde te atendemos. Si necesitas un día entre semana, te confirmamos si hay disponibilidad.</p></div></div>
+      <div class="step"><div><h4>Confirma por WhatsApp</h4><p>Tu solicitud llega a nuestro WhatsApp. Confirmamos disponibilidad y valor del domicilio y te enviamos los datos para el abono.</p></div></div>
+      <div class="step"><div><h4>Paga el 50 % y listo</h4><p>Con el abono tu cita queda reservada. Antes de empezar firmas el consentimiento informado.</p></div></div>
+      <div class="step"><div><h4>Relájate</h4><p>Llegamos puntuales, montamos el espacio, hacemos el servicio y dejamos todo limpio. Te dejamos tus cuidados posteriores por escrito.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bio" id="bioseguridad">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Normas de bioseguridad</div>
+      <h2>Tu salud va primero</h2>
+      <hr class="gold-rule">
+      <p class="lead">Seguimos un protocolo de higiene en cada cita, en tu casa igual que en un estudio.</p>
+    </div>
+    <div class="grid-b">
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40 V22 a3 3 0 0 1 6 0 V30 M20 22 V16 a3 3 0 0 1 6 0 V30 M26 18 a3 3 0 0 1 6 0 V30 M32 22 a3 3 0 0 1 6 0 V34 c0 6 -5 10 -11 10 h-2 c-5 0 -8 -2 -11 -6"/></svg><h4>Manos limpias</h4><p>Lavado de manos y gel antibacterial antes y después de cada servicio, y guantes de nitrilo nuevos para cada clienta.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20 q18 -8 36 0 v10 q-18 14 -36 0z"/><path d="M8 22 h-4 M44 22 h4 M16 24 h20 M16 30 h20"/></svg><h4>Protección personal</h4><p>Tapabocas, cabello recogido y bata limpia. Ponemos sábana o protector desechable en la camilla o silla.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="36" height="26" rx="4"/><path d="M18 16 v-4 h16 v4 M26 24 v10 M21 29 h10"/></svg><h4>Kit sellado</h4><p>Cepillos, microbrush, hilo, aplicadores y almohadillas son de un solo uso. Abrimos el kit frente a ti.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 6 l16 6 v12 c0 10 -7 18 -16 22 c-9 -4 -16 -12 -16 -22 V12z"/><path d="M19 26 l5 5 l9 -10"/></svg><h4>Instrumental desinfectado</h4><p>Pinzas, tijeras y bandejas se lavan y desinfectan con alto nivel y se transportan en estuche cerrado.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44 V18 h10 v26 M18 18 v-6 h6 l4 -4"/><path d="M34 22 c4 6 6 9 6 12 a6 6 0 0 1 -12 0 c0 -3 2 -6 6 -12z"/></svg><h4>Superficies limpias</h4><p>Limpiamos con alcohol al 70 % la zona de trabajo antes de empezar y al terminar.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="8" width="32" height="38" rx="5"/><path d="M18 20 h16 M18 28 h16 M18 36 h9"/><circle cx="36" cy="36" r="5"/></svg><h4>Registro INVIMA</h4><p>Todos los productos que usamos cuentan con registro INVIMA. Cada persona es diferente, así que cualquier producto puede causar alergia: cuéntanos si eres sensible.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 h18 l8 8 v32 h-26z M32 6 v8 h8"/><path d="M20 24 h14 M20 31 h14 M20 38 h8"/></svg><h4>Valoración y consentimiento</h4><p>Revisamos tu historial (alergias, embarazo, infecciones en ojos o piel) y firmas el consentimiento informado.</p></div>
+      <div class="bcard reveal"><svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16 h28 l-3 28 h-22z M18 16 v-6 h16 v6"/><path d="M22 24 v12 M30 24 v12"/></svg><h4>Manejo de residuos</h4><p>Los residuos van en bolsas y recipientes según su tipo y los cortopunzantes en guardián. Nada queda en tu casa.</p></div>
+    </div>
+    <p class="legal">Orolia realiza únicamente procedimientos estéticos no invasivos. Antes de cada servicio diligenciamos una ficha de valoración y el consentimiento informado. Los residuos se manejan según la normativa sanitaria vigente (Resolución 591 de 2024) y tus datos se tratan conforme a la Ley 1581 de 2012.</p>
+  </div>
+</section>
+
+<section class="care" id="cuidados">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Cuidados después del servicio</div>
+      <h2>Para que el resultado te dure más</h2>
+      <hr class="gold-rule">
+      <p class="lead">Después de cada cita te dejamos estas indicaciones por escrito. Aquí las tienes siempre a la mano.</p>
+    </div>
+    <div class="grid-c">
+      <article class="ccard reveal"><h3>Lifting de pestañas</h3><ul>
+        <li>Primeras 24 horas: no las mojes, no uses vapor, sauna ni piscina.</li>
+        <li>No apliques pestañina ni encrespador en 24 horas, y el encrespador nunca hace falta.</li>
+        <li>No las frotes; la primera noche duerme boca arriba si puedes.</li>
+        <li>Desde el día 3, peínalas y nútrelas con un sérum o aceite para pestañas.</li></ul></article>
+      <article class="ccard reveal"><h3>Laminado de cejas</h3><ul>
+        <li>Primeras 24 horas: sin agua, sin maquillaje y sin cremas en las cejas.</li>
+        <li>Péinalas cada mañana hacia arriba con un cepillo limpio.</li>
+        <li>Desde el día 2, nútrelas con aceite o sérum para mantener el pelo hidratado.</li>
+        <li>Evita exfoliantes y ácidos sobre la zona.</li></ul></article>
+      <article class="ccard reveal"><h3>Cejas con henna</h3><ul>
+        <li>No mojes las cejas en las primeras 12 a 24 horas.</li>
+        <li>Lava la zona con agua y un limpiador suave; sin exfoliantes ni desmaquillantes con aceite.</li>
+        <li>Evita el sol directo prolongado, piscina y sauna para que el color dure más.</li>
+        <li>No rasques la piel aunque se vea el pigmento.</li></ul></article>
+      <article class="ccard reveal"><h3>Restauración de cejas con microneedling</h3><ul>
+        <li><b>Antes:</b> no se realiza si tienes heridas, granitos, dermatitis o infección en la zona, si estás en embarazo o lactancia, si tomas anticoagulantes, si usaste isotretinoína en los últimos 6 meses o si haces queloides. Avísanos.</li>
+        <li>Es normal un enrojecimiento leve las primeras horas.</li>
+        <li>Primeras 24 horas: no toques la zona, sin maquillaje, sin agua caliente y sin ejercicio intenso.</li>
+        <li>48 horas: sin sol directo, piscina, sauna ni vapor. Usa protector solar a partir del segundo día.</li>
+        <li>Por 7 días no uses exfoliantes, retinol ni ácidos, y no te hagas tinte, henna ni laminado en las cejas.</li>
+        <li>Aplica en casa el sérum indicado todos los días, entre sesiones, para mejores resultados.</li></ul></article>
+      <article class="ccard reveal"><h3>Hilo y cera</h3><ul>
+        <li>Es normal un leve enrojecimiento que pasa en unas horas.</li>
+        <li>Primeras 24 horas: sin maquillaje en la zona, sin sol directo, piscina ni sauna.</li>
+        <li>Puedes aplicar aloe vera o una crema calmante sin perfume.</li>
+        <li>No exfolies la zona durante 48 horas y no toques con las manos sucias.</li></ul></article>
+      <article class="ccard reveal"><h3>Hidralips</h3><ul>
+        <li><b>Antes:</b> si tienes herpes labial (fuego o calentura), no se realiza el procedimiento hasta que estés totalmente sana. Avísanos y reprogramamos.</li>
+        <li>Las primeras horas puede haber leve inflamación o enrojecimiento: aplica frío envuelto en una tela limpia.</li>
+        <li>Primeras 24 horas: sin maquillaje ni labial, y evita comidas muy calientes o picantes.</li>
+        <li>No arranques la piel que se desprenda y no muerdas los labios.</li>
+        <li>Hidrata con el bálsamo indicado varias veces al día y usa protector solar labial.</li></ul></article>
+    </div>
+    <p class="alert reveal">Todos nuestros productos tienen registro INVIMA, pero cada persona es diferente. Si tienes ardor, picazón, hinchazón u ojo irritado que no mejora en 24 horas, escríbenos y consulta con un médico.</p>
+  </div>
+</section>
+
+<section class="book" id="reservar">
+  <div class="wrap">
+    <div class="side reveal">
+      <div class="eyebrow">Reserva en línea</div>
+      <h2>Agenda tu cita</h2>
+      <hr class="gold-rule">
+      <p>Llena el formulario y se abrirá WhatsApp con tu solicitud lista para enviar. Atendemos <b>sábados y domingos</b>; entre semana te confirmamos primero si hay disponibilidad.</p>
+      <div class="pay">
+        <div class="lbl">Medios de pago</div>
+        <div class="paycards">
+          <div class="pc"><span class="pc-l">Nequi</span><b>321 649 5458</b><button type="button" class="copy" data-copy="3216495458">Copiar</button></div>
+          <div class="pc"><span class="pc-l">Bancolombia ahorros</span><b>91266525341</b><button type="button" class="copy" data-copy="91266525341">Copiar</button></div>
+        </div>
+        <a class="btn pse" id="pse-btn" href="https://checkout.wompi.co/l/VPOS_qRwn4i" target="_blank" rel="noopener">Pagar con PSE o tarjeta</a>
+        <p class="small">Titular: Diana Yhiset Correa Tobón. Reserva con el 50 % y envíanos el comprobante por WhatsApp. El saldo puede ser en efectivo el día de la cita. No hacemos devoluciones; con aviso de 12 horas o más tu abono queda como saldo a favor.</p>
+      </div>
+      <p>¿Prefieres hablar primero? Escríbenos directamente.</p>
+      <a class="contact-line" href="https://wa.me/573216495458?text=Hola%20Orolia%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios" target="_blank" rel="noopener">
+        <span class="wa"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2C8.9 3.2 3.2 8.9 3.2 16c0 2.3.6 4.5 1.7 6.4L3.1 28.9l6.7-1.8c1.9 1 4 1.6 6.2 1.6 7.1 0 12.8-5.7 12.8-12.8S23.1 3.2 16 3.2zm0 23.3c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6 0-5.8 4.7-10.5 10.5-10.5S26.5 10.1 26.5 16 21.8 26.5 16 26.5z"/></svg></span>
+        <span><small>WhatsApp</small><b>321 649 5458</b></span>
+      </a>
+    </div>
+    <form class="booking reveal" id="booking" novalidate>
+      <h3>Solicitud de cita</h3>
+      <p class="sub">Toma menos de un minuto.</p>
+      <div class="fgrid">
+        <div class="field full">
+          <span class="lbl">Servicios</span>
+          <div class="chips" id="chips"><label><input type="checkbox" id="svc-cejas" value="Diseño de cejas con hilo" data-price="30000"><span>Diseño de cejas con hilo</span></label><label><input type="checkbox" id="svc-henna" value="Cejas con hilo + henna" data-price="50000"><span>Cejas con hilo + henna</span></label><label><input type="checkbox" id="svc-lifting" value="Lifting de pestañas" data-price="85000"><span>Lifting de pestañas</span></label><label><input type="checkbox" id="svc-laminado" value="Laminado de cejas" data-price="90000"><span>Laminado de cejas</span></label><label><input type="checkbox" id="svc-combo" value="Combo Mirada Orolia" data-price="160000"><span>Combo Mirada Orolia</span></label><label><input type="checkbox" id="svc-micro" value="Restauración de cejas con microneedling" data-price="110000"><span>Restauración de cejas con microneedling</span></label><label><input type="checkbox" id="svc-cera-bozo" value="Cera bozo" data-price="12000"><span>Cera bozo</span></label><label><input type="checkbox" id="svc-cera-menton" value="Cera mentón" data-price="12000"><span>Cera mentón</span></label><label><input type="checkbox" id="svc-cera-facial" value="Cera facial completa" data-price="30000"><span>Cera facial completa</span></label><label><input type="checkbox" id="svc-labios" value="Hidralips" data-price="100000"><span>Hidralips</span></label></div>
+        </div>
+        <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre"></div>
+        <div class="field"><label for="cel">Celular</label><input id="cel" name="cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></div>
+        <div class="field"><label for="fecha">Fecha</label><input id="fecha" name="fecha" type="date"><span class="daynote" id="daynote"></span></div>
+        <div class="field"><label for="franja">Franja horaria</label>
+          <select id="franja" name="franja"><option value="">Selecciona</option><option>Mañana (8:00 a 12:00)</option><option>Tarde (12:00 a 5:00)</option><option>Noche (5:00 a 8:00)</option></select></div>
+        <div class="field"><label for="municipio">Municipio</label>
+          <select id="municipio" name="municipio"><option value="">Selecciona</option><option>Medellín</option><option>Envigado</option><option>Sabaneta</option><option>Itagüí</option><option>Bello</option><option>La Estrella</option><option>Otro</option></select></div>
+        <div class="field"><label for="barrio">Barrio</label><input id="barrio" name="barrio" placeholder="Ej.: Laureles"></div>
+        <div class="field full"><label for="primera">¿Es tu primera vez con estos servicios?</label>
+          <select id="primera" name="primera"><option value="">Selecciona</option><option>Sí, es mi primera vez</option><option>No, ya me lo he hecho antes</option></select></div>
+        <div class="field full"><label for="notas">Comentarios (opcional)</label><textarea id="notas" name="notas" placeholder="Alergias, embarazo, lo que quieras contarnos"></textarea></div>
+      </div>
+      <div class="field full"><label for="bono-cod">¿Tienes un bono de descuento?</label>
+        <div class="bonorow"><input id="bono-cod" placeholder="Escribe el código" autocomplete="off" style="text-transform:uppercase"><button type="button" class="btn btn-dark" id="bono-apl">Aplicar</button></div>
+        <p id="bono-msg" role="status"></p></div>
+      <div class="total" id="desc-row" hidden><span id="desc-lbl">Descuento</span><b id="desc">-$0</b></div>
+      <div class="total"><span>Valor estimado de servicios</span><b id="total">$0</b></div>
+      <div class="total abono"><span>Abono para reservar (50 %)</span><b id="abono">$0</b></div>
+      <div class="field full paypick"><label>¿Cuánto quieres pagar ahora?</label>
+        <div class="chips"><label><input type="radio" name="pct" value="50" checked><span>Abono del 50 %</span></label><label><input type="radio" name="pct" value="100"><span>El 100 % del valor</span></label></div></div>
+      <div class="total abono"><span id="pagar-lbl">Valor a pagar ahora</span><b id="pagar">$0</b></div>
+      <label class="consent"><input type="checkbox" id="acepto"> Acepto las políticas de la cita (abono del 50 %, sin devolución de dinero, reprogramación con mínimo 12 horas), entiendo que aunque los productos tienen registro INVIMA cada persona reacciona diferente, y autorizo el tratamiento de mis datos para gestionar esta reserva (Ley 1581 de 2012).</label>
+      <a href="https://wa.me/573216495458" target="_blank" rel="noopener" class="btn send" id="send"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2C8.9 3.2 3.2 8.9 3.2 16c0 2.3.6 4.5 1.7 6.4L3.1 28.9l6.7-1.8c1.9 1 4 1.6 6.2 1.6 7.1 0 12.8-5.7 12.8-12.8S23.1 3.2 16 3.2zm0 23.3c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6 0-5.8 4.7-10.5 10.5-10.5S26.5 10.1 26.5 16 21.8 26.5 16 26.5z"/></svg> Enviar solicitud por WhatsApp</a>
+      <button type="button" class="btn pse" id="pagar-btn">Pagar ahora con PSE o tarjeta</button>
+      <p class="small paynote" id="paynote">El valor se llena solo en Wompi según los servicios que elegiste.</p>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section class="gift" id="regalo">
+  <div class="wrap">
+    <div class="gift-in">
+      <div>
+        <div class="eyebrow">Tarjetas de regalo</div>
+        <h2>Regala un momento para ella</h2>
+        <hr class="gold-rule">
+        <p class="lead">Una tarjeta dorada de Orolia para cejas, pestañas o labios, con el estudio en su casa. Ideal para cumpleaños, amor y amistad, Navidad o el Día de la Madre.</p>
+        <div class="gift-card" id="gift-prev" style="margin-top:26px" aria-label="Vista previa de la tarjeta de regalo"><div class="gwm"><b>OROLIA</b><span>TARJETA DE REGALO</span></div><b id="gift-prev-v">$100.000</b><small id="gift-prev-p">Para: alguien especial</small></div>
+        <p class="small" style="margin-top:16px">Válida por 6 meses para cualquier servicio. No es canjeable por dinero. Si el servicio cuesta más, se paga la diferencia; si cuesta menos, el saldo queda para otra cita.</p>
+      </div>
+      <form class="booking" id="gift-form" novalidate>
+        <div class="field full"><label>Valor de la tarjeta</label>
+          <div class="chips" id="gift-vals"><label><input type="radio" name="gv" value="50000"><span>$50.000</span></label><label><input type="radio" name="gv" value="100000" checked><span>$100.000</span></label><label><input type="radio" name="gv" value="150000"><span>$150.000</span></label><label><input type="radio" name="gv" value="160000"><span>Combo Mirada $160.000</span></label><label><input type="radio" name="gv" value="200000"><span>$200.000</span></label><label><input type="radio" name="gv" value="otro"><span>Otro valor</span></label></div></div>
+        <div class="fgrid" style="margin-top:14px">
+          <div class="field full" id="gift-otro-w" hidden><label for="gift-otro">Otro valor (desde $35.000)</label><input id="gift-otro" inputmode="numeric" placeholder="Ej.: 120000"></div>
+          <div class="field"><label for="gift-para">Para</label><input id="gift-para" placeholder="Nombre de quien la recibe"></div>
+          <div class="field"><label for="gift-de">De</label><input id="gift-de" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="field"><label for="gift-cel">Tu WhatsApp</label><input id="gift-cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></div>
+          <div class="field"><label for="gift-correo">Tu correo (opcional)</label><input id="gift-correo" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+          <div class="field full"><label for="gift-msg">Mensaje (opcional)</label><input id="gift-msg" maxlength="120" placeholder="Ej.: ¡Feliz cumpleaños, te lo mereces!"></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="gift-acepto"> Acepto las condiciones de la tarjeta de regalo y el tratamiento de mis datos para gestionar la compra (Ley 1581 de 2012).</label>
+        <button type="button" class="btn pse" id="gift-btn" style="width:100%;cursor:pointer;border:0">Comprar y pagar con PSE o tarjeta</button>
+        <p class="small paynote">Al aprobarse el pago, aquí mismo te aparece la tarjeta con su código para descargarla o enviarla por WhatsApp. ¿La prefieres impresa en dorado? Escríbenos.</p>
+        <p class="err" id="gift-err" role="alert"></p>
+        <div id="gift-out" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="club" id="club">
+  <div class="wrap">
+    <div class="club-in">
+      <div>
+        <div class="eyebrow">Club Orolia</div>
+        <h2>Recibe promos antes que nadie</h2>
+        <hr class="gold-rule">
+        <p class="lead">Déjanos tus datos y te avisamos de descuentos, combos y fechas disponibles. Y en tu cumpleaños, un detalle especial.</p>
+      </div>
+      <form class="booking" id="club-form" novalidate>
+        <div class="fgrid">
+          <div class="field full"><label for="c-nombre">Nombre</label><input id="c-nombre" autocomplete="name" placeholder="Tu nombre"></div>
+          <div class="field"><label for="c-cel">WhatsApp</label><input id="c-cel" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 000 0000"></div>
+          <div class="field"><label for="c-correo">Correo</label><input id="c-correo" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+          <div class="field"><label for="c-canal">Prefiero recibir por</label><select id="c-canal"><option>WhatsApp</option><option>Correo</option><option>Ambos</option></select></div>
+          <div class="field"><label for="c-cumple">Cumpleaños (opcional)</label><input id="c-cumple" placeholder="Ej.: 14 de marzo"></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="c-acepto"> Autorizo a Orolia a enviarme promociones por WhatsApp y correo y a tratar mis datos para este fin (Ley 1581 de 2012). Puedo pedir que me retiren cuando quiera.</label>
+        <button type="submit" class="btn btn-dark" style="width:100%;justify-content:center">Unirme al club</button>
+        <p class="err" id="club-msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow">Preguntas frecuentes</div>
+      <h2>Lo que más nos preguntan</h2>
+    </div>
+    <div class="list">
+      <details><summary>¿Cuánto dura el lifting de pestañas?</summary><p>Entre 6 y 8 semanas, según el ciclo natural de tus pestañas y los cuidados en casa.</p></details>
+      <details><summary>¿Y el laminado de cejas?</summary><p>Entre 4 y 6 semanas. Las primeras 24 horas no se mojan ni se maquillan.</p></details>
+      <details><summary>¿Los productos son seguros? ¿Pueden darme alergia?</summary><p>Todos los productos que usamos tienen registro INVIMA y cumplimos los protocolos de bioseguridad. Aun así, cada persona es diferente y cualquier producto puede causar una reacción o alergia, porque no conocemos de antemano cómo responde tu piel. Cuéntanos antes de la cita si tienes alergias, piel sensible o has tenido reacciones antes.</p></details>
+      <details><summary>¿Qué es la restauración de cejas con microneedling?</summary><p>Es un tratamiento para cejas despobladas, con huecos o que crecen débiles. Con un dermapen de agujas muy finas se hacen microcanales en la piel de la ceja y se aplica un sérum fortalecedor; esto estimula la circulación y ayuda a que el vello crezca más fuerte. Se recomiendan de 4 a 6 sesiones, una cada 15 a 21 días, y luego mantenimiento cada 2 o 3 meses. Los resultados se ven de forma gradual y varían en cada persona. Si la caída de vello es repentina o en parches, primero consulta con un dermatólogo.</p></details>
+      <details><summary>¿Puedo hacerme Hidralips si tengo herpes labial?</summary><p>No. Si tienes herpes labial activo (fuego o calentura) esperamos a que estés totalmente sana para hacer el procedimiento. Avísanos apenas lo notes y reprogramamos tu cita.</p></details>
+      <details><summary>¿Puedo hacerme los servicios si estoy embarazada o lactando?</summary><p>Cuéntanos antes de agendar. Hay servicios que preferimos aplazar y otros que se pueden hacer con indicación de tu médico.</p></details>
+      <details><summary>¿Cómo reservo y pago?</summary><p>Reservas con el 50 % del valor en línea con Wompi (PSE o tarjeta), por Nequi (321 649 5458) o transferencia a la cuenta de ahorros Bancolombia 91266525341, a nombre de Diana Yhiset Correa Tobón. Si pagas por fuera de Wompi, envíanos el comprobante por WhatsApp. El saldo lo pagas el día de la cita, también en efectivo.</p></details>
+      <details><summary>¿Y si tengo que cancelar?</summary><p>No hacemos devolución de dinero. Si nos avisas con mínimo 12 horas de anticipación, tu abono queda como saldo a favor para reprogramar. Con menos de 12 horas el abono no se puede usar.</p></details>
+      <details><summary>¿Atienden entre semana?</summary><p>Nuestros servicios son los fines de semana con previa cita. Entre semana escríbenos y te contamos si hay disponibilidad.</p></details>
+      <details><summary>¿Atienden grupos o eventos?</summary><p>Sí. Para planes de amigas, novias o eventos escríbenos y armamos un plan especial.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><div class="flogo"><svg class="wm" viewBox="0 0 300 92" width="100%" role="img" aria-label="Orolia, cejas, pestañas y labios"><path d="M6 30 Q30 4 56 22" fill="none" stroke="#C9A14A" stroke-width="5" stroke-linecap="round"/><text x="2" y="70" font-size="62" font-weight="600" letter-spacing="9" fill="currentColor">OROLIA</text><text class="sub" x="30" y="90" font-size="11.5" font-weight="500" letter-spacing="3.2" fill="#C9A14A">CEJAS · PESTAÑAS · LABIOS</text></svg></div><p style="margin-top:18px;max-width:320px">Estudio de cejas, pestañas y labios a domicilio en Medellín y el Valle de Aburrá.</p></div>
+      <div><h5>Contacto</h5>
+        <p><a href="https://wa.me/573216495458" target="_blank" rel="noopener">WhatsApp 321 649 5458</a></p>
+        <p>Sábados y domingos con previa cita</p><p>Entre semana: consulta disponibilidad</p>
+      </div>
+      <div><h5>Síguenos</h5>
+        <div class="social">
+          <a href="https://wa.me/573216495458" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2C8.9 3.2 3.2 8.9 3.2 16c0 2.3.6 4.5 1.7 6.4L3.1 28.9l6.7-1.8c1.9 1 4 1.6 6.2 1.6 7.1 0 12.8-5.7 12.8-12.8S23.1 3.2 16 3.2zm0 23.3c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1 1.1-3.9-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6 0-5.8 4.7-10.5 10.5-10.5S26.5 10.1 26.5 16 21.8 26.5 16 26.5z"/></svg></a>
+          <a href="https://www.instagram.com/orolia.medellin/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A14A" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#C9A14A" stroke="none"/></svg></a>
+        </div>
+        <p style="margin-top:12px">Instagram: @orolia.medellin</p>
+      </div>
+    </div>
+    <div class="bottom"><span>© 2026 Orolia · Medellín, Colombia</span><span>Procedimientos estéticos no invasivos · Productos con registro INVIMA</span></div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573216495458?text=Hola%20Orolia%2C%20quiero%20una%20asesor%C3%ADa" target="_blank" rel="noopener" aria-label="Asesoría aquí por WhatsApp">
+  <span class="lash"><svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M5 22 Q20 34 35 22" stroke="#3B2A20" stroke-width="2.6"/><path d="M9 25 l-3 -6 M14 28 l-2 -7 M20 29 v-8 M26 28 l2 -7 M31 25 l3 -6" stroke="#3B2A20" stroke-width="2.2"/><path d="M8 12 Q20 4 32 10" stroke="#C9A14A" stroke-width="2.6"/></svg></span><span class="lbl2"><b>Asesoría aquí</b><small>Escríbenos</small></span>
+</a>
+
+<script>
+(function(){
+  var WA = "573216495458";
+  var API = "/api";
+  var hasAPI = API.length > 0;
+  var lastQ = null;
+  function notify(obj){
+    var name = obj.action==="reserva" ? "nueva-reserva" : (obj.action==="suscribir" ? "nuevo-club" : "");
+    if(!name) return;
+    var body = new URLSearchParams({"form-name":name});
+    Object.keys(obj).forEach(function(k){ if(k!=="action" && k!=="servicios_ids" && obj[k]!=null) body.append(k, String(obj[k])); });
+    try{ fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:body.toString(), keepalive:true}); }catch(e){}
+  }
+  function post(obj){
+    notify(obj);
+    if(!hasAPI) return Promise.resolve(false);
+    return fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(obj), keepalive:true})
+      .then(function(r){ return r.ok; }, function(){ return false; });
+  }
+  var fmt = function(n){ return "$" + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, "."); };
+  var chips = document.querySelectorAll('#chips input');
+  function refreshChips(){ chips = document.querySelectorAll('#chips input'); }
+  var totalEl = document.getElementById('total'), abonoEl = document.getElementById('abono');
+  var send = document.getElementById('send'), err = document.getElementById('err');
+  var v = function(id){ return (document.getElementById(id).value||"").trim(); };
+  var state = {total:0, consult:false};
+  function dayInfo(){
+    var f = v('fecha'); if(!f) return null;
+    var p = f.split('-'); var d = new Date(+p[0], +p[1]-1, +p[2]);
+    var wd = d.getDay();
+    return {date:d, weekend:(wd===0||wd===6), txt:d.toLocaleDateString('es-CO',{weekday:'long', day:'numeric', month:'long'})};
+  }
+  function pctSel(){ var r = document.querySelector('input[name="pct"]:checked'); return r && r.value === "100" ? 100 : 50; }
+  function selectedIds(){ var s=[]; chips.forEach(function(c){ if(c.checked) s.push(c.id); }); return s; }
+  function selected(){ var s=[]; chips.forEach(function(c){ if(c.checked) s.push(c.value); }); return s; }
+  function problem(){
+    if(!selected().length) return "Elige al menos un servicio.";
+    if(!v('nombre')) return "Escribe tu nombre.";
+    if(v('cel').replace(/\D/g,'').length < 7) return "Escribe tu número de celular.";
+    if(!v('fecha') || !v('franja')) return "Elige la fecha y la franja horaria.";
+    if(!v('municipio')) return "Elige el municipio.";
+    if(!document.getElementById('acepto').checked) return "Acepta las políticas para continuar.";
+    return "";
+  }
+  function build(){
+    var t = 0, consult = false;
+    chips.forEach(function(c){ if(c.checked){ var p = parseInt(c.dataset.price||"0",10); if(p) t += p; else consult = true; } });
+    var extra = consult ? " + por confirmar" : "";
+    var desc = 0, dr = document.getElementById('desc-row'), bm = document.getElementById('bono-msg');
+    if(state.bono){
+      var B = state.bono;
+      if(B.minimo && t < B.minimo){ bm.textContent = "El bono " + B.codigo + " aplica desde " + fmt(B.minimo) + "."; }
+      else { desc = Math.min(t, B.tipo === "pct" ? Math.round(t*B.valor/100) : B.valor); bm.textContent = "Bono " + B.codigo + " aplicado: " + B.titulo; }
+    }
+    dr.hidden = !desc; document.getElementById('desc').textContent = "-" + fmt(desc);
+    document.getElementById('desc-lbl').textContent = state.bono ? "Descuento bono " + state.bono.codigo : "Descuento";
+    t = t - desc;
+    totalEl.textContent = fmt(t) + extra;
+    abonoEl.textContent = fmt(Math.round(t/2)) + extra;
+    var pct = pctSel(); state.total = t; state.pagar = Math.round(t*pct/100);
+    document.getElementById('pagar').textContent = fmt(state.pagar);
+    document.getElementById('pagar-lbl').textContent = "Valor a pagar ahora (" + pct + " %)";
+    var di = dayInfo(), note = document.getElementById('daynote');
+    note.textContent = di && !di.weekend ? "Entre semana: te confirmamos primero si hay disponibilidad." : "";
+    var dia = di ? di.txt + (di.weekend ? "" : " (entre semana, consultar disponibilidad)") : "";
+    var msg = "Hola Orolia, quiero agendar una cita.\n\n" +
+      "Nombre: " + v('nombre') + "\n" +
+      "Celular: " + v('cel') + "\n" +
+      "Servicios: " + selected().join(", ") + "\n" +
+      "Fecha: " + dia + "\n" +
+      "Franja: " + v('franja') + "\n" +
+      "Lugar: " + v('municipio') + (v('barrio') ? " - " + v('barrio') : "") + "\n" +
+      (v('primera') ? "Primera vez: " + v('primera') + "\n" : "") +
+      (v('notas') ? "Comentarios: " + v('notas') + "\n" : "") +
+      (state.bono && desc ? "Bono: " + state.bono.codigo + " (-" + fmt(desc) + ")\n" : "") +
+      "Valor estimado: " + totalEl.textContent + "\n" +
+      "Abono 50%: " + abonoEl.textContent + "\n" +
+      "Voy a pagar: " + pctSel() + " % (" + fmt(state.pagar||0) + ")";
+    var wa = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    lastQ = {action:"reserva", nombre:v('nombre'), cel:v('cel'), servicios:selected().join(", "), fecha:v('fecha'), dia:dia, franja:v('franja'),
+             municipio:v('municipio'), barrio:v('barrio'), primera:v('primera'), notas:v('notas'),
+             total:totalEl.textContent, abono:abonoEl.textContent, servicios_ids:selectedIds(), bono: state.bono ? state.bono.codigo : ""};
+    send.href = wa;
+    if(!problem()) err.textContent = "";
+  }
+  document.getElementById('booking').addEventListener('input', build);
+  document.getElementById('booking').addEventListener('change', build);
+  document.getElementById('booking').addEventListener('submit', function(e){ e.preventDefault(); });
+  var saved = {sig:"", id:""};
+  function guardarReserva(){
+    var sig = JSON.stringify(lastQ);
+    if(saved.sig === sig && saved.id) return Promise.resolve(saved.id);
+    notify(lastQ);
+    return fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body:sig, keepalive:true})
+      .then(function(r){ return r.json(); }).then(function(d){ if(d && d.id){ saved = {sig:sig, id:d.id}; } return saved.id; }, function(){ return ""; });
+  }
+  send.addEventListener('click', function(e){
+    build();
+    var p = problem();
+    if(p){ e.preventDefault(); err.textContent = p; return; }
+    if(lastQ) guardarReserva();
+  });
+
+  var payBtn = document.getElementById('pagar-btn');
+  payBtn.addEventListener('click', function(){
+    build();
+    var p = problem();
+    if(p){ err.textContent = p; return; }
+    if(!state.pagar){ err.textContent = "Elige al menos un servicio con precio para pagar en línea."; return; }
+    err.textContent = ""; payBtn.disabled = true; payBtn.textContent = "Abriendo Wompi…";
+    guardarReserva().then(function(resId){
+      return fetch(API, {method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({action:"pago", servicios:selectedIds(), pct:pctSel(), nombre:v('nombre'), cel:v('cel'), reserva_id:resId, bono: state.bono ? state.bono.codigo : ""})});
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d && d.ok && d.url){ window.location.href = d.url; return; }
+        throw new Error((d && d.error) || "pago");
+      })
+      .catch(function(){
+        payBtn.disabled = false; payBtn.textContent = "Pagar ahora con PSE o tarjeta";
+        err.textContent = "No pudimos abrir el pago en línea. Paga " + fmt(state.pagar) + " por Nequi, Bancolombia o Bre-B y envíanos el comprobante por WhatsApp.";
+      });
+  });
+
+  /* Tarjetas de regalo */
+  (function(){
+    var otroW = document.getElementById('gift-otro-w');
+    function gv(){ var r = document.querySelector('#gift-vals input:checked'); if(!r) return 0; if(r.value === "otro"){ return Math.round((parseInt((document.getElementById('gift-otro').value||"").replace(/\D/g,""),10)||0)/1000)*1000; } return parseInt(r.value,10); }
+    function gval(id){ return (document.getElementById(id).value||"").trim(); }
+    function prev(){
+      var r = document.querySelector('#gift-vals input:checked'); otroW.hidden = !(r && r.value === "otro");
+      var val = gv(); document.getElementById('gift-prev-v').textContent = val ? fmt(val) : "$ —";
+      document.getElementById('gift-prev-p').textContent = "Para: " + (gval('gift-para') || "alguien especial");
+    }
+    document.getElementById('gift-form').addEventListener('input', prev);
+    document.getElementById('gift-form').addEventListener('change', prev);
+    var btn = document.getElementById('gift-btn'), gerr = document.getElementById('gift-err');
+    btn.addEventListener('click', function(){
+      var val = gv();
+      if(val < 35000) { gerr.textContent = "Elige el valor de la tarjeta (desde $35.000)."; return; }
+      if(!gval('gift-para')) { gerr.textContent = "Escribe para quién es la tarjeta."; return; }
+      if(!gval('gift-de')) { gerr.textContent = "Escribe tu nombre."; return; }
+      if(gval('gift-cel').replace(/\D/g,'').length < 7) { gerr.textContent = "Escribe tu WhatsApp."; return; }
+      if(!document.getElementById('gift-acepto').checked) { gerr.textContent = "Acepta las condiciones para continuar."; return; }
+      gerr.textContent = ""; btn.disabled = true; btn.textContent = "Abriendo Wompi…";
+      fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"gift_comprar", valor:val, comprador:gval('gift-de'), cel:gval('gift-cel'), correo:gval('gift-correo'), para:gval('gift-para'), mensaje:gval('gift-msg')})})
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if(d && d.ok && d.url){ window.location.href = d.url; return; } throw new Error("x"); })
+        .catch(function(){ btn.disabled = false; btn.textContent = "Comprar y pagar con PSE o tarjeta"; gerr.textContent = "No pudimos abrir el pago en línea. Escríbenos por WhatsApp 321 649 5458 y te la vendemos por Nequi, Bancolombia o Bre-B."; });
+    });
+    prev();
+  })();
+  function marca(x, w){
+    x.save(); x.fillStyle = "#3B2A20"; x.textAlign = "center";
+    x.font = '600 124px "Cormorant Garamond", Georgia, serif'; try{ x.letterSpacing = "10px"; }catch(e){}
+    x.fillText("OROLIA", w/2, 220);
+    x.font = '500 22px "Jost", sans-serif'; try{ x.letterSpacing = "7px"; }catch(e){}
+    x.fillText("TARJETA DE REGALO", w/2, 266); x.restore();
+  }
+  function mostrarGift(ref){
+    fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"gift_ver", ref:ref})})
+      .then(function(r){ return r.json(); }).then(function(d){
+        if(!d || !d.ok) return;
+        var g = d.gift, out = document.getElementById('gift-out'), img = new Image();
+        img.onload = function(){
+          document.fonts.load('600 124px "Cormorant Garamond"').catch(function(){}).then(function(){
+          var c = document.createElement('canvas'); c.width = img.width; c.height = img.height; var x = c.getContext('2d');
+          x.drawImage(img,0,0); marca(x, c.width); x.fillStyle = "#3B2A20"; x.textAlign = "center";
+          x.font = '400 80px "Jost", sans-serif'; x.fillText(fmt(g.valor), c.width/2, 390);
+          x.font = '500 30px "Jost", sans-serif'; x.fillText("Para " + g.para + "  ·  De " + g.de, c.width/2, 450);
+          if(g.mensaje){ x.font = 'italic 500 30px "Cormorant Garamond", Georgia, serif'; x.fillText("“" + g.mensaje + "”", c.width/2, 498); }
+          x.font = '500 22px "Jost", sans-serif'; x.fillText("CÓDIGO " + g.code + "   ·   VÁLIDA HASTA " + g.vence.split("-").reverse().join("/"), c.width/2, 560);
+          out.innerHTML = ""; out.appendChild(c);
+          var a = document.createElement('a'); a.className = "btn btn-dark"; a.style.cssText = "width:100%;justify-content:center;margin-bottom:8px"; a.textContent = "Descargar tarjeta";
+          a.href = c.toDataURL("image/jpeg", .92); a.download = "Tarjeta-regalo-Orolia-" + g.code + ".jpg"; out.appendChild(a);
+          var w = document.createElement('a'); w.className = "btn send"; w.style.cssText = "width:100%;justify-content:center"; w.target = "_blank"; w.rel = "noopener";
+          w.textContent = "Enviar por WhatsApp";
+          w.href = "https://wa.me/?text=" + encodeURIComponent("¡" + g.para + ", tienes una tarjeta de regalo de Orolia por " + fmt(g.valor) + "! 🎁 Código: " + g.code + ". Reserva tu cita en " + location.host + " o por WhatsApp 321 649 5458.");
+          out.appendChild(w); out.hidden = false;
+          document.getElementById('regalo').scrollIntoView({block:"start"});
+          });
+        };
+        img.src = "giftcard-base.jpg";
+      });
+  }
+  (function(){
+    var m = location.search.match(/[?&]pago=([^&]+)/);
+    if(!m) return;
+    var box = document.getElementById('err'), ref = decodeURIComponent(m[1]);
+    setTimeout(function(){ box.scrollIntoView({block:"center"}); }, 400);
+    box.style.color = "#3B2A20";
+    box.textContent = "Estamos revisando tu pago (referencia " + ref + ")…";
+    var t = location.search.match(/[?&]id=([^&]+)/);
+    if(!t){ box.textContent = "Volviste de Wompi (referencia " + ref + "). Si tu pago fue aprobado, envíanos el comprobante por WhatsApp para confirmar tu cita."; return; }
+    fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"confirmar_pago", id:decodeURIComponent(t[1])})})
+      .then(function(r){ return r.json(); }).then(function(d){
+        if(d && d.estado === "APPROVED" && d.gift){ box.textContent = ""; var ge = document.getElementById('gift-err'); ge.style.color = "#3B2A20"; ge.textContent = "¡Pago aprobado! Esta es tu tarjeta de regalo."; mostrarGift(ref); return; }
+        if(d && d.estado === "APPROVED") box.textContent = "¡Pago aprobado! Recibimos " + fmt(d.valor) + " por " + d.medio + " (referencia " + ref + "). Tu cita queda reservada; te escribiremos por WhatsApp para confirmarla.";
+        else if(d && d.estado === "PENDING") box.textContent = "Tu pago está en proceso (referencia " + ref + "). Apenas Wompi lo apruebe, quedará registrado en tu reserva.";
+        else { box.style.color = ""; box.textContent = "El pago no fue aprobado (referencia " + ref + "). Puedes intentarlo de nuevo o pagar por Nequi, Bancolombia o Bre-B."; }
+      }, function(){ box.textContent = "Volviste de Wompi (referencia " + ref + "). Si tu pago fue aprobado, envíanos el comprobante por WhatsApp."; });
+  })();
+
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-copy');
+      var done = function(){ b.textContent = '¡Copiado!'; setTimeout(function(){ b.textContent = 'Copiar'; }, 1800); };
+      try { navigator.clipboard.writeText(t).then(done, function(){ b.textContent = t; }); } catch(e){ b.textContent = t; }
+    });
+  });
+
+  function aplicarBono(code){
+    var bm = document.getElementById('bono-msg'); code = String(code||"").trim().toUpperCase();
+    if(!code){ state.bono = null; bm.textContent = ""; build(); return; }
+    document.getElementById('bono-cod').value = code; bm.textContent = "Revisando el código…";
+    fetch(API, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({action:"bono_validar", codigo:code})})
+      .then(function(r){ return r.json(); }).then(function(d){
+        if(d && d.ok){ state.bono = d.bono; build(); } else { state.bono = null; build(); bm.textContent = (d && d.error) || "Ese código no es válido."; }
+      }, function(){ bm.textContent = "No pudimos revisar el código. Intenta de nuevo."; });
+  }
+  document.getElementById('bono-apl').addEventListener('click', function(){ aplicarBono(document.getElementById('bono-cod').value); });
+  function irAReservar(){ var el = document.getElementById('reservar'); if(el) el.scrollIntoView({behavior:"smooth", block:"start"}); }
+  function elegirCombo(id){ refreshChips(); var c = document.getElementById('combo-' + id); if(c && !c.checked){ c.checked = true; build(); } irAReservar(); }
+  function esc(t){ return String(t==null?"":t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function comboCard(c){
+    return '<article class="promo reveal in"><span class="tag">Combo</span><h3>' + esc(c.nombre) + '</h3>' +
+      '<p class="desc">' + esc(c.descripcion || "") + '</p>' +
+      '<div class="meta"><span class="price">' + fmt(c.precio) + '</span>' + (c.antes > c.precio ? '<s>' + fmt(c.antes) + '</s>' : '') + '</div>' +
+      (c.vigencia ? '<p class="vig">Válido hasta ' + esc(c.vigencia) + '</p>' : '') +
+      '<button type="button" class="btn btn-dark reserve" data-combo="' + esc(c.id) + '">Lo quiero</button></article>';
+  }
+  function bonoCard(b){
+    var off = b.tipo === "pct" ? b.valor + " % OFF" : fmt(b.valor) + " OFF";
+    return '<article class="bono reveal in"><span class="k">Bono de regalo</span><h3>' + esc(b.titulo) + '</h3><div class="off">' + off + '</div>' +
+      (b.mensaje ? '<p style="margin:6px 0 0;font-size:14.5px">' + esc(b.mensaje) + '</p>' : '') +
+      '<span class="cod">' + esc(b.codigo) + '</span>' +
+      '<p class="vig">' + (b.minimo ? 'En compras desde ' + fmt(b.minimo) + '. ' : '') + (b.vigencia ? 'Válido hasta ' + esc(b.vigencia) + '.' : '') + '</p>' +
+      '<button type="button" class="btn btn-dark" data-bono="' + esc(b.codigo) + '">Usar en mi reserva</button></article>';
+  }
+  document.addEventListener('click', function(e){
+    var cb = e.target.closest && e.target.closest('[data-combo]'); if(cb){ cerrarBV(); elegirCombo(cb.getAttribute('data-combo')); return; }
+    var bb = e.target.closest && e.target.closest('[data-bono]'); if(bb){ cerrarBV(); aplicarBono(bb.getAttribute('data-bono')); irAReservar(); }
+  });
+  function cerrarBV(){ document.getElementById('bienvenida').hidden = true; }
+  document.getElementById('bv-x').addEventListener('click', cerrarBV);
+  document.getElementById('bienvenida').addEventListener('click', function(e){ if(e.target.id === 'bienvenida') cerrarBV(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') cerrarBV(); });
+
+  if(hasAPI){
+    fetch(API + "?action=promos").then(function(r){ return r.json(); }).then(function(d){
+      var list = (d && d.promos) || [], combos = (d && d.combos) || [], bonos = (d && d.bonos) || [];
+      if(combos.length){
+        var ch = document.getElementById('chips');
+        combos.forEach(function(c){ if(document.getElementById('combo-' + c.id)) return;
+          var l = document.createElement('label'); l.innerHTML = '<input type="checkbox" id="combo-' + esc(c.id) + '" value="' + esc(c.nombre) + '" data-price="' + Number(c.precio) + '"><span>' + esc(c.nombre) + ' · ' + fmt(c.precio) + '</span>'; ch.insertBefore(l, ch.firstChild); });
+        refreshChips();
+      }
+      var dest = combos.filter(function(c){ return c.destacado; }).map(function(c){ return comboCard(c); })
+        .concat(bonos.filter(function(b){ return b.destacado; }).map(bonoCard));
+      var visto = false; try { visto = sessionStorage.getItem('orolia-bv') === '1'; } catch(e){}
+      if(dest.length && !visto && !/[?&]pago=/.test(location.search)){
+        document.getElementById('bv-list').innerHTML = dest.slice(0,3).join('');
+        setTimeout(function(){ document.getElementById('bienvenida').hidden = false; try { sessionStorage.setItem('orolia-bv','1'); } catch(e){} }, 1200);
+      }
+      if(!list.length && !combos.length && !bonos.length) return;
+      var box = document.getElementById('promo-list');
+      box.innerHTML = combos.map(function(c){ return comboCard(c); }).join('') + bonos.map(bonoCard).join('') + list.map(function(pr){
+        var msg = encodeURIComponent("Hola Orolia, quiero la promo: " + pr.titulo);
+        return '<article class="promo reveal in">' +
+          (pr.etiqueta ? '<span class="tag">' + esc(pr.etiqueta) + '</span>' : '') +
+          '<h3>' + esc(pr.titulo) + '</h3>' +
+          '<p class="desc">' + esc(pr.descripcion) + '</p>' +
+          '<div class="meta"><span class="price">' + esc(pr.precio) + '</span>' + (pr.antes ? '<s>' + esc(pr.antes) + '</s>' : '') + '</div>' +
+          (pr.vigencia ? '<p class="vig">Válida hasta ' + esc(pr.vigencia) + '</p>' : '') +
+          '<a class="btn btn-dark reserve" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + msg + '">La quiero</a></article>';
+      }).join('');
+      document.getElementById('promos').hidden = false;
+      document.getElementById('nav-promos').hidden = false;
+    }).catch(function(){});
+  }
+
+  var club = document.getElementById('club-form');
+  club.addEventListener('submit', function(e){
+    e.preventDefault();
+    var g = function(id){ return (document.getElementById(id).value||"").trim(); };
+    var out = document.getElementById('club-msg');
+    if(!g('c-nombre')) { out.textContent = "Escribe tu nombre."; return; }
+    if(g('c-cel').replace(/\D/g,'').length < 7 && g('c-correo').indexOf('@') < 1) { out.textContent = "Déjanos tu WhatsApp o tu correo."; return; }
+    if(!document.getElementById('c-acepto').checked) { out.textContent = "Autoriza el envío de promociones para continuar."; return; }
+    var data = {action:"suscribir", nombre:g('c-nombre'), cel:g('c-cel'), correo:g('c-correo'), canal:g('c-canal'), cumple:g('c-cumple')};
+    out.textContent = "Guardando…";
+    post(data).then(function(ok){ if(ok){ club.reset(); out.textContent = "¡Listo! Ya eres parte del Club Orolia. Te escribiremos con las promos."; } else { out.textContent = "No pudimos guardar tus datos. Escríbenos al WhatsApp 321 649 5458."; } });
+  });
+  document.querySelectorAll('[data-book]').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.preventDefault();
+      var c = document.getElementById('svc-' + b.getAttribute('data-book'));
+      if(c){ c.checked = true; build(); }
+      document.getElementById('reservar').scrollIntoView({behavior:'smooth'});
+    });
+  });
+  var fecha = document.getElementById('fecha');
+  var d = new Date(); d.setDate(d.getDate()+1);
+  var pad = function(n){ return (n<10?"0":"") + n; };
+  fecha.min = d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  build();
+
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+  document.querySelectorAll('#menu a').forEach(function(a){ a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); }); });
+})();
+</script>
+</body>
+</html>
