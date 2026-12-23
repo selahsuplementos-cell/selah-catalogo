@@ -160,7 +160,7 @@
     const tw = ctx.measureText(tag).width + 56;
     ctx.fillStyle = C.dor; ctx.beginPath(); ctx.roundRect((W - tw) / 2, y - 26, tw, 56, 28); ctx.fill();
     ctx.fillStyle = C.esp; ctx.textAlign = "center"; ctx.fillText(tag, W / 2 + 2, y + 11); try { ctx.letterSpacing = "0px"; } catch (e) {}
-    y += 112;
+    y += 128;
     let fs = 84, tl;
     do { ctx.font = `600 ${fs}px ${SERIF}`; tl = wrap(ctx, d.titulo || "Promo Orolia", 900); fs -= 6; } while (tl.length > 2 && fs > 50);
     ctx.fillStyle = C.cre; tl.slice(0, 2).forEach((l, i) => ctx.fillText(l, W / 2, y + i * (fs + 4)));
@@ -170,10 +170,10 @@
       const dl = wrap(ctx, d.descripcion, 860).slice(0, 3); dl.forEach((l, i) => ctx.fillText(l, W / 2, y + i * 40)); y += dl.length * 40 + 20;
     }
     if (d.precio) {
-      ctx.font = `600 104px ${SERIF}`; const pw = ctx.measureText(d.precio).width;
+      ctx.font = `500 92px ${SANS}`; const pw = ctx.measureText(d.precio).width;
       let aw = 0; if (d.antes) { ctx.font = `400 38px ${SANS}`; aw = ctx.measureText(d.antes).width + 28; }
       const x0 = (W - pw - aw) / 2; ctx.textAlign = "left";
-      ctx.font = `600 104px ${SERIF}`; ctx.fillStyle = C.dor; ctx.fillText(d.precio, x0, y + 70);
+      ctx.font = `500 92px ${SANS}`; ctx.fillStyle = C.dor; ctx.fillText(d.precio, x0, y + 70);
       if (d.antes) { ctx.font = `400 38px ${SANS}`; ctx.fillStyle = "#BFAE99"; const ax = x0 + pw + 28; ctx.fillText(d.antes, ax, y + 66); ctx.strokeStyle = "#BFAE99"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax - 4, y + 54); ctx.lineTo(ax + aw - 24, y + 54); ctx.stroke(); }
       ctx.textAlign = "center"; y += 104;
     }
