@@ -84,6 +84,11 @@ export default async (req) => {
 
   try {
     /* ---------- Público ---------- */
+    if (action === "promo_img") {
+      const img = await getStore({ name: "orolia-img", consistency: "strong" }).get("promo/" + String(url.searchParams.get("id") || ""), { type: "arrayBuffer" });
+      if (!img) return new Response("", { status: 404 });
+      return new Response(img, { headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=300" } });
+    }
     if (action === "promos") {
       const { d } = await db(); const h = hoy();
       return json({ ok: true,
@@ -185,9 +190,12 @@ export default async (req) => {
         case "admin_datos": d.reservas.forEach(recalc); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: d.combos, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code) });
         case "admin_guardar_promo": {
           const p = b.promo || {}; const o = { titulo: p.titulo || "", descripcion: p.descripcion || "", precio: p.precio || "", antes: p.antes || "", etiqueta: p.etiqueta || "", vigencia: p.vigencia || "", activa: !!p.activa };
-          const ya = p.id && d.promos.find((x) => x.id === p.id); if (ya) Object.assign(ya, o); else d.promos.push({ id: uid("P"), ...o }); return ok();
+          let ya = p.id && d.promos.find((x) => x.id === p.id); if (ya) Object.assign(ya, o); else { ya = { id: uid("P"), ...o }; d.promos.push(ya); }
+          const m = String(p.imagen || "").match(/^data:image\/jpeg;base64,(.+)$/);
+          if (m) { await getStore({ name: "orolia-img", consistency: "strong" }).set("promo/" + ya.id, Buffer.from(m[1], "base64")); ya.img = Date.now(); }
+          return ok({ id: ya.id });
         }
-        case "admin_borrar_promo": d.promos = d.promos.filter((x) => x.id !== b.id); return ok();
+        case "admin_borrar_promo": d.promos = d.promos.filter((x) => x.id !== b.id); try { await getStore({ name: "orolia-img" }).delete("promo/" + b.id); } catch (e) {} return ok();
         case "admin_estado_club": { const c = d.club.find((x) => x.id === b.id); if (c) c.estado = b.estado; return ok(); }
         case "admin_estado_reserva": { const r = d.reservas.find((x) => x.id === b.id); if (r) r.estado = b.estado; return ok(); }
         case "admin_registrar_pago": {

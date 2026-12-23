@@ -221,6 +221,8 @@ form .btn:hover{background:var(--espresso);border-color:var(--espresso)}
 .promo h3{color:var(--crema);margin-bottom:8px}.promo .tag+h3{padding-right:84px}.promo .desc{font-size:15.5px;color:#D8C7B3;flex:1}
 .promo .meta{display:flex;align-items:baseline;gap:12px;margin-top:20px}.promo .price{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--dorado)}
 .promo s{color:#BFAE99;font-size:16px}.promo .vig{font-size:13px;color:#BFAE99;margin-top:6px}
+.promo-img{display:block;margin:-30px -30px 20px;border-radius:22px 22px 0 0;overflow:hidden}.promo-img img{width:100%;height:auto}
+.promo-dl{display:block;text-align:center;margin-top:10px;font-size:13px;color:var(--dorado);letter-spacing:.06em}
 .promo .btn{margin-top:16px;justify-content:center;background:var(--dorado);border-color:var(--dorado);color:var(--espresso)}
 .gift{background:linear-gradient(180deg,var(--crema),#F1E6D4)}
 .gift-in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -950,13 +952,16 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       var box = document.getElementById('promo-list');
       box.innerHTML = combos.map(function(c){ return comboCard(c); }).join('') + bonos.map(bonoCard).join('') + list.map(function(pr){
         var msg = encodeURIComponent("Hola Orolia, quiero la promo: " + pr.titulo);
+        var im = pr.img ? '/api?action=promo_img&id=' + encodeURIComponent(pr.id) + '&v=' + pr.img : '';
         return '<article class="promo reveal in">' +
-          (pr.etiqueta ? '<span class="tag">' + esc(pr.etiqueta) + '</span>' : '') +
+          (im ? '<a href="' + im + '" target="_blank" rel="noopener" class="promo-img"><img src="' + im + '" alt="' + esc(pr.titulo) + '" loading="lazy"></a>' : '') +
+          (pr.etiqueta && !im ? '<span class="tag">' + esc(pr.etiqueta) + '</span>' : '') +
           '<h3>' + esc(pr.titulo) + '</h3>' +
           '<p class="desc">' + esc(pr.descripcion) + '</p>' +
           '<div class="meta"><span class="price">' + esc(pr.precio) + '</span>' + (pr.antes ? '<s>' + esc(pr.antes) + '</s>' : '') + '</div>' +
           (pr.vigencia ? '<p class="vig">Válida hasta ' + esc(pr.vigencia) + '</p>' : '') +
-          '<a class="btn btn-dark reserve" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + msg + '">La quiero</a></article>';
+          '<a class="btn btn-dark reserve" target="_blank" rel="noopener" href="https://wa.me/' + WA + '?text=' + msg + '">La quiero</a>' +
+          (im ? '<a class="promo-dl" href="' + im + '" download="Promo-Orolia.jpg">Descargar imagen para compartir</a>' : '') + '</article>';
       }).join('');
       document.getElementById('promos').hidden = false;
       document.getElementById('nav-promos').hidden = false;

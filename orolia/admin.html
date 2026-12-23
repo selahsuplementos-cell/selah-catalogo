@@ -91,6 +91,7 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
     </div>
 
     <section id="t-promos">
+      <div class="imgwrap">
       <form class="card" id="promo-form">
         <h2 style="font-size:28px;margin-bottom:12px" id="pf-title">Nueva promo</h2>
         <input type="hidden" id="pf-id">
@@ -101,11 +102,16 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
           <div><label for="pf-antes">Precio antes (opcional)</label><input id="pf-antes" placeholder="$180.000"></div>
           <div><label for="pf-etiqueta">Etiqueta (opcional)</label><input id="pf-etiqueta" placeholder="Solo diciembre"></div>
           <div><label for="pf-vig">Válida hasta</label><input id="pf-vig" type="date"></div>
+          <div class="full"><label>Foto del post (opcional)</label><div class="row"><label class="btn line sm" for="pf-foto" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Subir foto</label><input type="file" id="pf-foto" accept="image/*" class="visually-hidden"><button class="btn line sm" type="button" id="pf-foto-quitar">Usar la foto de Orolia</button><span class="hint" id="pf-foto-msg">Si no subes una, usa la foto de Orolia.</span></div></div>
           <div class="full row"><label class="ck" style="font-size:15px"><input type="checkbox" id="pf-activa" checked style="width:20px;height:20px"> Publicar en la página</label></div>
         </div>
-        <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar promo</button><button class="btn line" type="button" id="pf-clear">Limpiar</button></div>
+        <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar promo y crear post</button><button class="btn line" type="button" id="pf-clear">Limpiar</button></div>
         <p class="msg" id="pf-msg"></p>
       </form>
+      <div><p class="lbl" style="margin-bottom:8px">Post de la promo (vista previa)</p><canvas id="pf-canvas" width="1080" height="1350" style="width:100%;height:auto;border-radius:16px;box-shadow:0 24px 50px -30px rgba(59,42,32,.6)"></canvas>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" id="pf-dl">Descargar post</button><button class="btn wa" type="button" id="pf-share">Compartir</button></div>
+        <p class="hint">Descárgalo y súbelo a Instagram, Facebook o tus estados de WhatsApp. Al guardar, el post también sale en la página.</p></div>
+      </div>
       <div class="list" id="promo-list"></div>
     </section>
 
@@ -370,7 +376,7 @@ function render() {
   $("promo-list").innerHTML = DATA.promos.length ? DATA.promos.slice().reverse().map((p) => `
     <div class="item"><div><h3>${esc(p.titulo)}</h3><p>${esc(p.precio)}${p.antes ? " · antes " + esc(p.antes) : ""}${p.vigencia ? " · hasta " + esc(p.vigencia) : ""}</p></div>
     <div class="row"><span class="pill ${p.activa ? "on" : "off"}">${p.activa ? "Publicada" : "Oculta"}</span>
-    <button class="btn line sm" data-edit="${esc(p.id)}">Editar</button><button class="btn line sm" data-del="${esc(p.id)}">Borrar</button></div></div>`).join("")
+    ${p.img ? `<a class="btn sm" href="/api?action=promo_img&id=${encodeURIComponent(p.id)}&v=${p.img}" download="Promo-Orolia.jpg" target="_blank" rel="noopener">Descargar post</a>` : ""}<button class="btn line sm" data-edit="${esc(p.id)}">Editar</button><button class="btn line sm" data-del="${esc(p.id)}">Borrar</button></div></div>`).join("")
     : '<p class="hint">Aún no hay promos. Crea la primera arriba.</p>';
   const sel = $("en-promo").value;
   $("en-promo").innerHTML = '<option value="">Escribir mensaje libre</option>' + DATA.promos.map((p) => `<option value="${esc(p.id)}">${esc(p.titulo)}</option>`).join("");
@@ -421,23 +427,44 @@ $("login").addEventListener("submit", async (e) => {
 $("salir").addEventListener("click", logout);
 window.addEventListener("storage", (e) => { if (e.key === "orolia_sesion" && !e.newValue) logout(); });
 $("reload").addEventListener("click", load);
-function clearForm() { ["pf-id","pf-titulo","pf-desc","pf-precio","pf-antes","pf-etiqueta","pf-vig"].forEach((i) => $(i).value = ""); $("pf-activa").checked = true; $("pf-title").textContent = "Nueva promo"; }
+/* ---------- Post de la promo ---------- */
+let PF_FOTO = null, pfTimer = 0;
+const pfDatos = () => ({ titulo: $("pf-titulo").value, descripcion: $("pf-desc").value, precio: $("pf-precio").value, antes: $("pf-antes").value, etiqueta: $("pf-etiqueta").value, vigencia: $("pf-vig").value });
+const pfDrawNow = () => window.OroliaMensajes.promo($("pf-canvas"), pfDatos(), PF_FOTO);
+function pfDraw() { clearTimeout(pfTimer); pfTimer = setTimeout(pfDrawNow, 150); }
+function pfImagen() { const c = document.createElement("canvas"); c.width = 864; c.height = 1080; c.getContext("2d").drawImage($("pf-canvas"), 0, 0, 864, 1080); return c.toDataURL("image/jpeg", .86); }
+const pfNombre = () => "Promo-Orolia-" + (($("pf-titulo").value || "post").normalize("NFD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "post") + ".jpg";
+$("promo-form").addEventListener("input", pfDraw);
+$("pf-foto").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const i = new Image(); i.onload = () => { PF_FOTO = i; $("pf-foto-msg").textContent = "Foto: " + f.name; pfDraw(); }; i.src = URL.createObjectURL(f); e.target.value = ""; });
+$("pf-foto-quitar").addEventListener("click", () => { PF_FOTO = null; $("pf-foto-msg").textContent = "Usando la foto de Orolia."; pfDraw(); });
+$("pf-dl").addEventListener("click", async () => { await pfDrawNow(); const a = document.createElement("a"); a.href = $("pf-canvas").toDataURL("image/jpeg", .92); a.download = pfNombre(); a.click(); });
+$("pf-share").addEventListener("click", async () => {
+  await pfDrawNow();
+  const blob = await new Promise((ok) => $("pf-canvas").toBlob(ok, "image/jpeg", .92)); const f = new File([blob], pfNombre(), { type: "image/jpeg" });
+  const t = "✨ " + ($("pf-titulo").value || "Promo Orolia") + ($("pf-precio").value ? " por " + $("pf-precio").value : "") + ". Agenda en " + SITE + " o al WhatsApp 321 649 5458.";
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: t }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  $("pf-dl").click(); $("pf-msg").textContent = "Post descargado. Súbelo a tus redes desde tu galería o carpeta de descargas.";
+});
+pfDraw();
+function clearForm() { ["pf-id","pf-titulo","pf-desc","pf-precio","pf-antes","pf-etiqueta","pf-vig"].forEach((i) => $(i).value = ""); $("pf-activa").checked = true; $("pf-title").textContent = "Nueva promo"; PF_FOTO = null; $("pf-foto-msg").textContent = "Si no subes una, usa la foto de Orolia."; pfDraw(); }
 $("pf-clear").addEventListener("click", clearForm);
 $("promo-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   if (!$("pf-titulo").value.trim()) { $("pf-msg").textContent = "Escribe un título."; return; }
-  $("pf-msg").textContent = "Guardando…";
-  const r = await call("admin_guardar_promo", { promo: { id: $("pf-id").value, titulo: $("pf-titulo").value, descripcion: $("pf-desc").value, precio: $("pf-precio").value,
+  $("pf-msg").textContent = "Creando el post y guardando…";
+  await pfDrawNow();
+  const imagen = await pfImagen();
+  const r = await call("admin_guardar_promo", { promo: { imagen, id: $("pf-id").value, titulo: $("pf-titulo").value, descripcion: $("pf-desc").value, precio: $("pf-precio").value,
     antes: $("pf-antes").value, etiqueta: $("pf-etiqueta").value, vigencia: $("pf-vig").value, activa: $("pf-activa").checked } });
-  $("pf-msg").textContent = r.ok ? "Promo guardada. Si está publicada, ya se ve en la página." : "No se pudo guardar.";
-  if (r.ok) { clearForm(); load(); }
+  $("pf-msg").textContent = r.ok ? "Promo guardada con su post. Si está publicada, ya se ve en la página. Descarga el post para tus redes." : "No se pudo guardar.";
+  if (r.ok) { $("pf-id").value = r.id || $("pf-id").value; $("pf-title").textContent = "Editar promo"; load(); }
 });
 $("promo-list").addEventListener("click", async (e) => {
   const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
   if (ed) {
     const p = DATA.promos.find((x) => x.id === ed.dataset.edit); if (!p) return;
     $("pf-id").value = p.id; $("pf-titulo").value = p.titulo; $("pf-desc").value = p.descripcion; $("pf-precio").value = p.precio; $("pf-antes").value = p.antes;
-    $("pf-etiqueta").value = p.etiqueta; $("pf-vig").value = p.vigencia; $("pf-activa").checked = p.activa; $("pf-title").textContent = "Editar promo";
+    $("pf-etiqueta").value = p.etiqueta; $("pf-vig").value = p.vigencia; $("pf-activa").checked = p.activa; $("pf-title").textContent = "Editar promo"; PF_FOTO = null; pfDraw();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   if (del && confirm("¿Borrar esta promo? No se puede deshacer.")) { await call("admin_borrar_promo", { id: del.dataset.del }); load(); }

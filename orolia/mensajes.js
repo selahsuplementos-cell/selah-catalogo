@@ -141,6 +141,46 @@
     }
   }
 
+  /* Post de una promo (1080×1350) para Instagram, WhatsApp y la página. d: titulo, descripcion, precio, antes, etiqueta, vigencia. foto: Image opcional. */
+  async function promo(canvas, d, foto) {
+    await fonts();
+    if (!foto) foto = await load("/hero-rostro.jpg");
+    const ctx = canvas.getContext("2d"); canvas.width = W; canvas.height = H;
+    ctx.fillStyle = C.esp; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 46; i++) { const x = (i * 211) % W, y = (i * 347) % H; ctx.fillStyle = i % 3 ? "rgba(201,161,74,.35)" : "rgba(247,241,232,.18)"; ctx.beginPath(); ctx.arc(x, y, i % 4 ? 3 : 6, 0, Math.PI * 2); ctx.fill(); }
+    frame(ctx, "rgba(201,161,74,.6)");
+    wordmark(ctx, (W - 280) / 2, 70, 280, C.cre, C.dor);
+    const fx = 220, fy = 200, fw = 640, fh = 500;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, [320, 320, 26, 26]); ctx.clip();
+    if (foto) { const s = Math.max(fw / foto.width, fh / foto.height); ctx.drawImage(foto, fx + (fw - foto.width * s) / 2, fy + (fh - foto.height * s) * .2, foto.width * s, foto.height * s); } else { ctx.fillStyle = C.are; ctx.fill(); }
+    ctx.restore(); ctx.strokeStyle = C.dor; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(fx - 14, fy - 14, fw + 28, fh + 28, [334, 334, 36, 36]); ctx.stroke();
+    let y = fy + fh + 14;
+    const tag = String(d.etiqueta || "Promoción").toUpperCase();
+    ctx.font = `600 26px ${SANS}`; try { ctx.letterSpacing = "5px"; } catch (e) {}
+    const tw = ctx.measureText(tag).width + 56;
+    ctx.fillStyle = C.dor; ctx.beginPath(); ctx.roundRect((W - tw) / 2, y - 26, tw, 56, 28); ctx.fill();
+    ctx.fillStyle = C.esp; ctx.textAlign = "center"; ctx.fillText(tag, W / 2 + 2, y + 11); try { ctx.letterSpacing = "0px"; } catch (e) {}
+    y += 112;
+    let fs = 84, tl;
+    do { ctx.font = `600 ${fs}px ${SERIF}`; tl = wrap(ctx, d.titulo || "Promo Orolia", 900); fs -= 6; } while (tl.length > 2 && fs > 50);
+    ctx.fillStyle = C.cre; tl.slice(0, 2).forEach((l, i) => ctx.fillText(l, W / 2, y + i * (fs + 4)));
+    y += Math.min(2, tl.length) * (fs + 4) + 4;
+    if (d.descripcion) {
+      ctx.font = `400 30px ${SANS}`; ctx.fillStyle = "#D8C7B3";
+      const dl = wrap(ctx, d.descripcion, 860).slice(0, 3); dl.forEach((l, i) => ctx.fillText(l, W / 2, y + i * 40)); y += dl.length * 40 + 20;
+    }
+    if (d.precio) {
+      ctx.font = `600 104px ${SERIF}`; const pw = ctx.measureText(d.precio).width;
+      let aw = 0; if (d.antes) { ctx.font = `400 38px ${SANS}`; aw = ctx.measureText(d.antes).width + 28; }
+      const x0 = (W - pw - aw) / 2; ctx.textAlign = "left";
+      ctx.font = `600 104px ${SERIF}`; ctx.fillStyle = C.dor; ctx.fillText(d.precio, x0, y + 70);
+      if (d.antes) { ctx.font = `400 38px ${SANS}`; ctx.fillStyle = "#BFAE99"; const ax = x0 + pw + 28; ctx.fillText(d.antes, ax, y + 66); ctx.strokeStyle = "#BFAE99"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax - 4, y + 54); ctx.lineTo(ax + aw - 24, y + 54); ctx.stroke(); }
+      ctx.textAlign = "center"; y += 104;
+    }
+    if (d.vigencia) { ctx.font = `500 26px ${SANS}`; ctx.fillStyle = "#BFAE99"; try { ctx.letterSpacing = "3px"; } catch (e) {} ctx.fillText(("Válida hasta " + String(d.vigencia).split("-").reverse().join("/")).toUpperCase(), W / 2, Math.min(y + 30, H - 150)); try { ctx.letterSpacing = "0px"; } catch (e) {} }
+    footer(ctx, true);
+  }
+
   /* PNG del logotipo para encabezados de Excel */
   async function logoPNG() {
     await fonts();
@@ -158,5 +198,5 @@
     return "";
   }
 
-  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts };
+  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts, promo, load };
 })();
