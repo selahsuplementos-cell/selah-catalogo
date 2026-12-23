@@ -142,8 +142,33 @@
   }
 
   /* Post de una promo (1080×1350) para Instagram, WhatsApp y la página. d: titulo, descripcion, precio, antes, etiqueta, vigencia. foto: Image opcional. */
+  /* "80000" o "80.000" → "$80.000"; un texto como "Desde $12.000" se deja igual. */
+  function cop(v) { const t = String(v == null ? "" : v).trim(); if (!t) return ""; if (/^[\d.,\s$]+$/.test(t)) { const n = t.replace(/[^\d]/g, ""); return n ? "$" + n.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : t; } return t; }
+
+  /* Fotos por tipo de servicio (Unsplash, uso libre) y detección por palabras del título y la descripción. */
+  const U = (id) => "https://images.unsplash.com/photo-" + id + "?w=1080&q=80&fit=max";
+  const FOTOS = {
+    labios: ["1654374504608-67c4cfe65fca", "1654375078795-7229b6458d25", "1643630661247-2474f10e4f70", "1758605456769-7f3d0939f623"].map(U),
+    pestanas: ["1589710751893-f9a6770ad71b", "1516220362602-dba5272034e7", "1735151226446-1d364b4adc2f", "1587910234573-d6fc84743bc8"].map(U),
+    cejas: ["1519415387722-a1c3bbef716c", "1730226995154-efe9e13db300", "1612804327354-d29af30ac8a6", "1761169563770-c6b8e61eb57a"].map(U),
+    piel: ["1616394584738-fc6e612e71b9", "1643684391140-c5056cfd3436", "1596755389378-c31d21fd1273", "1637851497145-0faa2e456081"].map(U),
+    general: ["/hero-rostro.jpg", U("1728727217834-b190862837a3"), U("1615652431553-6e2a40ff06cb")],
+  };
+  const TIPOS = { labios: "Labios", pestanas: "Pestañas", cejas: "Cejas", piel: "Piel y depilación", general: "General" };
+  function tipoDe(texto) {
+    const t = String(texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    if (/labio|hidralip|boca|lip/.test(t)) return "labios";
+    if (/pestan|lifting|rimel|lash/.test(t)) return "pestanas";
+    if (/ceja|laminad|henna|microneedl|hilo|brow|visajism/.test(t)) return "cejas";
+    if (/cera|depila|bozo|menton|facial|piel|limpieza|hidrataci|dermapen|peeling/.test(t)) return "piel";
+    return "general";
+  }
+  const loadCors = (src) => imgs["c:" + src] || (imgs["c:" + src] = new Promise((ok) => { const i = new Image(); if (/^https?:/.test(src)) i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }));
+
   async function promo(canvas, d, foto) {
     await fonts();
+    d = Object.assign({}, d, { precio: cop(d.precio), antes: cop(d.antes) });
+    if (typeof foto === "string") foto = await loadCors(foto);
     if (!foto) foto = await load("/hero-rostro.jpg");
     const ctx = canvas.getContext("2d"); canvas.width = W; canvas.height = H;
     ctx.fillStyle = C.esp; ctx.fillRect(0, 0, W, H);
@@ -198,5 +223,5 @@
     return "";
   }
 
-  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts, promo, load };
+  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts, promo, load, cop, FOTOS, TIPOS, tipoDe, loadCors };
 })();
