@@ -12,8 +12,15 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const now = () => new Date().toISOString();
 const uid = (p) => p + Date.now().toString(36) + crypto.randomBytes(3).toString("hex");
 const num = (v) => parseInt(String(v ?? "").replace(/\D/g, "") || "0", 10);
-const PASS = () => process.env.ADMIN_PASSWORD || process.env.OROLIA_ADMIN || process.env.OROLIADMON || process.env.OROLIAADMON || "";
-const USERS = () => (process.env.ADMIN_USER ? [process.env.ADMIN_USER] : []).concat(["OROLIADMON", "OROLIAADMON"]).map((x) => x.toUpperCase());
+// En Netlify, el NOMBRE de la variable es el usuario y el VALOR es la clave (ej.: administrador = tu clave).
+const NOMBRES = ["administrador", "admin", "orolia", "oroliadmon", "oroliaadmon", "orolia_admin"];
+function cuentas() {
+  const c = {};
+  for (const [k, v] of Object.entries(process.env)) if (v && NOMBRES.includes(k.toLowerCase())) c[k.toLowerCase()] = String(v).trim();
+  if (process.env.ADMIN_USER && process.env.ADMIN_PASSWORD) c[process.env.ADMIN_USER.toLowerCase()] = process.env.ADMIN_PASSWORD.trim();
+  return c;
+}
+const PASS = () => Object.values(cuentas()).sort().join("|");
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex");
 const secret = () => process.env.TOKEN_SECRET || sha("orolia-token:" + PASS());
 const hoy = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
@@ -34,8 +41,8 @@ function tokenOk(t) {
 }
 function loginOk(u, c) {
   u = String(u || "").trim(); c = String(c || "");
-  if (!PASS()) return false;
-  return USERS().includes(u.toUpperCase()) && c.trim() === PASS().trim();
+  const cs = cuentas(), k = u.toLowerCase();
+  return !!cs[k] && c.trim() === cs[k];
 }
 
 function recalc(r) {
