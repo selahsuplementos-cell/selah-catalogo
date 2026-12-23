@@ -280,7 +280,7 @@ function renderGift() {
 
 /* ---------- Combos y bonos ---------- */
 const SVC_P = { "svc-cejas": 30000, "svc-henna": 50000, "svc-lifting": 85000, "svc-laminado": 90000, "svc-combo": 160000, "svc-labios": 100000, "svc-micro": 110000, "svc-cera-bozo": 12000, "svc-cera-menton": 12000, "svc-cera-facial": 30000 };
-const SVC_N = { "svc-cejas": "Diseño de cejas con hilo", "svc-henna": "Cejas con hilo + henna", "svc-lifting": "Lifting de pestañas", "svc-laminado": "Laminado de cejas", "svc-combo": "Combo Mirada Orolia", "svc-labios": "Hidralips", "svc-micro": "Microneedling de cejas", "svc-cera-bozo": "Cera bozo", "svc-cera-menton": "Cera mentón", "svc-cera-facial": "Cera facial completa" };
+const SVC_N = { "svc-cejas": "Diseño de cejas (hilo o cera)", "svc-henna": "Diseño de cejas + henna", "svc-lifting": "Lifting de pestañas", "svc-laminado": "Laminado de cejas", "svc-combo": "Combo Mirada Orolia", "svc-labios": "Hidralips", "svc-micro": "Microneedling de cejas", "svc-cera-bozo": "Cera bozo", "svc-cera-menton": "Cera mentón", "svc-cera-facial": "Cera facial completa" };
 $("cf-svcs").innerHTML = Object.keys(SVC_P).map((k) => `<label class="ck"><input type="checkbox" class="cf-svc" value="${k}"> ${SVC_N[k]} · ${pesos(SVC_P[k])}</label>`).join("");
 function cfSel() { return [...document.querySelectorAll(".cf-svc")].filter((c) => c.checked).map((c) => c.value); }
 function cfAntes() { $("cf-antes").textContent = "Precio normal: " + pesos(cfSel().reduce((a, k) => a + SVC_P[k], 0)); }
