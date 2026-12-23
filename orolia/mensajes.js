@@ -223,6 +223,40 @@
     footer(ctx, true);
   }
 
+  /* Campaña de expectativa (1080×1350). d: etapa ("intriga" | "pronto" | "llego"), servicio, frase, fecha. */
+  const ETAPAS = { intriga: "1 · Intriga (sin decir qué es)", pronto: "2 · Muy pronto (se revela el servicio)", llego: "3 · ¡Ya llegó! (lanzamiento)" };
+  async function expectativa(canvas, d, foto) {
+    await fonts();
+    if (typeof foto === "string") foto = await loadCors(foto);
+    if (!foto) foto = await load("/hero-rostro.jpg");
+    const et = d.etapa || "pronto", ctx = canvas.getContext("2d"); canvas.width = W; canvas.height = H;
+    ctx.fillStyle = C.esp; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 70; i++) { const x = (i * 211) % W, y = (i * 347) % H; ctx.fillStyle = i % 3 ? "rgba(201,161,74,.45)" : "rgba(247,241,232,.22)"; ctx.beginPath(); ctx.arc(x, y, i % 5 ? 3 : 7, 0, Math.PI * 2); ctx.fill(); }
+    frame(ctx, "rgba(201,161,74,.6)");
+    wordmark(ctx, (W - 280) / 2, 70, 280, C.cre, C.dor);
+    const fx = 220, fy = 200, fw = 640, fh = 500;
+    ctx.save(); ctx.beginPath(); ctx.roundRect(fx, fy, fw, fh, [320, 320, 26, 26]); ctx.clip();
+    if (foto) { if (et === "intriga") ctx.filter = "blur(22px) brightness(.8)"; const s = Math.max(fw / foto.width, fh / foto.height) * (et === "intriga" ? 1.15 : 1); ctx.drawImage(foto, fx + (fw - foto.width * s) / 2, fy + (fh - foto.height * s) * .2, foto.width * s, foto.height * s); ctx.filter = "none"; }
+    if (et === "intriga") { ctx.fillStyle = "rgba(59,42,32,.35)"; ctx.fillRect(fx, fy, fw, fh); ctx.fillStyle = C.cre; ctx.textAlign = "center"; ctx.font = `600 220px ${SERIF}`; ctx.fillText("?", W / 2, fy + fh / 2 + 78); }
+    ctx.restore(); ctx.strokeStyle = C.dor; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.roundRect(fx - 14, fy - 14, fw + 28, fh + 28, [334, 334, 36, 36]); ctx.stroke();
+    let y = fy + fh + 14;
+    const tag = et === "intriga" ? "ALGO NUEVO" : et === "pronto" ? "MUY PRONTO" : "¡YA LLEGÓ!";
+    ctx.font = `600 28px ${SANS}`; try { ctx.letterSpacing = "6px"; } catch (e) {}
+    const tw = ctx.measureText(tag).width + 60;
+    ctx.fillStyle = C.dor; ctx.beginPath(); ctx.roundRect((W - tw) / 2, y - 28, tw, 60, 30); ctx.fill();
+    ctx.fillStyle = C.esp; ctx.textAlign = "center"; ctx.fillText(tag, W / 2 + 3, y + 12); try { ctx.letterSpacing = "0px"; } catch (e) {}
+    y += 132;
+    const titulo = et === "intriga" ? "Algo nuevo llega a Orolia" : (d.servicio || "Nuevo servicio");
+    let fs = 82, tl; do { ctx.font = `600 ${fs}px ${SERIF}`; tl = wrap(ctx, titulo, 900); fs -= 6; } while (tl.length > 2 && fs > 50);
+    ctx.fillStyle = C.cre; tl.slice(0, 2).forEach((l, i) => ctx.fillText(l, W / 2, y + i * (fs + 4))); y += Math.min(2, tl.length) * (fs + 4) + 6;
+    const frase = d.frase || (et === "intriga" ? "Estoy preparando una sorpresa para ti. ¿Adivinas qué es?" : et === "pronto" ? "Me estoy certificando para traerte lo mejor. Sé de las primeras en saberlo." : "Ya puedes agendar tu valoración. Cupos limitados de lanzamiento.");
+    ctx.font = `italic 500 40px ${SERIF}`; ctx.fillStyle = "#E9DCC9";
+    const fl = wrap(ctx, frase, 860).slice(0, 3); fl.forEach((l, i) => ctx.fillText(l, W / 2, y + i * 48)); y += fl.length * 48 + 22;
+    const cta = et === "llego" ? "AGENDA AL WHATSAPP 321 649 5458" : "ÚNETE AL CLUB OROLIA Y ENTÉRATE PRIMERO";
+    ctx.font = `500 26px ${SANS}`; ctx.fillStyle = C.dor; try { ctx.letterSpacing = "3px"; } catch (e) {} ctx.fillText(d.fecha ? String(d.fecha).toUpperCase() : cta, W / 2, Math.min(y + 10, H - 150)); try { ctx.letterSpacing = "0px"; } catch (e) {}
+    footer(ctx, true);
+  }
+
   /* PNG del logotipo para encabezados de Excel */
   async function logoPNG() {
     await fonts();
@@ -240,5 +274,5 @@
     return "";
   }
 
-  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts, promo, load, cop, FOTOS, TIPOS, tipoDe, loadCors };
+  window.OroliaMensajes = { PLANTILLAS, ETIQ, DEF, CUIDADOS, draw, texto, wordmark, logoPNG, fonts, promo, load, cop, FOTOS, TIPOS, tipoDe, loadCors, expectativa, ETAPAS };
 })();

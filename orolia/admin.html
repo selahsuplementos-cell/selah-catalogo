@@ -88,6 +88,7 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
       <button role="tab" aria-selected="false" data-tab="t-combos">Combos y bonos</button>
       <button role="tab" aria-selected="false" data-tab="t-gift">Tarjetas de regalo</button>
       <button role="tab" aria-selected="false" data-tab="t-img">Mensajes con imagen</button>
+      <button role="tab" aria-selected="false" data-tab="t-nuevos">Servicios nuevos y expectativa</button>
     </div>
 
     <section id="t-promos">
@@ -178,6 +179,32 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
           <p class="msg" id="im-msg"></p>
         </div>
         <div><canvas id="im-canvas" width="1080" height="1350" aria-label="Vista previa de la imagen"></canvas></div>
+      </div>
+    </section>
+
+    <section id="t-nuevos" class="hide">
+      <div class="card">
+        <h2 style="font-size:28px">Servicios nuevos en la página</h2>
+        <p class="hint">Estos servicios ya están cargados pero no salen en la página hasta que tú los actives. <b>Próximamente</b> los muestra como "muy pronto" (sin reserva, invitan al Club). <b>Disponible</b> los deja reservar con precio según valoración.</p>
+        <div class="list" id="nv-list"></div>
+        <div class="row" style="margin-top:12px"><button class="btn" type="button" id="nv-guardar">Guardar cambios</button><span class="msg" id="nv-msg"></span></div>
+      </div>
+      <div class="imgwrap" style="margin-top:22px">
+        <div class="card">
+          <h2 style="font-size:28px">Campaña de expectativa</h2>
+          <p class="hint">Crea posts para ir calentando a tus clientas antes de lanzar un servicio. Publica uno por cada etapa, con unos días entre cada uno.</p>
+          <div class="grid" style="margin-top:14px">
+            <div class="full"><label for="ex-svc">Servicio</label><select id="ex-svc"></select></div>
+            <div class="full"><label for="ex-etapa">Etapa</label><select id="ex-etapa"></select></div>
+            <div class="full"><label for="ex-frase">Frase (opcional)</label><input id="ex-frase" placeholder="Se llena sola si la dejas vacía"></div>
+            <div class="full"><label for="ex-fecha">Fecha o llamado (opcional)</label><input id="ex-fecha" placeholder="Ej.: Lanzamiento en enero · Cupos limitados"></div>
+            <div class="full"><label>Foto</label><div id="ex-thumbs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div>
+              <div class="row" style="margin-top:8px"><label class="btn line sm" for="ex-foto" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Subir mi foto</label><input type="file" id="ex-foto" accept="image/*" class="visually-hidden"></div></div>
+          </div>
+          <div class="row" style="margin-top:16px"><button class="btn" type="button" id="ex-dl">Descargar post</button><button class="btn wa" type="button" id="ex-share">Compartir</button><button class="btn line" type="button" id="ex-todos">Descargar las 3 etapas</button></div>
+          <p class="msg" id="ex-msg"></p>
+        </div>
+        <div><canvas id="ex-canvas" width="1080" height="1350" style="width:100%;height:auto;border-radius:16px;box-shadow:0 24px 50px -30px rgba(59,42,32,.6)"></canvas></div>
       </div>
     </section>
 
@@ -378,6 +405,7 @@ function pagosHtml(r) {
 function render() {
   try { renderGift(); } catch (e) {}
   try { renderCombos(); renderBonos(); } catch (e) {}
+  try { renderNuevos(); } catch (e) {}
   $("s-club").textContent = activas().length;
   $("s-res").textContent = DATA.reservas.length;
   $("s-promo").textContent = DATA.promos.filter((p) => p.activa).length;
@@ -420,7 +448,7 @@ function renderSend() {
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  ["t-promos","t-enviar","t-club","t-reservas","t-combos","t-gift","t-img"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
+  ["t-promos","t-enviar","t-club","t-reservas","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
 }));
 function logout() { TOKEN = ""; ls.del("orolia_sesion"); $("salir").classList.add("hide"); $("pin").value = ""; show("login"); }
 $("login").addEventListener("submit", async (e) => {
@@ -738,6 +766,43 @@ document.addEventListener("click", (e) => {
   $("im-quien").value = sel; if (sel) aplicar(sel);
   document.querySelector('[data-tab="t-img"]').click(); window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+/* ---------- Servicios nuevos y campaña de expectativa ---------- */
+const NUEVOS = { capilar: "Crecimiento capilar con Dermahair", microcejas: "Micropigmentación de cejas", microlabios: "Micropigmentación de labios", remocion: "Remoción química de pigmento" };
+const NV_EST = { oculto: "Oculto", pronto: "Próximamente", activo: "Disponible" };
+function renderNuevos() {
+  const st = DATA.nuevos || {};
+  $("nv-list").innerHTML = Object.entries(NUEVOS).map(([k, n]) => `<div class="item"><div><h3 style="font-size:22px">${esc(n)}</h3><p>${{ oculto: "No se ve en la página", pronto: "Se ve como Próximamente", activo: "Se puede reservar" }[st[k] || "oculto"]}</p></div>
+    <select data-nv="${k}" style="width:auto">${Object.entries(NV_EST).map(([v, t]) => `<option value="${v}"${(st[k] || "oculto") === v ? " selected" : ""}>${t}</option>`).join("")}</select></div>`).join("");
+}
+$("nv-guardar").addEventListener("click", async () => {
+  const nuevos = {}; document.querySelectorAll("[data-nv]").forEach((x) => nuevos[x.dataset.nv] = x.value);
+  $("nv-msg").textContent = "Guardando…"; const r = await call("admin_nuevos_guardar", { nuevos });
+  $("nv-msg").textContent = r && r.ok ? "Listo. La página ya muestra los cambios." : "No se pudo guardar."; if (r && r.ok) load();
+});
+let EX_FOTO = null, exTimer = 0;
+$("ex-svc").innerHTML = Object.entries(NUEVOS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("") + '<option value="otro">Otro servicio (escribe el nombre en la frase)</option>';
+$("ex-etapa").innerHTML = Object.entries(OM.ETAPAS).map(([k, t]) => `<option value="${k}">${t}</option>`).join("");
+const exTipo = () => ({ capilar: "capilar", microcejas: "microcejas", microlabios: "microlabios", remocion: "remocion" }[$("ex-svc").value] || "general");
+function exThumbs() { const L = OM.FOTOS[exTipo()]; if (!EX_FOTO || (typeof EX_FOTO === "string" && !L.includes(EX_FOTO))) EX_FOTO = L[0];
+  $("ex-thumbs").innerHTML = L.map((u) => `<button type="button" data-exf="${esc(u)}" style="padding:0;border:3px solid ${EX_FOTO === u ? "var(--dor)" : "transparent"};border-radius:12px;overflow:hidden;cursor:pointer;background:var(--are);aspect-ratio:4/5"><img src="${esc(u.replace("w=1080", "w=240"))}" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></button>`).join(""); }
+const exDatos = (et) => ({ etapa: et || $("ex-etapa").value, servicio: $("ex-svc").value === "otro" ? ($("ex-frase").value || "Nuevo servicio") : NUEVOS[$("ex-svc").value], frase: $("ex-svc").value === "otro" ? "" : $("ex-frase").value, fecha: $("ex-fecha").value });
+const exDraw = () => { clearTimeout(exTimer); exTimer = setTimeout(() => OM.expectativa($("ex-canvas"), exDatos(), EX_FOTO), 150); };
+["ex-svc", "ex-etapa"].forEach((id) => $(id).addEventListener("change", () => { if (id === "ex-svc") { EX_FOTO = null; exThumbs(); } exDraw(); }));
+["ex-frase", "ex-fecha"].forEach((id) => $(id).addEventListener("input", exDraw));
+$("ex-thumbs").addEventListener("click", (e) => { const b = e.target.closest("[data-exf]"); if (!b) return; EX_FOTO = b.dataset.exf; exThumbs(); exDraw(); });
+$("ex-foto").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const i = new Image(); i.onload = () => { EX_FOTO = i; exThumbs(); exDraw(); }; i.src = URL.createObjectURL(f); e.target.value = ""; });
+const exNombre = (et) => "Expectativa-" + ($("ex-svc").value) + "-" + et + ".jpg";
+async function exBajar(et) { const c = document.createElement("canvas"); await OM.expectativa(c, exDatos(et), EX_FOTO); const a = document.createElement("a"); a.href = c.toDataURL("image/jpeg", .92); a.download = exNombre(et); a.click(); }
+$("ex-dl").addEventListener("click", () => exBajar($("ex-etapa").value));
+$("ex-todos").addEventListener("click", async () => { for (const et of Object.keys(OM.ETAPAS)) { await exBajar(et); await new Promise((r) => setTimeout(r, 600)); } $("ex-msg").textContent = "Se descargaron las 3 piezas: intriga, muy pronto y ya llegó."; });
+$("ex-share").addEventListener("click", async () => {
+  await OM.expectativa($("ex-canvas"), exDatos(), EX_FOTO);
+  const blob = await new Promise((ok) => $("ex-canvas").toBlob(ok, "image/jpeg", .92)); const f = new File([blob], exNombre($("ex-etapa").value), { type: "image/jpeg" });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "✨ Algo nuevo llega a Orolia. Únete al Club en " + SITE }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  exBajar($("ex-etapa").value);
+});
+exThumbs(); exDraw();
 camposHTML();
 if (!TOKEN) show("login"); else load();
 }

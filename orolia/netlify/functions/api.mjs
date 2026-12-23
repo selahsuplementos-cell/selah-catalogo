@@ -29,6 +29,7 @@ async function db() {
   const st = getStore({ name: "orolia", consistency: "strong" });
   const d = (await st.get("db", { type: "json" })) || {};
   for (const k of ["promos", "club", "reservas", "combos", "bonos", "giftcards", "pagos"]) if (!Array.isArray(d[k])) d[k] = [];
+  if (!d.nuevos || typeof d.nuevos !== "object") d.nuevos = {};
   return { d, save: () => st.setJSON("db", d) };
 }
 
@@ -94,7 +95,7 @@ export default async (req) => {
       return json({ ok: true,
         promos: d.promos.filter((p) => p.activa && (!p.vigencia || p.vigencia >= h)),
         combos: d.combos.filter((c) => c.activo && (!c.vigencia || c.vigencia >= h)),
-        bonos: d.bonos.filter((x) => x.publico && !bonoVigente(x)).map(bonoPublico) });
+        bonos: d.bonos.filter((x) => x.publico && !bonoVigente(x)).map(bonoPublico), nuevos: d.nuevos });
     }
     if (action === "reserva") {
       const { d, save } = await db();
@@ -187,7 +188,7 @@ export default async (req) => {
       const { d, save } = await db();
       const ok = async (extra) => { await save(); return json(Object.assign({ ok: true }, extra || {})); };
       switch (action) {
-        case "admin_datos": d.reservas.forEach(recalc); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: d.combos, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code) });
+        case "admin_datos": d.reservas.forEach(recalc); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: d.combos, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
         case "admin_guardar_promo": {
           const p = b.promo || {}; const o = { titulo: p.titulo || "", descripcion: p.descripcion || "", precio: p.precio || "", antes: p.antes || "", etiqueta: p.etiqueta || "", vigencia: p.vigencia || "", activa: !!p.activa };
           let ya = p.id && d.promos.find((x) => x.id === p.id); if (ya) Object.assign(ya, o); else { ya = { id: uid("P"), ...o }; d.promos.push(ya); }
@@ -195,6 +196,7 @@ export default async (req) => {
           if (m) { await getStore({ name: "orolia-img", consistency: "strong" }).set("promo/" + ya.id, Buffer.from(m[1], "base64")); ya.img = Date.now(); }
           return ok({ id: ya.id });
         }
+        case "admin_nuevos_guardar": { const n = b.nuevos || {}; for (const k of ["capilar", "microcejas", "microlabios", "remocion"]) if (["oculto", "pronto", "activo"].includes(n[k])) d.nuevos[k] = n[k]; return ok(); }
         case "admin_borrar_promo": d.promos = d.promos.filter((x) => x.id !== b.id); try { await getStore({ name: "orolia-img" }).delete("promo/" + b.id); } catch (e) {} return ok();
         case "admin_estado_club": { const c = d.club.find((x) => x.id === b.id); if (c) c.estado = b.estado; return ok(); }
         case "admin_estado_reserva": { const r = d.reservas.find((x) => x.id === b.id); if (r) r.estado = b.estado; return ok(); }
