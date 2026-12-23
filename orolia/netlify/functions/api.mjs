@@ -12,8 +12,9 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const now = () => new Date().toISOString();
 const uid = (p) => p + Date.now().toString(36) + crypto.randomBytes(3).toString("hex");
 const num = (v) => parseInt(String(v ?? "").replace(/\D/g, "") || "0", 10);
+const PASS = () => process.env.ADMIN_PASSWORD || process.env.OROLIA_ADMIN || "";
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex");
-const secret = () => process.env.TOKEN_SECRET || sha("orolia-token:" + (process.env.ADMIN_USER || "") + ":" + (process.env.ADMIN_PASSWORD || ""));
+const secret = () => process.env.TOKEN_SECRET || sha("orolia-token:" + (process.env.ADMIN_USER || "") + ":" + PASS());
 const hoy = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
 
 async function db() {
@@ -32,8 +33,8 @@ function tokenOk(t) {
 }
 function loginOk(u, c) {
   u = String(u || "").trim(); c = String(c || "");
-  if (!process.env.ADMIN_USER || !process.env.ADMIN_PASSWORD) return false;
-  return u.toUpperCase() === process.env.ADMIN_USER.toUpperCase() && c === process.env.ADMIN_PASSWORD;
+  if (!process.env.ADMIN_USER || !PASS()) return false;
+  return u.toUpperCase() === process.env.ADMIN_USER.toUpperCase() && c === PASS();
 }
 
 function recalc(r) {
@@ -164,7 +165,7 @@ export default async (req) => {
 
     /* ---------- Administrador ---------- */
     if (action === "admin_login") {
-      if (!process.env.ADMIN_USER || !process.env.ADMIN_PASSWORD) return json({ ok: false, error: "sin-clave" });
+      if (!process.env.ADMIN_USER || !PASS()) return json({ ok: false, error: "sin-clave" });
       if (!loginOk(b.usuario, b.clave)) return json({ ok: false, error: "clave" });
       const exp = Date.now() + 12 * 3600e3; return json({ ok: true, token: firmar(exp), exp });
     }
