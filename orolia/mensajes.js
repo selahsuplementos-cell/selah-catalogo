@@ -148,19 +148,36 @@
   /* Fotos por tipo de servicio (Unsplash, uso libre) y detección por palabras del título y la descripción. */
   const U = (id) => "https://images.unsplash.com/photo-" + id + "?w=1080&q=80&fit=max";
   const FOTOS = {
-    labios: ["1654374504608-67c4cfe65fca", "1654375078795-7229b6458d25", "1643630661247-2474f10e4f70", "1758605456769-7f3d0939f623"].map(U),
-    pestanas: ["1589710751893-f9a6770ad71b", "1516220362602-dba5272034e7", "1735151226446-1d364b4adc2f", "1587910234573-d6fc84743bc8"].map(U),
-    cejas: ["1519415387722-a1c3bbef716c", "1730226995154-efe9e13db300", "1612804327354-d29af30ac8a6", "1761169563770-c6b8e61eb57a"].map(U),
-    piel: ["1616394584738-fc6e612e71b9", "1643684391140-c5056cfd3436", "1596755389378-c31d21fd1273", "1637851497145-0faa2e456081"].map(U),
-    general: ["/hero-rostro.jpg", U("1728727217834-b190862837a3"), U("1615652431553-6e2a40ff06cb")],
+    depilacion: ["1519415387722-a1c3bbef716c", "1581003250898-36050e78fcd3", "1790244342917-b08f24662dde", "1792679430669-caa0d70a9c52", "1696192410531-dc179772a0e8"].map(U),
+    visajismo: ["1729015931011-8326e5a8f242", "1622336889416-8d790ad807d7", "1618322802324-a9185814211d", "1651839633408-3fccd671b832", "1761169563770-c6b8e61eb57a"].map(U),
+    laminado: ["1698335107935-e2c8287c4947", "1612864271882-5107e9e3b0ce", "1587910234573-d6fc84743bc8", "1651839633408-3fccd671b832", "1761169563770-c6b8e61eb57a"].map(U),
+    pestanas: ["1639629509821-c54cdd984227", "1730226995154-efe9e13db300", "1613057388812-029549dc3d39", "1586479843395-d1603e97c553", "1588892838749-6e03aed62918"].map(U),
+    labios: ["1598300188904-6287d52746ad", "1654375078795-7229b6458d25", "1643630661247-2474f10e4f70", "1654374504608-67c4cfe65fca", "1758605456769-7f3d0939f623"].map(U),
+    microcejas: ["1585885970325-81cba4494c27", "1785860945533-918a531bcdeb", "1731514798247-2d7ecb6fa45a", "1785861485926-93a13556d656", "1792679430669-caa0d70a9c52"].map(U),
+    microlabios: ["1785861084191-3600dfc2a6d6", "1654374504608-67c4cfe65fca", "1643630661247-2474f10e4f70", "1654375078795-7229b6458d25", "1586811032606-f8fd4a8f80dd"].map(U),
+    remocion: ["1785860945533-918a531bcdeb", "1552693673-1bf958298935", "1713085085470-fba013d67e65", "1571332283201-99c82a8b3046", "1570172619644-dfd03ed5d881"].map(U),
+    dermapen: ["1761819920857-7edc5e808fd3", "1713085085470-fba013d67e65", "1552693673-1bf958298935", "1570172619644-dfd03ed5d881", "1643684391140-c5056cfd3436"].map(U),
+    capilar: ["1785860458107-5be1a99d4188", "1733685373279-a10ac3f255e7", "1717160675332-1a8d1080ae3d", "1633179963355-44f57f194d54", "1573651235591-221193be5229"].map(U),
+    facial: ["1761718210055-e83ca7e2c9ad", "1670201203150-bf8771401590", "1761718210089-ba3bb5ccb54f", "1761718209835-c8586b7dcac0", "1731355771317-b2ab72c79124"].map(U),
+    general: ["/hero-rostro.jpg", U("1728727217834-b190862837a3"), U("1615652431553-6e2a40ff06cb"), U("1616394584738-fc6e612e71b9"), U("1596755389378-c31d21fd1273")],
   };
-  const TIPOS = { labios: "Labios", pestanas: "Pestañas", cejas: "Cejas", piel: "Piel y depilación", general: "General" };
+  const TIPOS = { depilacion: "Cejas: depilación con hilo o cera", visajismo: "Cejas: visajismo y diseño", laminado: "Cejas: laminado", pestanas: "Pestañas: lifting tradicional y coreano", labios: "Labios: Hidralips",
+    microcejas: "Micropigmentación de cejas", microlabios: "Micropigmentación de labios", remocion: "Remoción química", dermapen: "Dermapen", capilar: "Crecimiento capilar (Dermahair)", facial: "Depilación facial con cera", general: "General Orolia" };
   function tipoDe(texto) {
     const t = String(texto || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    if (/labio|hidralip|boca|lip/.test(t)) return "labios";
-    if (/pestan|lifting|rimel|lash/.test(t)) return "pestanas";
-    if (/ceja|laminad|henna|microneedl|hilo|brow|visajism/.test(t)) return "cejas";
-    if (/cera|depila|bozo|menton|facial|piel|limpieza|hidrataci|dermapen|peeling/.test(t)) return "piel";
+    const ceja = /ceja|brow/.test(t), labio = /labio|boca|lip/.test(t);
+    if (/remocion|remover|despigment|quimic/.test(t)) return "remocion";
+    if (/capilar|cabello|cuero cabellud|dermahair|caida|alopecia|peine/.test(t)) return "capilar";
+    if (/micropigment|microblad|micro de|microsombr|pigmentacion|lip blush/.test(t)) return labio ? "microlabios" : "microcejas";
+    if (/hidralip/.test(t) || labio) return "labios";
+    if (/pestan|lifting|lash|coreano/.test(t)) return "pestanas";
+    if (/laminad/.test(t)) return "laminado";
+    if (/visaj/.test(t)) return "visajismo";
+    if (ceja && /hilo|cera|depila/.test(t)) return "depilacion";
+    if (ceja && /diseno|henna|microneedl/.test(t)) return "visajismo";
+    if (ceja) return "depilacion";
+    if (/dermapen|microneedl|facial|piel|hidrataci|peeling|limpieza/.test(t) && !/cera|bozo|menton|depila/.test(t)) return "dermapen";
+    if (/cera|bozo|menton|depila|patilla/.test(t)) return "facial";
     return "general";
   }
   const loadCors = (src) => imgs["c:" + src] || (imgs["c:" + src] = new Promise((ok) => { const i = new Image(); if (/^https?:/.test(src)) i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; }));

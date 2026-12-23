@@ -104,8 +104,8 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
           <div><label for="pf-vig">Válida hasta</label><input id="pf-vig" type="date"></div>
           <div class="full"><label>Foto del post</label>
             <div class="row" style="margin-bottom:8px"><select id="pf-tipo" style="width:auto;min-width:200px" aria-label="Tipo de foto"></select><label class="btn line sm" for="pf-foto" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Subir mi foto</label><input type="file" id="pf-foto" accept="image/*" class="visually-hidden"></div>
-            <div id="pf-thumbs" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
-            <p class="hint" id="pf-foto-msg">La foto se elige sola según el servicio que escribas (labios, pestañas, cejas, piel). Toca otra para cambiarla o sube la tuya.</p></div>
+            <div id="pf-thumbs" style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px"></div>
+            <p class="hint" id="pf-foto-msg">La foto se elige sola según el servicio que escribas (cejas, pestañas, labios, micropigmentación, remoción, dermapen, capilar). Toca otra para cambiarla o sube la tuya.</p></div>
           <div class="full row"><label class="ck" style="font-size:15px"><input type="checkbox" id="pf-activa" checked style="width:20px;height:20px"> Publicar en la página</label></div>
         </div>
         <div class="row" style="margin-top:14px"><button class="btn" type="submit">Guardar promo y crear post</button><button class="btn line" type="button" id="pf-clear">Limpiar</button></div>
@@ -289,7 +289,7 @@ function renderGift() {
 
 /* ---------- Combos y bonos ---------- */
 const SVC_P = { "svc-cejas": 30000, "svc-henna": 50000, "svc-lifting": 85000, "svc-laminado": 90000, "svc-combo": 160000, "svc-labios": 100000, "svc-micro": 110000, "svc-cera-bozo": 12000, "svc-cera-menton": 12000, "svc-cera-facial": 30000 };
-const SVC_N = { "svc-cejas": "Diseño de cejas (hilo o cera)", "svc-henna": "Diseño de cejas + henna", "svc-lifting": "Lifting de pestañas", "svc-laminado": "Laminado de cejas", "svc-combo": "Combo Mirada Orolia", "svc-labios": "Hidralips", "svc-micro": "Microneedling de cejas", "svc-cera-bozo": "Cera bozo", "svc-cera-menton": "Cera mentón", "svc-cera-facial": "Cera facial completa" };
+const SVC_N = { "svc-cejas": "Diseño de cejas (hilo o cera)", "svc-henna": "Diseño de cejas + henna", "svc-lifting": "Lifting de pestañas (tradicional o coreano)", "svc-laminado": "Laminado de cejas", "svc-combo": "Combo Mirada Orolia", "svc-labios": "Hidralips", "svc-micro": "Microneedling de cejas", "svc-cera-bozo": "Cera bozo", "svc-cera-menton": "Cera mentón", "svc-cera-facial": "Cera facial completa" };
 $("cf-svcs").innerHTML = Object.keys(SVC_P).map((k) => `<label class="ck"><input type="checkbox" class="cf-svc" value="${k}"> ${SVC_N[k]} · ${pesos(SVC_P[k])}</label>`).join("");
 function cfSel() { return [...document.querySelectorAll(".cf-svc")].filter((c) => c.checked).map((c) => c.value); }
 function cfAntes() { $("cf-antes").textContent = "Precio normal: " + pesos(cfSel().reduce((a, k) => a + SVC_P[k], 0)); }
