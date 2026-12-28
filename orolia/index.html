@@ -236,6 +236,7 @@ form .btn:hover{background:var(--espresso);border-color:var(--espresso)}
 .res blockquote{margin:22px 0 0;font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.35;color:var(--crema);white-space:pre-line;overflow-wrap:anywhere}
 .res figcaption{margin-top:12px;font-size:15px;color:#D8C7B3}.res figcaption strong{color:var(--dorado);font-weight:500}
 @media(max-width:700px){#res-list{grid-template-columns:minmax(0,1fr)}.res .par{gap:8px}.res .m b{left:8px;top:8px;font-size:10px;padding:5px 10px}}
+.campana{background:var(--arena)}.campana .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px;align-items:center}.campana img{width:100%;height:auto;border-radius:22px}.campana .btn{margin-top:24px}@media(max-width:760px){.campana .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
 .promo-dl{display:block;text-align:center;margin-top:10px;font-size:13px;color:var(--dorado);letter-spacing:.06em}
 .promo .btn{margin-top:16px;justify-content:center;background:var(--dorado);border-color:var(--dorado);color:var(--espresso)}
 .gift{background:linear-gradient(180deg,var(--crema),#F1E6D4)}
@@ -391,6 +392,13 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       <article class="reveal"><div class="eyebrow">Visión</div><h3>Referente en Medellín</h3><p>Para 2029, ser el estudio de belleza de la mirada a domicilio más recomendado del Valle de Aburrá, y contar con un espacio propio en tonos tierra y dorado donde cada clienta se sienta en casa.</p></article>
       <article class="reveal"><div class="eyebrow">Valores</div><h3>Lo que nos guía</h3><ul><li><b>Cuidado:</b> higiene sin excepciones</li><li><b>Honestidad:</b> te decimos qué te favorece</li><li><b>Puntualidad:</b> tu tiempo vale</li><li><b>Cercanía:</b> trato de amiga, rigor de profesional</li></ul></article>
     </div>
+  </div>
+</section>
+
+<section class="campana" id="campana" hidden>
+  <div class="wrap">
+    <img id="cam-img" alt="" width="1080" height="1350">
+    <div><div class="eyebrow" id="cam-k"></div><h2 id="cam-t"></h2><hr class="gold-rule"><p class="lead" id="cam-p"></p><a class="btn btn-dark" id="cam-b" href="#club"></a></div>
   </div>
 </section>
 
@@ -990,6 +998,16 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
   var urlMedio = function(id){ return '/api?action=medio&id=' + encodeURIComponent(id); };
   function fotoHtml(id, alt){ return '<img class="foto" src="' + urlMedio(id) + '" alt="' + esc(alt) + '" loading="lazy">'; }
   function ponerFoto(card, id){ var i = card.querySelector('.ico'); if(i) i.insertAdjacentHTML('beforebegin', fotoHtml(id, card.querySelector('h3').textContent)); if(i) i.remove(); }
+  function pintarCampana(c){
+    if(!c) return; var g = function(i){ return document.getElementById(i); }, e = c.etapa;
+    g('cam-img').src = urlMedio(c.img); g('cam-img').alt = e === 'intriga' ? 'Algo nuevo llega a Orolia' : c.servicio;
+    g('cam-k').textContent = e === 'intriga' ? 'Algo nuevo' : e === 'pronto' ? 'Muy pronto' : '¡Ya llegó!';
+    g('cam-t').textContent = e === 'intriga' ? 'Algo nuevo llega a Orolia' : c.servicio;
+    g('cam-p').textContent = e === 'llego' ? 'Ya puedes agendar tu cita.' : 'Únete al Club Orolia y entérate antes que nadie.';
+    g('cam-b').textContent = e === 'llego' ? 'Agendar mi cita' : 'Quiero enterarme primero'; g('cam-b').href = e === 'llego' ? '#reservar' : '#club';
+    if(e === 'llego' && c.clave) g('cam-b').addEventListener('click', function(){ var x = g('svc-' + c.clave); if(x){ x.checked = true; build(); } });
+    g('campana').hidden = false;
+  }
   function pintarResenas(L){
     if(!L.length) return;
     document.getElementById('res-list').innerHTML = L.map(function(r){
@@ -1073,6 +1091,7 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       aplicarNuevos((d && d.nuevos) || {});
       aplicarServicios((d && d.servicios) || []);
       pintarResenas((d && d.resenas) || []);
+      pintarCampana(d && d.campana);
       if(combos.length){
         var ch = document.getElementById('chips');
         combos.forEach(function(c){ if(document.getElementById('combo-' + c.id)) return;

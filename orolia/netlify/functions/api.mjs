@@ -58,7 +58,7 @@ const hoy = () => new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
 async function db() {
   const st = getStore({ name: "orolia", consistency: "strong" });
   const d = (await st.get("db", { type: "json" })) || {};
-  for (const k of ["promos", "club", "reservas", "combos", "bonos", "giftcards", "pagos", "resenas"]) if (!Array.isArray(d[k])) d[k] = [];
+  for (const k of ["promos", "club", "reservas", "combos", "bonos", "giftcards", "pagos", "resenas", "campanas"]) if (!Array.isArray(d[k])) d[k] = [];
   if (!d.nuevos || typeof d.nuevos !== "object") d.nuevos = {};
   if (!d.servicios || typeof d.servicios !== "object" || Array.isArray(d.servicios)) d.servicios = {};
   return { d, save: () => st.setJSON("db", d) };
@@ -105,6 +105,21 @@ function buscarCita(d, b) {
 }
 const citaPublica = (r) => ({ nombre: String(r.nombre || "").trim().split(/\s+/)[0], servicios: r.servicios, fecha: r.fecha, hora: r.hora || "", franja: r.franja, municipio: r.municipio, saldo: r.saldo, estado: r.estado,
   asistencia: r.asistencia || "", vigente: !CERRADAS.includes(r.estado) && inicioCita(r) > Date.now(), horas: Math.floor((inicioCita(r) - Date.now()) / 36e5), puedeResena: r.estado === "Realizada" && !r.resena });
+/* ---------- Campaña de expectativa por fechas (hora de Colombia) ---------- */
+const masDias = (f, n) => new Date(Date.parse(f + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+function etapaDe(c, h = hoy()) {
+  if (!c.activa || h > (c.f3 ? masDias(c.f3, 14) : masDias(c.f2, 30))) return "";
+  return c.f3 && h >= c.f3 ? "llego" : h >= c.f2 ? "pronto" : h >= c.f1 ? "intriga" : "";
+}
+// Solo se envía la etapa de hoy: el nombre del servicio no sale antes de tiempo.
+function campanaPublica(d) {
+  const c = d.campanas.filter((x) => etapaDe(x)).pop(); if (!c) return null; const etapa = etapaDe(c);
+  return { etapa, servicio: etapa === "intriga" ? "" : c.servicio, clave: etapa === "intriga" ? "" : c.clave, img: c.img[etapa] };
+}
+function nuevosDeHoy(d) {
+  const n = { ...d.nuevos }; for (const c of d.campanas) { const e = etapaDe(c); if (c.clave && e === "pronto" && n[c.clave] !== "activo") n[c.clave] = "pronto"; if (c.clave && e === "llego") n[c.clave] = "activo"; }
+  return n;
+}
 const resenaPublica = (r) => ({ id: r.id, tipo: r.tipo, nombre: r.nombre, servicio: r.servicio, texto: r.texto, foto: r.foto, antes: r.antes, despues: r.despues, video: r.video, portada: r.portada });
 
 function firmar(exp) { return exp + "." + crypto.createHmac("sha256", secret()).update(String(exp)).digest("hex"); }
@@ -170,8 +185,8 @@ export default async (req) => {
       return json({ ok: true,
         promos: d.promos.filter((p) => p.activa && (!p.vigencia || p.vigencia >= h)),
         combos: conAntes(d).filter((c) => c.activo && (!c.vigencia || c.vigencia >= h)),
-        servicios: serviciosPublicos(d), resenas: d.resenas.filter((r) => r.visible).slice().reverse().map(resenaPublica),
-        bonos: d.bonos.filter((x) => x.publico && !bonoVigente(x)).map(bonoPublico), nuevos: d.nuevos });
+        servicios: serviciosPublicos(d), resenas: d.resenas.filter((r) => r.visible).slice().reverse().map(resenaPublica), campana: campanaPublica(d),
+        bonos: d.bonos.filter((x) => x.publico && !bonoVigente(x)).map(bonoPublico), nuevos: nuevosDeHoy(d) });
     }
     if (action === "reserva") {
       const { d, save } = await db();
@@ -286,8 +301,19 @@ export default async (req) => {
       switch (action) {
         case "admin_datos": {
           const sin = d.reservas.filter((r) => !r.clave); sin.forEach((r) => (r.clave = nuevaClave())); if (sin.length) await save();
-          d.reservas.forEach((r) => { recalc(r); r.inicio = inicioCita(r); }); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: conAntes(d), servicios: catalogo(d), resenas: d.resenas, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
+          d.reservas.forEach((r) => { recalc(r); r.inicio = inicioCita(r); }); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: conAntes(d), servicios: catalogo(d), campanas: d.campanas.map((c) => ({ ...c, etapa: etapaDe(c) })), resenas: d.resenas, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
         }
+        case "admin_campana_guardar": {
+          const x = b.campana || {}, fe = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || ""), clave = ["capilar", "microcejas", "microlabios", "remocion"].includes(x.clave) ? x.clave : "";
+          const c = { id: uid("ca"), servicio: String(x.servicio || "").trim().slice(0, 80), clave, f1: x.f1, f2: x.f2, f3: x.f3 || "", permiso: !!x.permiso, activa: true, img: { intriga: idMedio(x.img && x.img.intriga), pronto: idMedio(x.img && x.img.pronto), llego: idMedio(x.img && x.img.llego) } };
+          if (!c.servicio || !fe(c.f1) || !fe(c.f2) || (c.f3 && !fe(c.f3))) return json({ ok: false, error: "Completa el servicio y las fechas." });
+          if (c.f2 <= c.f1 || (c.f3 && c.f3 <= c.f2)) return json({ ok: false, error: "Las fechas deben ir en orden: intriga, muy pronto y lanzamiento." });
+          if (c.f3 && !c.permiso) return json({ ok: false, error: "Para poner fecha de lanzamiento, confirma que ya puedes prestar el servicio." });
+          if (!c.img.intriga || !c.img.pronto || (c.f3 && !c.img.llego)) return json({ ok: false, error: "Faltan las imágenes de la campaña." });
+          d.campanas.forEach((y) => (y.activa = false)); d.campanas.push(c); return ok();
+        }
+        case "admin_campana_activa": { const c = d.campanas.find((y) => y.id === b.id); if (c) { if (b.activa) d.campanas.forEach((y) => (y.activa = false)); c.activa = !!b.activa; } return ok(); }
+        case "admin_campana_borrar": { const c = d.campanas.find((y) => y.id === b.id); d.campanas = d.campanas.filter((y) => y.id !== b.id); await save(); if (c) for (const k of Object.values(c.img)) await borrarMedio(k); return json({ ok: true }); }
         case "admin_cita_agendar": {
           const r = d.reservas.find((x) => x.id === b.id); if (!r) return json({ ok: false, error: "Esa cita ya no existe." });
           if (!/^\d{4}-\d{2}-\d{2}$/.test(b.fecha || "") || !/^\d{2}:\d{2}$/.test(b.hora || "")) return json({ ok: false, error: "Elige la fecha y la hora." });

@@ -249,6 +249,19 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
           </div>
           <div class="row" style="margin-top:16px"><button class="btn" type="button" id="ex-dl">Descargar post</button><button class="btn wa" type="button" id="ex-share">Compartir</button><button class="btn line" type="button" id="ex-todos">Descargar las 3 etapas</button></div>
           <p class="msg" id="ex-msg"></p>
+          <div class="fuente">
+            <h3 style="font-size:24px">Publicar sola en la página</h3>
+            <p class="hint">Elige las fechas y la página cambia sola en cada etapa. El nombre del servicio no se revela antes de "Muy pronto". Para Instagram, descarga las 3 etapas y prográmalas en esas mismas fechas.</p>
+            <div class="grid" style="margin-top:12px">
+              <div><label for="ca-f1">Intriga desde</label><input type="date" id="ca-f1"></div>
+              <div><label for="ca-f2">Muy pronto desde</label><input type="date" id="ca-f2"></div>
+              <div><label for="ca-f3">Lanzamiento (opcional)</label><input type="date" id="ca-f3"></div>
+              <div class="full"><label class="ck"><input type="checkbox" id="ca-permiso"> Ya tengo la certificación y los permisos para prestar este servicio (necesario para poner fecha de lanzamiento, porque ese día se abren las reservas)</label></div>
+            </div>
+            <div class="row" style="margin-top:12px"><button class="btn" type="button" id="ca-ok">Programar campaña en la página</button></div>
+            <p class="msg" id="ca-msg" role="status"></p>
+            <div class="list" id="ca-list"></div>
+          </div>
         </div>
         <div><canvas id="ex-canvas" width="1080" height="1350" style="width:100%;height:auto;border-radius:16px;box-shadow:0 24px 50px -30px rgba(59,42,32,.6)"></canvas></div>
       </div>
@@ -611,7 +624,7 @@ function pagosHtml(r) {
 }
 function render() {
   try { renderGift(); } catch (e) {}
-  try { renderServicios(); renderResenas(); renderCitas(); } catch (e) {}
+  try { renderServicios(); renderResenas(); renderCitas(); renderCampanas(); } catch (e) {}
   try { renderCombos(); renderBonos(); } catch (e) {}
   try { renderNuevos(); } catch (e) {}
   $("s-club").textContent = activas().length;
@@ -1014,6 +1027,34 @@ $("ex-share").addEventListener("click", async () => {
   const blob = await new Promise((ok) => $("ex-canvas").toBlob(ok, "image/jpeg", .92)); const f = new File([blob], exNombre($("ex-etapa").value), { type: "image/jpeg" });
   if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "✨ Algo nuevo llega a Orolia. Únete al Club en " + SITE }); return; } catch (e) { if (e.name === "AbortError") return; } }
   exBajar($("ex-etapa").value);
+});
+const CA_ET = { intriga: "Intriga", pronto: "Muy pronto", llego: "¡Ya llegó!" };
+function renderCampanas() {
+  const f = (v) => new Date(v + "T12:00:00").toLocaleDateString("es-CO", { day: "numeric", month: "short" }), h = new Date().toLocaleDateString("en-CA", { timeZone: "America/Bogota" });
+  $("ca-list").innerHTML = (DATA.campanas || []).slice().reverse().map((c) => `<div class="item"><div style="flex:1 1 220px"><h3>${esc(c.servicio)}</h3><p>Intriga ${f(c.f1)} · Muy pronto ${f(c.f2)}${c.f3 ? " · Lanzamiento " + f(c.f3) : ""}</p></div>
+    <div class="row"><span class="pill ${c.etapa ? "on" : "off"}">${!c.activa ? "Pausada" : c.etapa ? "Hoy: " + CA_ET[c.etapa] : h < c.f1 ? "Programada" : "Terminada"}</span><button class="btn line sm" type="button" data-caa="${esc(c.id)}">${c.activa ? "Pausar" : "Activar"}</button><button class="btn line sm" type="button" data-cad="${esc(c.id)}">Borrar</button></div></div>`).join("");
+}
+$("ca-list").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return; const id = b.dataset.caa || b.dataset.cad, c = DATA.campanas.find((x) => x.id === id);
+  if (b.dataset.cad && !confirm("¿Borrar esta campaña?")) return; b.disabled = true; let r = null;
+  try { r = b.dataset.cad ? await call("admin_campana_borrar", { id }) : await call("admin_campana_activa", { id, activa: !c.activa }); } catch (err) {}
+  if (r && r.ok) load(); else { b.disabled = false; $("ca-msg").textContent = "No se pudo guardar. Intenta de nuevo."; }
+});
+$("ca-ok").addEventListener("click", async () => {
+  const di = (t) => $("ca-msg").textContent = t, f1 = $("ca-f1").value, f2 = $("ca-f2").value, f3 = $("ca-f3").value, otro = $("ex-svc").value === "otro", permiso = $("ca-permiso").checked;
+  if (otro && !$("ex-frase").value.trim()) return di("Escribe el nombre del servicio en el campo Frase.");
+  if (!f1 || !f2) return di("Elige al menos las fechas de intriga y muy pronto.");
+  if (f2 <= f1 || (f3 && f3 <= f2)) return di("Las fechas deben ir en orden: intriga, muy pronto y lanzamiento.");
+  if (f3 && !permiso) return di("Para poner fecha de lanzamiento, confirma que ya puedes prestar el servicio.");
+  $("ca-ok").disabled = true;
+  try {
+    const img = {};
+    for (const et of f3 ? ["intriga", "pronto", "llego"] : ["intriga", "pronto"]) { di("Creando la imagen: " + CA_ET[et] + "…"); const c = document.createElement("canvas"); await OM.expectativa(c, exDatos(et), EX_FOTO); img[et] = await subirPartes(await new Promise((ok) => c.toBlob(ok, "image/jpeg", .86)), "foto", di); }
+    const r = await call("admin_campana_guardar", { campana: { servicio: exDatos("pronto").servicio, clave: otro ? "" : $("ex-svc").value, f1, f2, f3, permiso, img } });
+    if (!r.ok) throw new Error(r.error === "sesion" ? "Tu sesión terminó. Sal y vuelve a entrar." : r.error);
+    await load(); di("Listo. La página cambiará sola en esas fechas.");
+  } catch (err) { di(err instanceof TypeError ? "No se pudo conectar. Intenta de nuevo." : err.message); }
+  finally { $("ca-ok").disabled = false; }
 });
 exThumbs(); exDraw();
 camposHTML();
