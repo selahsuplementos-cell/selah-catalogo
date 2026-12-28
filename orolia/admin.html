@@ -82,6 +82,8 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
 
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="t-promos">Promos</button>
+      <button role="tab" aria-selected="false" data-tab="t-servicios">Servicios y precios</button>
+      <button role="tab" aria-selected="false" data-tab="t-resenas">Resultados y reseñas</button>
       <button role="tab" aria-selected="false" data-tab="t-enviar">Enviar promo</button>
       <button role="tab" aria-selected="false" data-tab="t-club">Club Orolia</button>
       <button role="tab" aria-selected="false" data-tab="t-reservas">Reservas</button>
@@ -117,6 +119,49 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
         <p class="hint">Descárgalo y súbelo a Instagram, Facebook o tus estados de WhatsApp. Al guardar, el post también sale en la página.</p></div>
       </div>
       <div class="list" id="promo-list"></div>
+    </section>
+
+    <section id="t-servicios" class="hide">
+      <div class="card">
+        <h2 style="font-size:28px;margin-bottom:6px" id="sf-title">Nuevo servicio</h2>
+        <p class="hint" style="margin-bottom:12px" id="sf-nota">Sale en la página, en el formulario de reserva y en el pago en línea.</p>
+        <form id="svc-form">
+          <input type="hidden" id="sf-id">
+          <div class="grid">
+          <div class="full"><label for="sf-nombre">Nombre del servicio</label><input id="sf-nombre" maxlength="80" placeholder="Ej.: Limpieza facial"></div>
+          <div class="full"><label for="sf-desc">Descripción</label><textarea id="sf-desc" maxlength="600" placeholder="Qué incluye y para quién es"></textarea><p class="hint">Si aquí mencionas precios de paquetes o ahorros, actualízalos a mano cuando cambies el precio.</p></div>
+          <div><label for="sf-precio">Precio</label><input id="sf-precio" inputmode="numeric" placeholder="80000 (vacío = según valoración)"></div>
+          <div><label for="sf-dur">Duración</label><input id="sf-dur" maxlength="30" placeholder="60 min"></div>
+          <div class="full" data-campo="sf-foto"><label>Foto del servicio (opcional)</label><div class="row"><label class="btn line sm" for="sf-foto" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Elegir archivo</label><input type="file" id="sf-foto" accept="image/*" class="visually-hidden"><button class="btn line sm hide" type="button" data-quitar-medio="sf-foto">Quitar</button></div><div id="sf-foto-v" style="margin-top:8px"></div></div>
+          <div class="full"><label for="sf-etq">Etiqueta (opcional)</label><input id="sf-etq" maxlength="24" placeholder="Nuevo"></div>
+          <div class="full"><label class="ck" style="font-size:15px"><input type="checkbox" id="sf-vis" checked style="width:20px;height:20px"> Mostrar en la página</label></div>
+          </div>
+          <div class="row" style="margin-top:14px"><button class="btn" type="submit" id="sf-ok">Guardar servicio</button><button class="btn line" type="button" id="sf-clear">Limpiar</button></div>
+          <p class="msg" id="sf-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="list" id="svc-list"></div>
+    </section>
+
+    <section id="t-resenas" class="hide">
+      <div class="card">
+        <h2 style="font-size:28px;margin-bottom:6px" id="rf-title">Nuevo resultado o reseña</h2>
+        <p class="hint" style="margin-bottom:12px">Al guardar sale en la sección "Resultados reales" de la página. Publica solo palabras y fotos reales de tus clientas.</p>
+        <form id="res-form"><input type="hidden" id="rf-id">
+          <div class="grid">
+          <div class="full"><label for="rf-tipo">¿Qué vas a publicar?</label><select id="rf-tipo"><option value="antes">Fotos de antes y después</option><option value="foto">Una foto</option><option value="video">Un video</option><option value="texto">Solo la reseña escrita</option></select></div>
+          <div data-campo="rf-antes"><label>Foto de antes</label><div class="row"><label class="btn line sm" for="rf-antes" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Elegir archivo</label><input type="file" id="rf-antes" accept="image/*" class="visually-hidden"><button class="btn line sm hide" type="button" data-quitar-medio="rf-antes">Quitar</button></div><div id="rf-antes-v" style="margin-top:8px"></div></div><div data-campo="rf-despues"><label>Foto de después</label><div class="row"><label class="btn line sm" for="rf-despues" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Elegir archivo</label><input type="file" id="rf-despues" accept="image/*" class="visually-hidden"><button class="btn line sm hide" type="button" data-quitar-medio="rf-despues">Quitar</button></div><div id="rf-despues-v" style="margin-top:8px"></div></div><div class="full" data-campo="rf-foto"><label>Foto</label><div class="row"><label class="btn line sm" for="rf-foto" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Elegir archivo</label><input type="file" id="rf-foto" accept="image/*" class="visually-hidden"><button class="btn line sm hide" type="button" data-quitar-medio="rf-foto">Quitar</button></div><div id="rf-foto-v" style="margin-top:8px"></div></div><div class="full" data-campo="rf-video"><label>Video MP4, hasta 25 MB (unos 30 segundos)</label><div class="row"><label class="btn line sm" for="rf-video" style="cursor:pointer;text-transform:none;letter-spacing:0;font-size:13px;margin:0">Elegir archivo</label><input type="file" id="rf-video" accept="video/mp4,video/quicktime" class="visually-hidden"><button class="btn line sm hide" type="button" data-quitar-medio="rf-video">Quitar</button></div><div id="rf-video-v" style="margin-top:8px"></div></div>
+          <div><label for="rf-nombre">Nombre de la clienta (opcional)</label><input id="rf-nombre" maxlength="40" placeholder="Ej.: Laura M."></div>
+          <div><label for="rf-serv">Servicio</label><input id="rf-serv" maxlength="80" list="rf-servs" placeholder="Hidralips"><datalist id="rf-servs"></datalist></div>
+          <div class="full"><label for="rf-texto">Reseña, con sus palabras (opcional si hay foto o video)</label><textarea id="rf-texto" maxlength="500"></textarea></div>
+          <div class="full"><label class="ck" style="font-size:15px"><input type="checkbox" id="rf-permiso"> La clienta me autorizó por escrito a publicar esto</label></div>
+          <div class="full"><label class="ck" style="font-size:15px"><input type="checkbox" id="rf-vis" checked> Mostrar en la página</label></div>
+          </div>
+          <div class="row" style="margin-top:14px"><button class="btn" type="submit" id="rf-ok">Guardar y publicar</button><button class="btn line" type="button" id="rf-clear">Limpiar</button></div>
+          <p class="msg" id="rf-msg" role="status"></p>
+        </form>
+      </div>
+      <div class="list" id="res-list"></div>
     </section>
 
     <section id="t-enviar" class="hide">
@@ -315,12 +360,129 @@ function renderGift() {
 }
 
 /* ---------- Combos y bonos ---------- */
-const SVC_P = { "svc-cejas": 30000, "svc-henna": 50000, "svc-lifting": 85000, "svc-laminado": 90000, "svc-combo": 160000, "svc-labios": 100000, "svc-micro": 110000, "svc-cera-bozo": 12000, "svc-cera-menton": 12000, "svc-cera-facial": 30000 };
-const SVC_N = { "svc-cejas": "Diseño de cejas (hilo o cera)", "svc-henna": "Diseño de cejas + henna", "svc-lifting": "Lifting de pestañas (tradicional o coreano)", "svc-laminado": "Laminado de cejas", "svc-combo": "Combo Mirada Orolia", "svc-labios": "Hidralips", "svc-micro": "Microneedling de cejas", "svc-cera-bozo": "Cera bozo", "svc-cera-menton": "Cera mentón", "svc-cera-facial": "Cera facial completa" };
-$("cf-svcs").innerHTML = Object.keys(SVC_P).map((k) => `<label class="ck"><input type="checkbox" class="cf-svc" value="${k}"> ${SVC_N[k]} · ${pesos(SVC_P[k])}</label>`).join("");
+/* Fotos y videos: MEDIO[campo] = { id } si ya está guardado, { archivo } si falta subirlo */
+const MEDIO = {}, urlMedio = (id) => "/api?action=medio&id=" + encodeURIComponent(id);
+function verCampo(c) {
+  const x = MEDIO[c], v = $(c + "-v"), src = x && (x.id ? urlMedio(x.id) : URL.createObjectURL(x.archivo)), est = 'style="max-width:220px;max-height:240px;border-radius:12px;display:block"';
+  v.innerHTML = !x ? "" : c === "rf-video" ? `<video controls playsinline preload="metadata" src="${src}" ${est}></video>` : `<img src="${src}" alt="Vista previa" ${est}>`;
+  document.querySelector(`[data-quitar-medio="${c}"]`).classList.toggle("hide", !x); $(c).value = "";
+}
+const ponMedio = (c, id) => { MEDIO[c] = id ? { id } : null; verCampo(c); };
+["sf-foto", "rf-antes", "rf-despues", "rf-foto", "rf-video"].forEach((c) => $(c).addEventListener("change", () => { const f = $(c).files[0]; if (f) { MEDIO[c] = { archivo: f }; verCampo(c); } }));
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-quitar-medio]"); if (b) ponMedio(b.dataset.quitarMedio, ""); });
+const b64 = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.onerror = no; r.readAsDataURL(blob); });
+async function achicar(origen, w, h) {
+  const k = Math.min(1, 1400 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext("2d").drawImage(origen, 0, 0, c.width, c.height); return new Promise((ok) => c.toBlob(ok, "image/jpeg", .86));
+}
+async function subirPartes(blob, tipo, aviso) {
+  const P = 3000000, n = Math.ceil(blob.size / P); let id = "";
+  for (let i = 0; i < n; i++) {
+    if (n > 1) aviso("Subiendo " + Math.round(i / n * 100) + " %… No cierres esta ventana.");
+    const r = await call("admin_medio_subir", { id, i, tipo, fin: i === n - 1, datos: await b64(blob.slice(i * P, (i + 1) * P)) });
+    if (!r.ok) throw new Error(r.error === "sesion" ? "Tu sesión terminó. Sal y vuelve a entrar." : r.error); id = r.id;
+  }
+  return id;
+}
+async function subirFoto(c, aviso) {
+  const x = MEDIO[c]; if (!x) return ""; if (x.id) return x.id; aviso("Subiendo la foto…");
+  const i = new Image(); i.src = URL.createObjectURL(x.archivo);
+  try { await i.decode(); } catch (e) { throw new Error("No se pudo leer la foto. Usa JPG o PNG."); }
+  x.id = await subirPartes(await achicar(i, i.naturalWidth, i.naturalHeight), "foto", aviso); return x.id;
+}
+async function subirVideo(aviso) {
+  const x = MEDIO["rf-video"]; if (!x) return {}; if (x.id) return { video: x.id, portada: x.portada || "" };
+  const f = x.archivo; if (f.size > 25e6) throw new Error("El video pesa " + Math.round(f.size / 1e6) + " MB y el máximo es 25 MB. Recórtalo o envíatelo por WhatsApp para que pese menos.");
+  const t = new TextDecoder("latin1").decode(await f.arrayBuffer());
+  if (t.includes("hvc1") || t.includes("hev1")) throw new Error("Este video está en formato HEVC y no se vería en todos los celulares. Envíatelo por WhatsApp, descárgalo y sube esa copia.");
+  let portada = "";
+  try {
+    const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.src = URL.createObjectURL(f);
+    const espera = (ev) => new Promise((ok, no) => { v.addEventListener(ev, ok, { once: true }); v.addEventListener("error", no, { once: true }); setTimeout(no, 8000); });
+    await espera("loadeddata"); const s = espera("seeked"); v.currentTime = Math.min(.6, v.duration / 2); await s;
+    portada = await subirPartes(await achicar(v, v.videoWidth, v.videoHeight), "foto", aviso);
+  } catch (e) {}
+  x.id = await subirPartes(f, "video", aviso); x.portada = portada; return { video: x.id, portada };
+}
+/* ---------- Resultados y reseñas ---------- */
+const TIPO_RES = { antes: "Antes y después", foto: "Foto", video: "Video", texto: "Reseña escrita" };
+function rfTipo() { const t = $("rf-tipo").value; ["antes", "despues", "foto", "video"].forEach((c) => document.querySelector(`[data-campo="rf-${c}"]`).classList.toggle("hide", !(c === t || (t === "antes" && c === "despues")))); }
+$("rf-tipo").addEventListener("change", rfTipo);
+function rfClear() { $("res-form").reset(); $("rf-id").value = ""; $("rf-title").textContent = "Nuevo resultado o reseña"; $("rf-msg").textContent = ""; ["rf-antes", "rf-despues", "rf-foto", "rf-video"].forEach((c) => ponMedio(c, "")); rfTipo(); }
+$("rf-clear").addEventListener("click", rfClear); rfTipo();
+$("res-form").addEventListener("submit", async (e) => {
+  e.preventDefault(); const di = (t) => $("rf-msg").textContent = t, tipo = $("rf-tipo").value;
+  if (!$("rf-permiso").checked) return di("Confirma que la clienta te autorizó.");
+  if (tipo === "antes" && !(MEDIO["rf-antes"] && MEDIO["rf-despues"])) return di("Sube las dos fotos: antes y después.");
+  if (["foto", "video"].includes(tipo) && !MEDIO["rf-" + tipo]) return di(tipo === "foto" ? "Sube la foto." : "Sube el video.");
+  if (tipo === "texto" && !$("rf-texto").value.trim()) return di("Escribe la reseña.");
+  $("rf-ok").disabled = true;
+  try {
+    const x = { id: $("rf-id").value, tipo, nombre: $("rf-nombre").value, servicio: $("rf-serv").value, texto: $("rf-texto").value, permiso: true, visible: $("rf-vis").checked };
+    if (tipo === "antes") { x.antes = await subirFoto("rf-antes", di); x.despues = await subirFoto("rf-despues", di); }
+    if (tipo === "foto") x.foto = await subirFoto("rf-foto", di);
+    if (tipo === "video") Object.assign(x, await subirVideo(di));
+    di("Guardando…"); const r = await call("admin_resena_guardar", { resena: x });
+    if (!r.ok) throw new Error(r.error === "sesion" ? "Tu sesión terminó. Sal y vuelve a entrar." : r.error);
+    await load(); rfClear(); di(x.visible ? "Listo. Ya se ve en la página." : "Guardado. Está oculto en la página.");
+  } catch (err) { di(err instanceof TypeError ? "No se pudo conectar. Intenta de nuevo." : err.message || "No se pudo guardar."); }
+  finally { $("rf-ok").disabled = false; }
+});
+function renderResenas() {
+  const L = (DATA.resenas || []).slice().reverse();
+  $("rf-servs").innerHTML = (DATA.servicios || []).map((x) => `<option value="${esc(x.nombre)}">`).join("");
+  $("res-list").innerHTML = L.length ? L.map((r) => { const f = r.despues || r.foto || r.portada; return `<div class="item"><div class="row" style="flex:1 1 300px;flex-wrap:nowrap">${f ? `<img src="${urlMedio(f)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none">` : ""}<div><h3>${esc(r.nombre || r.servicio || TIPO_RES[r.tipo])}</h3><p>${TIPO_RES[r.tipo]}${r.servicio ? " · " + esc(r.servicio) : ""}${r.texto ? "<br>“" + esc(r.texto.slice(0, 90)) + (r.texto.length > 90 ? "…" : "") + "”" : ""}</p></div></div>
+    <div class="row"><span class="pill ${r.visible ? "on" : "off"}">${r.visible ? "En la página" : "Oculto"}</span><button class="btn line sm" data-redit="${esc(r.id)}">Editar</button><button class="btn line sm" data-rvis="${esc(r.id)}">${r.visible ? "Ocultar" : "Mostrar"}</button><button class="btn line sm" data-rdel="${esc(r.id)}">Borrar</button></div></div>`; }).join("") : '<p class="hint">Todavía no hay resultados ni reseñas. Agrega el primero arriba.</p>';
+}
+$("res-list").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return; const id = b.dataset.redit || b.dataset.rvis || b.dataset.rdel, r = (DATA.resenas || []).find((y) => y.id === id); if (!r) return;
+  if (b.dataset.redit) {
+    rfClear(); $("rf-id").value = r.id; $("rf-tipo").value = r.tipo; $("rf-nombre").value = r.nombre; $("rf-serv").value = r.servicio; $("rf-texto").value = r.texto; $("rf-vis").checked = r.visible; $("rf-permiso").checked = r.permiso;
+    ["antes", "despues", "foto", "video"].forEach((c) => ponMedio("rf-" + c, r[c])); if (MEDIO["rf-video"]) MEDIO["rf-video"].portada = r.portada;
+    rfTipo(); $("rf-title").textContent = "Editar resultado o reseña"; $("rf-title").scrollIntoView({ behavior: "smooth" }); return;
+  }
+  if (b.dataset.rdel && !confirm("¿Borrar este resultado con sus fotos o video? No se puede deshacer.")) return;
+  b.disabled = true; let x = null; try { x = b.dataset.rdel ? await call("admin_resena_borrar", { id }) : await call("admin_resena_visible", { id, visible: !r.visible }); } catch (err) {}
+  if (x && x.ok) load(); else { b.disabled = false; alert("No se pudo guardar. Actualiza e intenta de nuevo."); }
+});
+let SVC_P = {}, SVC_N = {};
+function renderServicios() {
+  const cat = DATA.servicios || [], marcados = cfSel();
+  SVC_P = Object.fromEntries(cat.map((x) => [x.id, x.precio])); SVC_N = Object.fromEntries(cat.map((x) => [x.id, x.nombre]));
+  $("cf-svcs").innerHTML = cat.map((x) => `<label class="ck"><input type="checkbox" class="cf-svc" value="${esc(x.id)}"${marcados.includes(x.id) ? " checked" : ""}> ${esc(x.nombre)} · ${x.precio ? pesos(x.precio) : "según valoración"}${x.visible ? "" : " (oculto)"}</label>`).join("");
+  cfAntes();
+  $("svc-list").innerHTML = cat.map((x) => `<div class="item"><div style="flex:1 1 280px"><h3>${esc(x.nombre)}</h3><p>${x.precio ? pesos(x.precio) : "Según valoración"}${x.duracion ? " · " + esc(x.duracion) : ""}</p></div>
+    <div class="row"><span class="pill ${x.visible ? "on" : "off"}">${x.visible ? "En la página" : "Oculto"}</span>
+    <button class="btn line sm" data-sedit="${esc(x.id)}">Editar</button><button class="btn line sm" data-svis="${esc(x.id)}">${x.visible ? "Ocultar" : "Mostrar"}</button>
+    ${x.propio ? `<button class="btn line sm" data-sdel="${esc(x.id)}">Borrar</button>` : ""}</div></div>`).join("");
+}
+function sfClear() { $("svc-form").reset(); $("sf-id").value = ""; $("sf-title").textContent = "Nuevo servicio"; $("sf-msg").textContent = ""; ponMedio("sf-foto", ""); }
+$("sf-clear").addEventListener("click", sfClear);
+$("svc-form").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("sf-ok").disabled = true; $("sf-msg").textContent = "Guardando…";
+  try {
+    const foto = await subirFoto("sf-foto", (t) => $("sf-msg").textContent = t);
+    const r = await call("admin_servicio_guardar", { servicio: { foto, id: $("sf-id").value, nombre: $("sf-nombre").value, descripcion: $("sf-desc").value, precio: $("sf-precio").value, duracion: $("sf-dur").value, etiqueta: $("sf-etq").value, visible: $("sf-vis").checked } });
+    if (r && r.ok) { const v = $("sf-vis").checked; await load(); sfClear(); $("sf-msg").textContent = v ? "Listo. La página ya muestra los cambios." : "Guardado. El servicio está oculto en la página."; }
+    else $("sf-msg").textContent = r && r.error === "sesion" ? "Tu sesión terminó. Sal y vuelve a entrar." : (r && r.error) || "No se pudo guardar.";
+  } catch (err) { $("sf-msg").textContent = err instanceof TypeError ? "No se pudo conectar. Intenta de nuevo." : err.message; }
+  finally { $("sf-ok").disabled = false; }
+});
+$("svc-list").addEventListener("click", async (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const id = b.dataset.sedit || b.dataset.svis || b.dataset.sdel, x = (DATA.servicios || []).find((y) => y.id === id); if (!x) return;
+  if (b.dataset.sedit) {
+    $("sf-id").value = x.id; $("sf-nombre").value = x.nombre; $("sf-desc").value = x.descripcion; $("sf-precio").value = x.precio || ""; $("sf-dur").value = x.duracion; $("sf-etq").value = x.etiqueta || ""; $("sf-vis").checked = !!x.visible; ponMedio("sf-foto", x.foto);
+    $("sf-title").textContent = "Editar servicio"; $("sf-msg").textContent = ""; $("sf-title").scrollIntoView({ behavior: "smooth" }); return;
+  }
+  if (b.dataset.sdel && !confirm("¿Borrar " + x.nombre + "? No se puede deshacer.")) return;
+  b.disabled = true;
+  let r = null; try { r = b.dataset.sdel ? await call("admin_servicio_borrar", { id }) : await call("admin_servicio_guardar", { servicio: { ...x, visible: !x.visible } }); } catch (err) {}
+  if (r && r.ok) load(); else { b.disabled = false; alert((r && r.error !== "sesion" && r.error) || "No se pudo guardar. Actualiza e intenta de nuevo."); }
+});
 function cfSel() { return [...document.querySelectorAll(".cf-svc")].filter((c) => c.checked).map((c) => c.value); }
-function cfAntes() { $("cf-antes").textContent = "Precio normal: " + pesos(cfSel().reduce((a, k) => a + SVC_P[k], 0)); }
-document.querySelectorAll(".cf-svc").forEach((c) => c.addEventListener("change", cfAntes));
+function cfAntes() { $("cf-antes").textContent = "Precio normal: " + pesos(cfSel().reduce((a, k) => a + (SVC_P[k] || 0), 0)); }
+$("cf-svcs").addEventListener("change", cfAntes);
 function cfClear() { $("combo-form").reset(); $("cf-id").value = ""; $("cf-title").textContent = "Nuevo combo"; cfAntes(); $("cf-msg").textContent = ""; }
 $("cf-clear").addEventListener("click", cfClear);
 $("combo-form").addEventListener("submit", async (e) => {
@@ -332,7 +494,7 @@ $("combo-form").addEventListener("submit", async (e) => {
 function renderCombos() {
   const cs = DATA.combos || [];
   $("combo-list").innerHTML = cs.length ? cs.map((c) => `<div class="item"><div><b>${esc(c.nombre)}</b> · ${pesos(c.precio)} ${c.antes > c.precio ? `<s class="hint">${pesos(c.antes)}</s>` : ""}<br>
-    <span class="hint">${(c.servicios || []).map((k) => SVC_N[k] || k).join(" + ")}${c.vigencia ? " · hasta " + esc(c.vigencia) : ""}</span><br>
+    <span class="hint">${(c.servicios || []).map((k) => esc(SVC_N[k] || k)).join(" + ")}${c.vigencia ? " · hasta " + esc(c.vigencia) : ""}</span><br>
     <span class="pill ${c.activo ? "on" : "off"}">${c.activo ? "En la página" : "Oculto"}</span> ${c.destacado ? '<span class="pill on">Bienvenida</span>' : ""}</div>
     <div class="row"><button class="btn sm" data-cpost="${esc(c.id)}">Descargar post</button><button class="btn line sm" data-cedit="${esc(c.id)}">Editar</button><button class="btn line sm" data-cdel="${esc(c.id)}">Borrar</button></div></div>`).join("")
     : '<p class="hint">Todavía no hay combos.</p>';
@@ -404,6 +566,7 @@ function pagosHtml(r) {
 }
 function render() {
   try { renderGift(); } catch (e) {}
+  try { renderServicios(); renderResenas(); } catch (e) {}
   try { renderCombos(); renderBonos(); } catch (e) {}
   try { renderNuevos(); } catch (e) {}
   $("s-club").textContent = activas().length;
@@ -448,7 +611,7 @@ function renderSend() {
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  ["t-promos","t-enviar","t-club","t-reservas","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
+  ["t-promos","t-servicios","t-resenas","t-enviar","t-club","t-reservas","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
 }));
 function logout() { TOKEN = ""; ls.del("orolia_sesion"); $("salir").classList.add("hide"); $("pin").value = ""; show("login"); }
 $("login").addEventListener("submit", async (e) => {

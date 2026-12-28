@@ -45,13 +45,14 @@ h3{font-size:26px}
 
 header.nav{position:sticky;top:0;z-index:40;background:rgba(247,241,232,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(59,42,32,.08)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
-.nav .brand{width:150px;color:var(--espresso)}
+.nav .brand{width:150px;flex:none;color:var(--espresso)}
 .nav nav{display:flex;gap:22px;align-items:center}
 .nav nav a{text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--suave)}
 .nav nav a:hover{color:var(--terracota)}
 .nav .btn{padding:11px 20px;font-size:12px}
 .nav nav a.btn{color:var(--crema)}
 .nav nav a.btn:hover{color:var(--crema)}
+@media (min-width:1181px){.nav nav{gap:clamp(9px,1.35vw,20px)}.nav nav a{font-size:clamp(10.5px,.95vw,12.5px);letter-spacing:.07em;white-space:nowrap}.nav .btn{padding:11px 16px}}
 .menu-btn{display:none;background:none;border:0;cursor:pointer;color:var(--espresso)}
 
 .hero{position:relative;overflow:hidden;padding:90px 0 110px}
@@ -167,6 +168,7 @@ section{padding:110px 0}
 .pay{margin:24px 0 22px;padding:22px 22px;border-radius:16px;background:var(--arena)}
 .paycards{display:grid;gap:8px;margin:12px 0}
 .pc{display:flex;align-items:center;gap:10px;background:var(--crema);border:1px solid rgba(59,42,32,.15);border-radius:12px;padding:10px 12px}
+.book .wrap>*{min-width:0}@media (max-width:480px){.pc{flex-wrap:wrap}.btn{max-width:100%;white-space:normal;text-align:center}.gift-in>*,.club-in>*{min-width:0}.bonorow input{min-width:0;flex:1 1 0;width:100%}.bonorow .btn{flex:none;padding-left:18px;padding-right:18px}}
 .pc-l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);min-width:92px}
 .pc b{font-family:var(--serif);font-size:22px;font-weight:600;flex:1}
 .copy{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--espresso);background:transparent;color:var(--espresso);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
@@ -224,6 +226,16 @@ form .btn:hover{background:var(--espresso);border-color:var(--espresso)}
 .promo .meta{display:flex;align-items:baseline;gap:12px;margin-top:20px}.promo .price{font-family:var(--serif);font-size:32px;font-weight:600;color:var(--dorado)}
 .promo s{color:#BFAE99;font-size:16px}.promo .vig{font-size:13px;color:#BFAE99;margin-top:6px}
 .promo-img{display:block;margin:-30px -30px 20px;border-radius:22px 22px 0 0;overflow:hidden}.promo-img img{width:100%;height:auto}
+.card .foto{width:calc(100% + 60px);margin:-32px -30px 22px;aspect-ratio:4/3;object-fit:cover;border-radius:22px 22px 0 0}.card:has(.foto) .tag{z-index:1}
+.resultados{background:#36271B;color:var(--arena);padding:96px 0}.resultados h2{color:var(--crema)}.resultados .eyebrow{color:var(--dorado)}.resultados .lead{color:#D8C7B3}
+#res-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;margin-top:52px}
+.res{margin:0;min-width:0}.res.ancha{grid-column:1/-1}.res .par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.res .m{position:relative;overflow:hidden;border:2px solid var(--dorado);border-radius:20px;aspect-ratio:1.4;background:#2A1E17}.res .m img,.res .m video{width:100%;height:100%;object-fit:cover;display:block}
+.res .par .m:first-child{border-bottom-right-radius:34% 48%}.res .par .m:last-child{border-bottom-left-radius:34% 48%}.res .m.v{aspect-ratio:auto;max-width:400px;margin:0 auto}.res .m.v video{height:auto;max-height:620px;object-fit:contain}
+.res .m b{position:absolute;left:14px;top:14px;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:var(--crema);color:var(--espresso)}.res .m b.d{background:var(--dorado)}
+.res blockquote{margin:22px 0 0;font-family:var(--serif);font-style:italic;font-size:25px;line-height:1.35;color:var(--crema);white-space:pre-line;overflow-wrap:anywhere}
+.res figcaption{margin-top:12px;font-size:15px;color:#D8C7B3}.res figcaption strong{color:var(--dorado);font-weight:500}
+@media(max-width:700px){#res-list{grid-template-columns:minmax(0,1fr)}.res .par{gap:8px}.res .m b{left:8px;top:8px;font-size:10px;padding:5px 10px}}
 .promo-dl{display:block;text-align:center;margin-top:10px;font-size:13px;color:var(--dorado);letter-spacing:.06em}
 .promo .btn{margin-top:16px;justify-content:center;background:var(--dorado);border-color:var(--dorado);color:var(--espresso)}
 .gift{background:linear-gradient(180deg,var(--crema),#F1E6D4)}
@@ -274,6 +286,11 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.wa-float .lash::before{animation:none}}
 
+@media (max-width:1180px){
+  .nav nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--crema);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid rgba(59,42,32,.1)}
+  .nav nav.open{display:flex}
+  .menu-btn{display:block}
+}
 @media (max-width:960px){
   .hero .wrap,.about .intro,.home .wrap,.book .wrap{grid-template-columns:1fr;gap:46px}
   .hero{padding:50px 0 80px}
@@ -283,9 +300,6 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
   .mv{grid-template-columns:1fr}
   .portrait{max-width:320px;margin:0 auto;width:100%}
   footer .top{grid-template-columns:1fr}
-  .nav nav{display:none;position:absolute;top:74px;left:0;right:0;background:var(--crema);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid rgba(59,42,32,.1)}
-  .nav nav.open{display:flex}
-  .menu-btn{display:block}
   section{padding:80px 0}
 }
 @media (max-width:620px){
@@ -318,6 +332,7 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       <a href="#domicilio">A domicilio</a>
       <a href="#bioseguridad">Bioseguridad</a>
       <a href="#cuidados">Cuidados</a>
+      <a href="#resultados" id="nav-res" hidden>Resultados</a>
       <a href="#promos" id="nav-promos" hidden>Promos</a>
       <a href="#regalo">Regalos</a>
       <a href="#club">Club</a>
@@ -356,7 +371,7 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
   </div>
 </section>
 
-<div class="strip"><div class="row"><span>Diseño de cejas con hilo o cera</span><span>Lifting de pestañas</span><span>Laminado</span><span>Henna</span><span>Hidralips</span><span>Microneedling de cejas</span><span>Depilación facial</span></div></div>
+<div class="strip"><div class="row"><span>Diseño de cejas con hilo o cera</span><span data-solo="svc-lifting">Lifting de pestañas</span><span data-solo="svc-laminado">Laminado</span><span data-solo="svc-henna">Henna</span><span data-solo="svc-labios">Hidralips</span><span data-solo="svc-micro">Microneedling de cejas</span><span>Depilación facial</span></div></div>
 
 <section class="about" id="nosotros">
   <div class="wrap intro">
@@ -417,6 +432,18 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       <div><b>Productos con registro INVIMA y bioseguridad en cada cita</b><p>Todos los productos que usamos cuentan con registro INVIMA y cumplimos los protocolos de bioseguridad. Aun así, cada persona es diferente: cualquier producto puede causar una reacción o alergia, porque no sabemos de antemano cómo va a responder tu piel. Cuéntanos antes de la cita si tienes alergias o sensibilidad.</p></div>
     </div>
     <p class="note">Estamos en La Estrella: allí el domicilio no tiene costo. Para Sabaneta, Itagüí, Caldas, Envigado, Medellín y Bello el valor del domicilio se confirma por WhatsApp antes de la cita.</p>
+  </div>
+</section>
+
+<section class="resultados" id="resultados" hidden>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Trabajos de Orolia</div>
+      <h2>Resultados reales</h2>
+      <hr class="gold-rule">
+      <p class="lead">Fotos, videos y palabras de nuestras clientas, publicados con su autorización. El resultado varía en cada persona.</p>
+    </div>
+    <div id="res-list"></div>
   </div>
 </section>
 
@@ -489,22 +516,22 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       <p class="lead">Después de cada cita te dejamos estas indicaciones por escrito. Aquí las tienes siempre a la mano.</p>
     </div>
     <div class="grid-c">
-      <article class="ccard reveal"><h3>Lifting de pestañas</h3><ul>
+      <article class="ccard reveal" data-solo="svc-lifting"><h3>Lifting de pestañas</h3><ul>
         <li>Primeras 24 horas: no las mojes, no uses vapor, sauna ni piscina.</li>
         <li>No apliques pestañina ni encrespador en 24 horas, y el encrespador nunca hace falta.</li>
         <li>No las frotes; la primera noche duerme boca arriba si puedes.</li>
         <li>Desde el día 3, peínalas y nútrelas con un sérum o aceite para pestañas.</li></ul></article>
-      <article class="ccard reveal"><h3>Laminado de cejas</h3><ul>
+      <article class="ccard reveal" data-solo="svc-laminado"><h3>Laminado de cejas</h3><ul>
         <li>Primeras 24 horas: sin agua, sin maquillaje y sin cremas en las cejas.</li>
         <li>Péinalas cada mañana hacia arriba con un cepillo limpio.</li>
         <li>Desde el día 2, nútrelas con aceite o sérum para mantener el pelo hidratado.</li>
         <li>Evita exfoliantes y ácidos sobre la zona.</li></ul></article>
-      <article class="ccard reveal"><h3>Cejas con henna</h3><ul>
+      <article class="ccard reveal" data-solo="svc-henna"><h3>Cejas con henna</h3><ul>
         <li>No mojes las cejas en las primeras 12 a 24 horas.</li>
         <li>Lava la zona con agua y un limpiador suave; sin exfoliantes ni desmaquillantes con aceite.</li>
         <li>Evita el sol directo prolongado, piscina y sauna para que el color dure más.</li>
         <li>No rasques la piel aunque se vea el pigmento.</li></ul></article>
-      <article class="ccard reveal"><h3>Restauración de cejas con microneedling</h3><ul>
+      <article class="ccard reveal" data-solo="svc-micro"><h3>Restauración de cejas con microneedling</h3><ul>
         <li><b>Antes:</b> no se realiza si tienes heridas, granitos, dermatitis o infección en la zona, si estás en embarazo o lactancia, si tomas anticoagulantes, si usaste isotretinoína en los últimos 6 meses o si haces queloides. Avísanos.</li>
         <li>Es normal un enrojecimiento leve las primeras horas.</li>
         <li>Primeras 24 horas: no toques la zona, sin maquillaje, sin agua caliente y sin ejercicio intenso.</li>
@@ -516,7 +543,7 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
         <li>Primeras 24 horas: sin maquillaje en la zona, sin sol directo, piscina ni sauna.</li>
         <li>Puedes aplicar aloe vera o una crema calmante sin perfume.</li>
         <li>No exfolies la zona durante 48 horas y no toques con las manos sucias.</li></ul></article>
-      <article class="ccard reveal"><h3>Hidralips</h3><ul>
+      <article class="ccard reveal" data-solo="svc-labios"><h3>Hidralips</h3><ul>
         <li><b>Antes:</b> si tienes herpes labial (fuego o calentura), no se realiza el procedimiento hasta que estés totalmente sana. Avísanos y reprogramamos.</li>
         <li>Las primeras horas puede haber leve inflamación o enrojecimiento: aplica frío envuelto en una tela limpia.</li>
         <li>Primeras 24 horas: sin maquillaje ni labial, y evita comidas muy calientes o picantes.</li>
@@ -654,8 +681,8 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       <details><summary>¿Cuánto dura el lifting de pestañas?</summary><p>Entre 6 y 8 semanas, según el ciclo natural de tus pestañas y los cuidados en casa.</p></details>
       <details><summary>¿Y el laminado de cejas?</summary><p>Entre 4 y 6 semanas. Las primeras 24 horas no se mojan ni se maquillan.</p></details>
       <details><summary>¿Los productos son seguros? ¿Pueden darme alergia?</summary><p>Todos los productos que usamos tienen registro INVIMA y cumplimos los protocolos de bioseguridad. Aun así, cada persona es diferente y cualquier producto puede causar una reacción o alergia, porque no conocemos de antemano cómo responde tu piel. Cuéntanos antes de la cita si tienes alergias, piel sensible o has tenido reacciones antes.</p></details>
-      <details><summary>¿Qué es la restauración de cejas con microneedling?</summary><p>Es un tratamiento para cejas despobladas, con huecos o que crecen débiles. Con un dermapen de agujas muy finas se hacen microcanales en la piel de la ceja y se aplica un sérum fortalecedor; esto estimula la circulación y ayuda a que el vello crezca más fuerte. Se recomiendan de 4 a 6 sesiones, una cada 15 a 21 días, y luego mantenimiento cada 2 o 3 meses. Los resultados se ven de forma gradual y varían en cada persona. Si la caída de vello es repentina o en parches, primero consulta con un dermatólogo.</p></details>
-      <details><summary>¿Puedo hacerme Hidralips si tengo herpes labial?</summary><p>No. Si tienes herpes labial activo (fuego o calentura) esperamos a que estés totalmente sana para hacer el procedimiento. Avísanos apenas lo notes y reprogramamos tu cita.</p></details>
+      <details data-solo="svc-micro"><summary>¿Qué es la restauración de cejas con microneedling?</summary><p>Es un tratamiento para cejas despobladas, con huecos o que crecen débiles. Con un dermapen de agujas muy finas se hacen microcanales en la piel de la ceja y se aplica un sérum fortalecedor; esto estimula la circulación y ayuda a que el vello crezca más fuerte. Se recomiendan de 4 a 6 sesiones, una cada 15 a 21 días, y luego mantenimiento cada 2 o 3 meses. Los resultados se ven de forma gradual y varían en cada persona. Si la caída de vello es repentina o en parches, primero consulta con un dermatólogo.</p></details>
+      <details data-solo="svc-labios"><summary>¿Puedo hacerme Hidralips si tengo herpes labial?</summary><p>No. Si tienes herpes labial activo (fuego o calentura) esperamos a que estés totalmente sana para hacer el procedimiento. Avísanos apenas lo notes y reprogramamos tu cita.</p></details>
       <details><summary>¿Puedo hacerme los servicios si estoy embarazada o lactando?</summary><p>Cuéntanos antes de agendar. Hay servicios que preferimos aplazar y otros que se pueden hacer con indicación de tu médico.</p></details>
       <details><summary>¿Cómo reservo y pago?</summary><p>Reservas con el 50 % del valor en línea con Wompi (PSE o tarjeta), por Nequi (321 649 5458) o transferencia a la cuenta de ahorros Bancolombia 91266525341, a nombre de Diana Yhiset Correa Tobón. Si pagas por fuera de Wompi, envíanos el comprobante por WhatsApp. El saldo lo pagas el día de la cita, también en efectivo.</p></details>
       <details><summary>¿Y si tengo que cancelar?</summary><p>No hacemos devolución de dinero. Si nos avisas con mínimo 12 horas de anticipación, tu abono queda como saldo a favor para reprogramar. Con menos de 12 horas el abono no se puede usar.</p></details>
@@ -956,10 +983,95 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
       el.classList.add('in');
     });
   }
+  /* Servicios editados o creados en el administrador */
+  var ICO = '<svg class="ico" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M26 8 L30 22 L44 26 L30 30 L26 44 L22 30 L8 26 L22 22Z"/></svg>';
+  var precioTxt = function(n){ return n ? fmt(n) : 'Según valoración'; };
+  var urlMedio = function(id){ return '/api?action=medio&id=' + encodeURIComponent(id); };
+  function fotoHtml(id, alt){ return '<img class="foto" src="' + urlMedio(id) + '" alt="' + esc(alt) + '" loading="lazy">'; }
+  function ponerFoto(card, id){ var i = card.querySelector('.ico'); if(i) i.insertAdjacentHTML('beforebegin', fotoHtml(id, card.querySelector('h3').textContent)); if(i) i.remove(); }
+  function pintarResenas(L){
+    if(!L.length) return;
+    document.getElementById('res-list').innerHTML = L.map(function(r){
+      var que = r.servicio || 'Orolia', m = '';
+      if(r.tipo === 'antes') m = '<div class="par"><div class="m"><img src="' + urlMedio(r.antes) + '" alt="Antes: ' + esc(que) + '" loading="lazy"><b>Antes</b></div><div class="m"><img src="' + urlMedio(r.despues) + '" alt="Después: ' + esc(que) + '" loading="lazy"><b class="d">Después</b></div></div>';
+      if(r.tipo === 'foto') m = '<div class="m"><img src="' + urlMedio(r.foto) + '" alt="' + esc(que) + '" loading="lazy"></div>';
+      if(r.tipo === 'video') m = '<div class="m v"><video controls playsinline preload="none"' + (r.portada ? ' poster="' + urlMedio(r.portada) + '"' : '') + ' src="' + urlMedio(r.video) + '" aria-label="Video: ' + esc(que) + '"></video></div>';
+      var pie = [r.nombre ? '<strong>' + esc(r.nombre) + '</strong>' : '', esc(r.servicio)].filter(Boolean).join(' · ');
+      return '<figure class="res' + (r.tipo === 'antes' ? ' ancha' : '') + '">' + m + (r.texto ? '<blockquote>“' + esc(r.texto) + '”</blockquote>' : '') + (pie ? '<figcaption>' + pie + '</figcaption>' : '') + '</figure>';
+    }).join('');
+    document.getElementById('resultados').hidden = false; document.getElementById('nav-res').hidden = false;
+  }
+  function chipPrecio(id, x){
+    var c = document.getElementById(id); if(!c) return;
+    if(x.visible === false){ c.checked = false; c.closest('label').remove(); return; }
+    c.dataset.price = x.precio;
+    if(x.nombre) c.value = x.nombre;
+    if(x.nombre || !x.precio) c.nextElementSibling.textContent = c.value + (x.precio ? '' : ' (según valoración)');
+  }
+  function etiqueta(card, t){
+    var g = card.querySelector('.tag');
+    if(!g){ g = document.createElement('span'); g.className = 'tag'; card.insertBefore(g, card.firstChild); }
+    g.textContent = t;
+  }
+  function aplicarServicios(lista){
+    var cera = false, grid = document.querySelector('#servicios .grid-s'), ch = document.getElementById('chips');
+    lista.forEach(function(s){
+      if(s.propio){
+        if(document.getElementById(s.id)) return;
+        var art = document.createElement('article'); art.className = 'card reveal in';
+        art.innerHTML = (s.etiqueta ? '<span class="tag">' + esc(s.etiqueta) + '</span>' : '') + (s.foto ? fotoHtml(s.foto, s.nombre) : ICO) + '<h3>' + esc(s.nombre) + '</h3><p class="desc">' + esc(s.descripcion) + '</p>' +
+          '<div class="meta"><span class="price"' + (s.precio ? '' : ' style="font-size:24px"') + '>' + precioTxt(s.precio) + '</span><span class="time">' + esc(s.duracion) + '</span></div>' +
+          '<a href="#reservar" class="btn btn-dark reserve" data-propio="' + esc(s.id) + '">' + (s.precio ? 'Reservar' : 'Reservar valoración') + '</a>';
+        grid.insertBefore(art, grid.querySelector('.nsvc'));
+        var l = document.createElement('label'); l.innerHTML = '<input type="checkbox" id="' + esc(s.id) + '" value="' + esc(s.nombre) + '" data-price="' + Number(s.precio) + '"><span>' + esc(s.nombre) + (s.precio ? '' : ' (según valoración)') + '</span>';
+        ch.appendChild(l); return;
+      }
+      var x = s.cambios || {};
+      chipPrecio(s.id, {visible:s.visible, precio:s.precio, nombre:x.nombre});
+      if(!s.visible) document.querySelectorAll('[data-solo="' + s.id + '"]').forEach(function(el){ el.remove(); });
+      if(s.id.indexOf('svc-cera-') === 0){ cera = true; return; }
+      var bt = document.querySelector('#servicios .grid-s [data-book="' + s.id.slice(4) + '"]'), card = bt && bt.closest('.card'); if(!card) return;
+      if(!s.visible){ card.remove(); return; }
+      if(x.nombre) card.querySelector('h3').textContent = x.nombre;
+      if(x.descripcion != null) card.querySelector('.desc').textContent = x.descripcion;
+      if(x.duracion != null) card.querySelector('.time').textContent = x.duracion;
+      if(x.precio != null) card.querySelector('.price').textContent = precioTxt(x.precio);
+      if(x.etiqueta) etiqueta(card, x.etiqueta);
+      if(x.foto) ponerFoto(card, x.foto);
+      if(s.id === 'svc-combo' && x.precio){
+        var g = [].filter.call(document.querySelectorAll('#gift-vals span'), function(e){ return e.textContent.indexOf('Combo Mirada') === 0; })[0];
+        if(g){ g.textContent = 'Combo Mirada ' + fmt(x.precio); g.previousElementSibling.value = x.precio; }
+      }
+    });
+    if(cera){
+      /* Las tres opciones de cera comparten una sola tarjeta: se arma con las que estén visibles */
+      var cbt = document.querySelector('#servicios .grid-s [data-book="cera-facial"]'), cc = cbt && cbt.closest('.card');
+      var ops = ['svc-cera-bozo','svc-cera-menton','svc-cera-facial'].map(function(i){ return document.getElementById(i); }).filter(Boolean);
+      if(cc && !ops.length) cc.remove();
+      else if(cc){
+        var con = ops.map(function(c){ return +c.dataset.price; }).filter(Boolean);
+        var f = lista.filter(function(s){ return s.id === 'svc-cera-facial'; })[0], fx = (f && f.cambios) || {};
+        cc.querySelector('.desc').textContent = (fx.descripcion != null ? fx.descripcion : 'Cera tibia de calidad, palito nuevo para cada clienta. Ideal para sumar a cualquier servicio.') + ' ' +
+          ops.map(function(c){ return c.value + ': ' + (+c.dataset.price ? fmt(+c.dataset.price) : 'según valoración'); }).join(' · ') + '.';
+        cc.querySelector('.price').textContent = con.length ? (ops.length > 1 ? 'Desde ' : '') + fmt(Math.min.apply(null, con)) : 'Según valoración';
+        if(fx.duracion) cc.querySelector('.time').textContent = fx.duracion;
+        if(fx.etiqueta) etiqueta(cc, fx.etiqueta);
+        if(fx.foto) ponerFoto(cc, fx.foto);
+        cbt.setAttribute('data-book', ops[ops.length-1].id.slice(4));
+      }
+    }
+    refreshChips(); build();
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-propio]'); if(!b) return;
+    e.preventDefault(); var c = document.getElementById(b.getAttribute('data-propio')); if(c){ c.checked = true; build(); } irAReservar();
+  });
   if(hasAPI){
     fetch(API + "?action=promos").then(function(r){ return r.json(); }).then(function(d){
       var list = (d && d.promos) || [], combos = (d && d.combos) || [], bonos = (d && d.bonos) || [];
       aplicarNuevos((d && d.nuevos) || {});
+      aplicarServicios((d && d.servicios) || []);
+      pintarResenas((d && d.resenas) || []);
       if(combos.length){
         var ch = document.getElementById('chips');
         combos.forEach(function(c){ if(document.getElementById('combo-' + c.id)) return;
