@@ -86,6 +86,7 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
       <button role="tab" aria-selected="false" data-tab="t-resenas">Resultados y reseñas</button>
       <button role="tab" aria-selected="false" data-tab="t-enviar">Enviar promo</button>
       <button role="tab" aria-selected="false" data-tab="t-club">Club Orolia</button>
+      <button role="tab" aria-selected="false" data-tab="t-citas" id="tab-citas">Citas y recordatorios</button>
       <button role="tab" aria-selected="false" data-tab="t-reservas">Reservas</button>
       <button role="tab" aria-selected="false" data-tab="t-combos">Combos y bonos</button>
       <button role="tab" aria-selected="false" data-tab="t-gift">Tarjetas de regalo</button>
@@ -299,6 +300,17 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
       <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Fecha</th><th>Código</th><th>Valor</th><th>Saldo</th><th>De</th><th>Para</th><th>Pago</th><th>Vence</th><th>Estado</th><th></th></tr></thead><tbody id="gift-body"></tbody></table></div>
     </section>
 
+    <section id="t-citas" class="hide">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Citas y recordatorios</h2><button class="btn line sm" id="csv-citas">Descargar Excel de citas</button></div>
+        <p class="hint">1. Fija la hora de cada cita. 2. Toca <b>Enviar recordatorio</b> mínimo 24 horas antes: se abre WhatsApp con el mensaje y el enlace para confirmar. 3. Cuando la clienta confirma, aquí y en el Excel queda anotado solo, con fecha y hora. Toca "Actualizar" arriba para ver lo último.</p>
+        <p class="msg" id="ci-msg" role="status"></p>
+      </div>
+      <h3 style="font-size:24px;margin-top:22px" id="ci-t1">Por recordar</h3><div class="list" id="ci-hoy"></div>
+      <h3 style="font-size:24px;margin-top:22px">Próximas</h3><div class="list" id="ci-prox"></div>
+      <h3 style="font-size:24px;margin-top:22px">Ya pasaron</h3><div class="list" id="ci-pas"></div>
+    </section>
+
     <section id="t-reservas" class="hide">
       <h2 style="font-size:28px">Reservas</h2>
       <p class="hint">Los pagos con Wompi se anotan solos cuando la clienta vuelve a la página después de pagar. Los de Nequi, Bancolombia, Bre-B o efectivo regístralos con el botón "+ Pago".</p>
@@ -404,6 +416,39 @@ async function subirVideo(aviso) {
   } catch (e) {}
   x.id = await subirPartes(f, "video", aviso); x.portada = portada; return { video: x.id, portada };
 }
+/* ---------- Citas y recordatorios ---------- */
+const CERRADAS = ["Realizada", "Cancelada", "Saldo a favor"], H24 = 864e5;
+const linkCita = (r) => location.origin + "/cita.html#" + r.id + "." + r.clave;
+const hora12 = (h) => { if (!h) return ""; const [a, b] = h.split(":").map(Number); return (a % 12 || 12) + ":" + String(b).padStart(2, "0") + (a < 12 ? " a. m." : " p. m."); };
+const diaCita = (r) => r.fecha ? new Date(r.fecha + "T12:00:00").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" }) : "Sin fecha";
+const cuando = (r) => diaCita(r) + (r.hora ? ", " + hora12(r.hora) : r.franja ? ", " + r.franja.toLowerCase() : "");
+const msgRecordar = (r) => `Hola ${first(r.nombre)} ✨ Te escribe Diana de Orolia para recordarte tu cita:\n\n📅 ${cuando(r)}\n💛 ${r.servicios}\n📍 ${[r.municipio, r.barrio].filter(Boolean).join(", ")}${r.saldo ? "\nSaldo por pagar ese día: " + pesos(r.saldo) : ""}\n\nConfírmame aquí, por favor:\n${linkCita(r)}\n\nRecuerda: no hacemos devolución de dinero, pero si nos avisas con mínimo 12 horas puedes usar tu abono para reprogramar la cita.`;
+const msgResena = (r) => `Hola ${first(r.nombre)} ✨ Gracias por elegir Orolia. ¿Me cuentas cómo te fue con tu ${r.servicios}? Tu opinión, tal como la sientas, me ayuda mucho. Es un minuto:\n${linkCita(r)}`;
+function renderCitas() {
+  const ya = Date.now(), L = (DATA.reservas || []).slice().sort((a, b) => (a.inicio || 0) - (b.inicio || 0)), abiertas = L.filter((r) => !CERRADAS.includes(r.estado) && r.inicio > ya);
+  const pend = abiertas.filter((r) => r.asistencia !== "Confirmada" && r.inicio - ya <= 3 * H24), prox = abiertas.filter((r) => !pend.includes(r)), pas = L.filter((r) => !["Cancelada", "Saldo a favor"].includes(r.estado) && r.inicio && r.inicio <= ya && ya - r.inicio < 30 * H24).reverse();
+  const n = pend.filter((r) => !r.recordado || r.asistencia === "Pide cambio").length; $("tab-citas").textContent = "Citas y recordatorios" + (n ? " (" + n + ")" : ""); $("ci-t1").textContent = "Por recordar o confirmar" + (pend.length ? " · " + pend.length : "");
+  const fila = (r, pasada) => { const h = Math.floor((r.inicio - ya) / 36e5), a = r.asistencia;
+    return `<div class="item"><div style="flex:1 1 300px"><h3>${esc(r.nombre)}</h3><p>${esc(cuando(r))}<br>${esc(r.servicios)} · ${esc([r.municipio, r.barrio].filter(Boolean).join(", "))}<br>${esc(r.estado)}${r.saldo ? " · debe " + pesos(r.saldo) : ""}</p>
+      ${pasada ? "" : `<div class="row" style="margin-top:8px"><input type="date" data-cf="${esc(r.id)}" value="${esc(r.fecha)}" aria-label="Fecha de la cita" style="width:auto;padding:6px 10px"><input type="time" data-ch="${esc(r.id)}" value="${esc(r.hora || "")}" aria-label="Hora de la cita" style="width:auto;padding:6px 10px"><button class="btn line sm" data-cag="${esc(r.id)}">Guardar fecha y hora</button></div>`}</div>
+      <div class="row"><span class="pill ${a === "Confirmada" ? "on" : "off"}">${a === "Confirmada" ? "Confirmó" : a || "Sin confirmar"}</span>${!pasada && a !== "Confirmada" ? `<span class="pill ${h < 24 ? "off" : ""}">${h < 24 ? "Faltan menos de 24 h" : "Faltan " + (h < 72 ? h + " h" : Math.floor(h / 24) + " días")}</span>` : ""}
+      ${pasada ? (r.estado === "Realizada" ? (r.resena ? '<span class="pill on">Dejó reseña</span>' : `<a class="btn wa sm" target="_blank" rel="noopener" href="${esc(waLink(r.cel, msgResena(r)))}">Pedir reseña</a>`) : `<button class="btn line sm" data-checha="${esc(r.id)}">Marcar como realizada</button>`)
+        : `<a class="btn wa sm" data-crec="${esc(r.id)}" target="_blank" rel="noopener" href="${esc(waLink(r.cel, msgRecordar(r)))}">${r.recordado ? "Recordar de nuevo" : "Enviar recordatorio"}</a><button class="btn line sm" data-casi="${esc(r.id)}">${a === "Confirmada" ? "Quitar confirmación" : "Confirmó por chat"}</button>`}
+      ${!pasada && r.recordado ? `<span class="hint">Recordada ${esc(fechaCorta(r.recordado))}</span>` : ""}</div></div>`; };
+  const pinta = (id, x, vacio, p) => { $(id).innerHTML = x.length ? x.map((r) => fila(r, p)).join("") : `<p class="hint">${vacio}</p>`; };
+  pinta("ci-hoy", pend, "No hay citas por recordar en los próximos 3 días."); pinta("ci-prox", prox, "No hay más citas."); pinta("ci-pas", pas, "Aquí verás las citas de los últimos 30 días para pedir la reseña.", true);
+}
+$("t-citas").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-crec],[data-casi],[data-cag],[data-checha]"); if (!b) return; const k = b.dataset, id = k.crec || k.casi || k.cag || k.checha, r = DATA.reservas.find((x) => x.id === id); if (!r) return;
+  let x; $("ci-msg").textContent = "";
+  try {
+    if (k.crec) x = await call("admin_cita_recordada", { id });
+    if (k.casi) x = await call("admin_cita_asistencia", { id, confirmada: r.asistencia !== "Confirmada" });
+    if (k.checha) x = await call("admin_estado_reserva", { id, estado: "Realizada" });
+    if (k.cag) x = await call("admin_cita_agendar", { id, fecha: document.querySelector(`[data-cf="${id}"]`).value, hora: document.querySelector(`[data-ch="${id}"]`).value });
+  } catch (err) {}
+  if (x && x.ok) { await load(); if (k.cag) $("ci-msg").textContent = "Fecha y hora guardadas."; } else $("ci-msg").textContent = x && x.error && x.error !== "sesion" ? x.error : "No se pudo guardar. Actualiza e intenta de nuevo.";
+});
 /* ---------- Resultados y reseñas ---------- */
 const TIPO_RES = { antes: "Antes y después", foto: "Foto", video: "Video", texto: "Reseña escrita" };
 function rfTipo() { const t = $("rf-tipo").value; ["antes", "despues", "foto", "video"].forEach((c) => document.querySelector(`[data-campo="rf-${c}"]`).classList.toggle("hide", !(c === t || (t === "antes" && c === "despues")))); }
@@ -431,8 +476,8 @@ $("res-form").addEventListener("submit", async (e) => {
 function renderResenas() {
   const L = (DATA.resenas || []).slice().reverse();
   $("rf-servs").innerHTML = (DATA.servicios || []).map((x) => `<option value="${esc(x.nombre)}">`).join("");
-  $("res-list").innerHTML = L.length ? L.map((r) => { const f = r.despues || r.foto || r.portada; return `<div class="item"><div class="row" style="flex:1 1 300px;flex-wrap:nowrap">${f ? `<img src="${urlMedio(f)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none">` : ""}<div><h3>${esc(r.nombre || r.servicio || TIPO_RES[r.tipo])}</h3><p>${TIPO_RES[r.tipo]}${r.servicio ? " · " + esc(r.servicio) : ""}${r.texto ? "<br>“" + esc(r.texto.slice(0, 90)) + (r.texto.length > 90 ? "…" : "") + "”" : ""}</p></div></div>
-    <div class="row"><span class="pill ${r.visible ? "on" : "off"}">${r.visible ? "En la página" : "Oculto"}</span><button class="btn line sm" data-redit="${esc(r.id)}">Editar</button><button class="btn line sm" data-rvis="${esc(r.id)}">${r.visible ? "Ocultar" : "Mostrar"}</button><button class="btn line sm" data-rdel="${esc(r.id)}">Borrar</button></div></div>`; }).join("") : '<p class="hint">Todavía no hay resultados ni reseñas. Agrega el primero arriba.</p>';
+  $("res-list").innerHTML = L.length ? L.map((r) => { const f = r.despues || r.foto || r.portada; return `<div class="item"><div class="row" style="flex:1 1 300px;flex-wrap:nowrap">${f ? `<img src="${urlMedio(f)}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:12px;flex:none">` : ""}<div><h3>${esc(r.nombre || r.servicio || TIPO_RES[r.tipo])}</h3><p>${r.origen === "clienta" ? "Enviada por la clienta · " : ""}${TIPO_RES[r.tipo]}${r.servicio ? " · " + esc(r.servicio) : ""}${r.texto ? "<br>“" + esc(r.texto.slice(0, 90)) + (r.texto.length > 90 ? "…" : "") + "”" : ""}</p></div></div>
+    <div class="row"><span class="pill ${r.visible ? "on" : "off"}">${r.visible ? "En la página" : "Oculto"}</span><button class="btn line sm" data-redit="${esc(r.id)}">Editar</button><button class="btn line sm" data-rvis="${esc(r.id)}">${r.visible ? "Ocultar" : r.origen === "clienta" ? "Aprobar y publicar" : "Mostrar"}</button><button class="btn line sm" data-rdel="${esc(r.id)}">Borrar</button></div></div>`; }).join("") : '<p class="hint">Todavía no hay resultados ni reseñas. Agrega el primero arriba.</p>';
 }
 $("res-list").addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return; const id = b.dataset.redit || b.dataset.rvis || b.dataset.rdel, r = (DATA.resenas || []).find((y) => y.id === id); if (!r) return;
@@ -566,7 +611,7 @@ function pagosHtml(r) {
 }
 function render() {
   try { renderGift(); } catch (e) {}
-  try { renderServicios(); renderResenas(); } catch (e) {}
+  try { renderServicios(); renderResenas(); renderCitas(); } catch (e) {}
   try { renderCombos(); renderBonos(); } catch (e) {}
   try { renderNuevos(); } catch (e) {}
   $("s-club").textContent = activas().length;
@@ -611,7 +656,7 @@ function renderSend() {
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  ["t-promos","t-servicios","t-resenas","t-enviar","t-club","t-reservas","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
+  ["t-promos","t-servicios","t-resenas","t-enviar","t-club","t-citas","t-reservas","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
 }));
 function logout() { TOKEN = ""; ls.del("orolia_sesion"); $("salir").classList.add("hide"); $("pin").value = ""; show("login"); }
 $("login").addEventListener("submit", async (e) => {
@@ -846,15 +891,20 @@ async function excel(titulo, hoja, cols, rows, nombreArchivo, btn) {
 const num = (t) => parseInt(String(t || "").replace(/\D/g, "") || "0", 10);
 const dinero = (v) => { const n = num(v); return n || ""; };
 const fechaCorta = (v) => { const d = new Date(v); return isNaN(d) ? String(v || "") : d.toLocaleString("es-CO", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); };
-$("csv-res").addEventListener("click", (e) => excel("Reservas", "Reservas", [
+const COLS_RES = [
   { k: "registro", t: "Fecha de solicitud", w: 23, f: fechaCorta }, { k: "nombre", t: "Clienta", w: 24 }, { k: "cel", t: "Celular", w: 15 },
-  { k: "servicios", t: "Servicios", w: 34 }, { k: "dia", t: "Fecha de la cita", w: 26, f: (v, r) => v || r.fecha }, { k: "franja", t: "Franja", w: 20 },
+  { k: "servicios", t: "Servicios", w: 34 }, { k: "dia", t: "Fecha de la cita", w: 26, f: (v, r) => v || r.fecha }, { k: "hora", t: "Hora", w: 13, f: (v) => hora12(v) }, { k: "franja", t: "Franja", w: 20 },
+  { k: "asistencia", t: "¿Confirmó asistencia?", w: 20, f: (v) => (v === "Confirmada" ? "Sí" : v || "Pendiente") }, { k: "asistencia_fecha", t: "Confirmó el", w: 21, f: (v) => (v ? fechaCorta(v) : "") }, { k: "recordado", t: "Recordatorio enviado", w: 21, f: (v) => (v ? fechaCorta(v) : "") },
   { k: "municipio", t: "Lugar", w: 24, f: (v, r) => [v, r.barrio].filter(Boolean).join(" · ") }, { k: "totalNum", t: "Valor total", w: 14, num: true, f: (v, r) => Number(v) || dinero(r.total) },
   { k: "pagado", t: "Pagado", w: 14, num: true, f: (v) => Number(v) || 0 }, { k: "saldo", t: "Debe", w: 14, num: true, f: (v) => Number(v) || 0 },
   { k: "medios", t: "Medio de pago", w: 22 },
   { k: "pagos", t: "Detalle de pagos", w: 40, f: (v) => (Array.isArray(v) ? v : []).map((x) => pesos(x.valor) + " " + x.medio + " (" + (ESTADO_PAGO[x.estado] || x.estado) + (x.manual ? "" : " · " + x.ref) + ")").join("; ") },
   { k: "estado", t: "Estado", w: 18 }, { k: "notas", t: "Comentarios", w: 30 },
-], DATA.reservas, "Reservas-Orolia.xlsx", e.currentTarget));
+];
+["csv-res", "csv-citas"].forEach((i) => $(i).addEventListener("click", async (e) => {
+  const btn = e.currentTarget; try { const d = await call("admin_datos"); if (d.ok) { DATA = d; render(); } } catch (err) {}
+  excel("Reservas", "Reservas", COLS_RES, DATA.reservas, "Reservas-Orolia.xlsx", btn);
+}));
 $("csv-club").addEventListener("click", (e) => excel("Club Orolia", "Club", [
   { k: "fecha", t: "Fecha de registro", w: 23, f: fechaCorta }, { k: "nombre", t: "Nombre", w: 26 }, { k: "cel", t: "WhatsApp", w: 16 },
   { k: "correo", t: "Correo", w: 30 }, { k: "canal", t: "Prefiere", w: 14 }, { k: "cumple", t: "Cumpleaños", w: 18 }, { k: "estado", t: "Estado", w: 14 },

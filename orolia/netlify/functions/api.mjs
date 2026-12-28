@@ -90,6 +90,21 @@ async function verMedio(req, id) {
   const flujo = new ReadableStream({ async pull(c) { if (i >= m.partes) return c.close(); c.enqueue(new Uint8Array(await st.get(id + "/" + i++, { type: "arrayBuffer" }))); } });
   return new Response(flujo, { headers: { ...h, "Content-Length": String(m.peso) } });
 }
+/* ---------- Citas: confirmación de la clienta con enlace propio ---------- */
+const nuevaClave = () => crypto.randomBytes(12).toString("hex");
+const CERRADAS = ["Realizada", "Cancelada", "Saldo a favor"];
+// Hora de inicio en Colombia (UTC-5): la hora exacta si ya se fijó, o el inicio de la franja.
+function inicioCita(r) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(r.fecha || "")) return 0;
+  const f = String(r.franja || ""), h = /^\d{2}:\d{2}$/.test(r.hora || "") ? r.hora : f.startsWith("Tarde") ? "12:00" : f.startsWith("Noche") ? "17:00" : "08:00";
+  return Date.parse(r.fecha + "T" + h + ":00-05:00") || 0;
+}
+function buscarCita(d, b) {
+  const r = d.reservas.find((x) => x.id === String(b.id || "")), k = String(b.k || "");
+  return r && r.clave && k.length === r.clave.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(r.clave)) ? r : null;
+}
+const citaPublica = (r) => ({ nombre: String(r.nombre || "").trim().split(/\s+/)[0], servicios: r.servicios, fecha: r.fecha, hora: r.hora || "", franja: r.franja, municipio: r.municipio, saldo: r.saldo, estado: r.estado,
+  asistencia: r.asistencia || "", vigente: !CERRADAS.includes(r.estado) && inicioCita(r) > Date.now(), horas: Math.floor((inicioCita(r) - Date.now()) / 36e5), puedeResena: r.estado === "Realizada" && !r.resena });
 const resenaPublica = (r) => ({ id: r.id, tipo: r.tipo, nombre: r.nombre, servicio: r.servicio, texto: r.texto, foto: r.foto, antes: r.antes, despues: r.despues, video: r.video, portada: r.portada });
 
 function firmar(exp) { return exp + "." + crypto.createHmac("sha256", secret()).update(String(exp)).digest("hex"); }
@@ -160,9 +175,27 @@ export default async (req) => {
     }
     if (action === "reserva") {
       const { d, save } = await db();
-      const r = recalc({ id: uid("R"), registro: now(), nombre: b.nombre, cel: b.cel, servicios: b.servicios, servicios_ids: b.servicios_ids || [], fecha: b.fecha, dia: b.dia,
+      const r = recalc({ id: uid("R"), clave: nuevaClave(), registro: now(), nombre: b.nombre, cel: b.cel, servicios: b.servicios, servicios_ids: b.servicios_ids || [], fecha: b.fecha, dia: b.dia,
         franja: b.franja, municipio: b.municipio, barrio: b.barrio, primera: b.primera, notas: b.notas, total: b.total, abono: b.abono, bono: b.bono || "", pagos: [], estado: "Pendiente de abono" });
       d.reservas.push(r); await save(); return json({ ok: true, id: r.id });
+    }
+    if (action.startsWith("cita_")) {
+      const { d, save } = await db(); const r = buscarCita(d, b);
+      if (!r) return json({ ok: false, error: "Este enlace ya no es válido. Escríbenos por WhatsApp." });
+      recalc(r);
+      if (action === "cita_confirmar" || action === "cita_cambio") {
+        if (!citaPublica(r).vigente) return json({ ok: false, error: "Esta cita ya pasó o fue cerrada. Escríbenos por WhatsApp." });
+        r.asistencia = action === "cita_confirmar" ? "Confirmada" : "Pide cambio"; r.asistencia_fecha = now(); await save();
+      }
+      if (action === "cita_resena") {
+        const texto = String(b.texto || "").trim().slice(0, 500);
+        if (!citaPublica(r).puedeResena) return json({ ok: false, error: "Ya recibimos tu reseña. ¡Gracias!" });
+        if (texto.length < 5) return json({ ok: false, error: "Escribe tu reseña." });
+        if (!b.permiso) return json({ ok: false, error: "Autoriza la publicación para enviarla." });
+        d.resenas.push({ id: uid("re"), registro: now(), tipo: "texto", nombre: String(b.nombre || "").trim().slice(0, 40), servicio: String(r.servicios || "").slice(0, 80), texto, foto: "", antes: "", despues: "", video: "", portada: "", visible: false, permiso: true, origen: "clienta" });
+        r.resena = true; await save();
+      }
+      return json({ ok: true, cita: citaPublica(r) });
     }
     if (action === "suscribir") {
       const { d, save } = await db();
@@ -251,7 +284,19 @@ export default async (req) => {
       const { d, save } = await db();
       const ok = async (extra) => { await save(); return json(Object.assign({ ok: true }, extra || {})); };
       switch (action) {
-        case "admin_datos": d.reservas.forEach(recalc); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: conAntes(d), servicios: catalogo(d), resenas: d.resenas, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
+        case "admin_datos": {
+          const sin = d.reservas.filter((r) => !r.clave); sin.forEach((r) => (r.clave = nuevaClave())); if (sin.length) await save();
+          d.reservas.forEach((r) => { recalc(r); r.inicio = inicioCita(r); }); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: conAntes(d), servicios: catalogo(d), resenas: d.resenas, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
+        }
+        case "admin_cita_agendar": {
+          const r = d.reservas.find((x) => x.id === b.id); if (!r) return json({ ok: false, error: "Esa cita ya no existe." });
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(b.fecha || "") || !/^\d{2}:\d{2}$/.test(b.hora || "")) return json({ ok: false, error: "Elige la fecha y la hora." });
+          if (r.fecha !== b.fecha || (r.hora && r.hora !== b.hora)) { r.asistencia = ""; r.asistencia_fecha = ""; r.recordado = ""; }
+          r.fecha = b.fecha; r.hora = b.hora; r.dia = new Date(b.fecha + "T12:00:00Z").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+          if (CERRADAS.includes(r.estado)) r.estado = r.pagado > 0 ? "Confirmada" : "Pendiente de abono"; recalc(r); return ok();
+        }
+        case "admin_cita_recordada": { const r = d.reservas.find((x) => x.id === b.id); if (r) r.recordado = now(); return ok(); }
+        case "admin_cita_asistencia": { const r = d.reservas.find((x) => x.id === b.id); if (r) { r.asistencia = b.confirmada ? "Confirmada" : ""; r.asistencia_fecha = b.confirmada ? now() : ""; } return ok(); }
         case "admin_guardar_promo": {
           const p = b.promo || {}; const o = { titulo: p.titulo || "", descripcion: p.descripcion || "", precio: p.precio || "", antes: p.antes || "", etiqueta: p.etiqueta || "", vigencia: p.vigencia || "", activa: !!p.activa };
           let ya = p.id && d.promos.find((x) => x.id === p.id); if (ya) Object.assign(ya, o); else { ya = { id: uid("P"), ...o }; d.promos.push(ya); }
