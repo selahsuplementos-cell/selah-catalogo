@@ -266,10 +266,10 @@ export default async (req) => {
       if (!p) return json({ ok: true, estado: t.status, valor: Math.round(t.amount_in_cents / 100), medio: MEDIOS[t.payment_method_type] || t.payment_method_type });
       const valor = Math.round(t.amount_in_cents / 100), medio = "Wompi · " + (MEDIOS[t.payment_method_type] || t.payment_method_type || "");
       const estado = t.status === "APPROVED" && valor >= p.valor ? "APPROVED" : t.status === "APPROVED" ? "ERROR" : t.status;
-      p.estado = estado; p.tx = t.id;
+      if (p.estado !== estado) p.pagado_el = now(); p.estado = estado; p.tx = t.id; p.medio = medio; p.recibido = valor;
       if (p.tipo === "reserva" && p.reserva_id) {
         const r = d.reservas.find((x) => x.id === p.reserva_id);
-        if (r) { r.pagos = (r.pagos || []).filter((x) => x.ref !== p.ref); r.pagos.push({ ref: p.ref, valor, medio, estado, fecha: now() }); recalc(r); }
+        if (r) { const antes = (r.pagos || []).find((x) => x.ref === p.ref); r.pagos = (r.pagos || []).filter((x) => x.ref !== p.ref); r.pagos.push({ ref: p.ref, valor, medio, estado, fecha: antes && antes.estado === estado ? antes.fecha : now() }); recalc(r); }
       }
       if (p.tipo === "gift" && estado === "APPROVED") {
         const g = d.giftcards.find((x) => x.ref === p.ref);
@@ -281,7 +281,7 @@ export default async (req) => {
         if (r && r.bono && !p.bonoContado) { const x = d.bonos.find((y) => y.codigo === r.bono); if (x) x.usos = (x.usos || 0) + 1; p.bonoContado = true; }
       }
       await save();
-      return json({ ok: true, estado, valor, medio, gift: p.tipo === "gift" });
+      return json({ ok: true, propio: true, estado, valor, medio, gift: p.tipo === "gift" });
     }
     if (action === "gift_ver") {
       const { d } = await db(); const g = d.giftcards.find((x) => x.ref === b.ref && x.estado === "Activa");
@@ -301,7 +301,7 @@ export default async (req) => {
       switch (action) {
         case "admin_datos": {
           const sin = d.reservas.filter((r) => !r.clave); sin.forEach((r) => (r.clave = nuevaClave())); if (sin.length) await save();
-          d.reservas.forEach((r) => { recalc(r); r.inicio = inicioCita(r); }); return json({ ok: true, promos: d.promos, club: d.club, reservas: d.reservas, combos: conAntes(d), servicios: catalogo(d), campanas: d.campanas.map((c) => ({ ...c, etapa: etapaDe(c) })), resenas: d.resenas, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
+          d.reservas.forEach((r) => { recalc(r); r.inicio = inicioCita(r); }); return json({ ok: true, pagos: d.pagos, promos: d.promos, club: d.club, reservas: d.reservas, combos: conAntes(d), servicios: catalogo(d), campanas: d.campanas.map((c) => ({ ...c, etapa: etapaDe(c) })), resenas: d.resenas, bonos: d.bonos, giftcards: d.giftcards.filter((g) => g.code), nuevos: d.nuevos });
         }
         case "admin_campana_guardar": {
           const x = b.campana || {}, fe = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || ""), clave = ["capilar", "microcejas", "microlabios", "remocion"].includes(x.clave) ? x.clave : "";
@@ -387,7 +387,10 @@ export default async (req) => {
         case "admin_estado_reserva": { const r = d.reservas.find((x) => x.id === b.id); if (r) r.estado = b.estado; return ok(); }
         case "admin_registrar_pago": {
           const r = d.reservas.find((x) => x.id === b.id); if (!r) return json({ ok: false });
-          r.pagos = r.pagos || []; r.pagos.push({ ref: uid("M"), valor: num(b.valor), medio: String(b.medio || "Otro"), estado: "APPROVED", fecha: now(), manual: true }); recalc(r); return ok();
+          const valor = num(b.valor); if (!valor && b.total === undefined) return json({ ok: false, error: "Escribe el valor que pagó." });
+          if (b.total !== undefined) { r.total = String(num(b.total)); r.totalNum = num(b.total); }
+          const f = /^\d{4}-\d{2}-\d{2}$/.test(b.fecha || "") && b.fecha !== hoy() ? b.fecha + "T12:00:00-05:00" : "";
+          r.pagos = r.pagos || []; if (valor) r.pagos.push({ ref: uid("M"), valor, medio: String(b.medio || "Otro").slice(0, 40), estado: "APPROVED", fecha: f ? new Date(f).toISOString() : now(), manual: true }); recalc(r); return ok();
         }
         case "admin_quitar_pago": { const r = d.reservas.find((x) => x.id === b.id); if (r) { r.pagos = (r.pagos || []).filter((p) => !(p.manual && p.ref === b.ref)); recalc(r); } return ok(); }
         case "admin_combo_guardar": {

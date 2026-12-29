@@ -88,6 +88,7 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
       <button role="tab" aria-selected="false" data-tab="t-club">Club Orolia</button>
       <button role="tab" aria-selected="false" data-tab="t-citas" id="tab-citas">Citas y recordatorios</button>
       <button role="tab" aria-selected="false" data-tab="t-reservas">Reservas</button>
+      <button role="tab" aria-selected="false" data-tab="t-pagos">Pagos y cuentas</button>
       <button role="tab" aria-selected="false" data-tab="t-combos">Combos y bonos</button>
       <button role="tab" aria-selected="false" data-tab="t-gift">Tarjetas de regalo</button>
       <button role="tab" aria-selected="false" data-tab="t-img">Mensajes con imagen</button>
@@ -316,7 +317,7 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
     <section id="t-citas" class="hide">
       <div class="card">
         <div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Citas y recordatorios</h2><button class="btn line sm" id="csv-citas">Descargar Excel de citas</button></div>
-        <p class="hint">1. Fija la hora de cada cita. 2. Toca <b>Enviar recordatorio</b> mínimo 24 horas antes: se abre WhatsApp con el mensaje y el enlace para confirmar. 3. Cuando la clienta confirma, aquí y en el Excel queda anotado solo, con fecha y hora. Toca "Actualizar" arriba para ver lo último.</p>
+        <p class="hint">1. Fija la hora de cada cita. 2. Toca <b>Enviar recordatorio</b> mínimo 24 horas antes: sale la imagen lista y se abre WhatsApp con el enlace para confirmar. 3. Cuando la clienta confirma, aquí y en el Excel queda anotado solo, con fecha y hora. Toca "Actualizar" arriba para ver lo último.</p>
         <p class="msg" id="ci-msg" role="status"></p>
       </div>
       <h3 style="font-size:24px;margin-top:22px" id="ci-t1">Por recordar</h3><div class="list" id="ci-hoy"></div>
@@ -324,6 +325,20 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
       <h3 style="font-size:24px;margin-top:22px">Ya pasaron</h3><div class="list" id="ci-pas"></div>
     </section>
 
+    <section id="t-pagos" class="hide">
+      <div class="card"><div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Pagos y cuentas</h2><button class="btn sm" type="button" id="pg-nuevo">+ Registrar pago</button></div>
+        <div style="max-width:260px;margin-top:12px"><label for="pg-mes">Ver pagos de</label><select id="pg-mes"></select></div>
+        <div class="stats" id="pg-tot" style="margin-top:14px"></div>
+        <p class="hint" style="margin-top:10px">Los valores son lo que pagó la clienta, sin descontar la comisión de Wompi. "Resta por cobrar" suma todas las citas abiertas, sin importar el mes.</p></div>
+      <div class="row" style="justify-content:space-between;margin-top:26px"><h2 style="font-size:26px">Cuenta de cada cita</h2><button class="btn line sm" type="button" id="pg-xc">Descargar Excel de cuentas</button></div>
+      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Clienta</th><th>Cita</th><th>Servicio</th><th>Valor</th><th>Abonó</th><th>Resta</th><th>Estado</th><th></th></tr></thead><tbody id="pg-cu"></tbody></table></div>
+      <div class="row" style="justify-content:space-between;margin-top:26px"><h2 style="font-size:26px">Pagos recibidos</h2><button class="btn line sm" type="button" id="pg-xp">Descargar Excel de pagos</button></div>
+      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Fecha</th><th>Clienta</th><th>Por</th><th>Valor</th><th>Medio</th><th>Registro</th><th></th></tr></thead><tbody id="pg-mv"></tbody></table></div>
+      <div class="card" style="margin-top:26px"><h2 style="font-size:24px">¿Falta un pago de Wompi?</h2>
+        <p class="hint">El pago se anota solo cuando la clienta vuelve a la página después de pagar. Si cerró antes, copia el número de transacción de Wompi y búscalo aquí.</p>
+        <form id="pg-wf" class="row" style="margin-top:12px"><input id="pg-wid" aria-label="Número de transacción de Wompi" placeholder="Número de transacción" style="flex:1 1 220px"><button class="btn sm" type="submit" id="pg-wb">Buscar y anotar</button></form>
+        <p class="msg" id="pg-wm" role="status"></p><div id="pg-pe"></div></div>
+    </section>
     <section id="t-reservas" class="hide">
       <h2 style="font-size:28px">Reservas</h2>
       <p class="hint">Los pagos con Wompi se anotan solos cuando la clienta vuelve a la página después de pagar. Los de Nequi, Bancolombia, Bre-B o efectivo regístralos con el botón "+ Pago".</p>
@@ -332,6 +347,25 @@ th{background:var(--are);font-weight:500;font-size:12px;letter-spacing:1px;text-
   </main>
 </div>
 
+<dialog id="pd" aria-labelledby="pd-t" style="margin:auto;border:0;border-radius:22px;padding:22px;width:min(440px,94vw);max-height:94vh;overflow:auto;background:#fff;color:inherit">
+  <form id="pd-f"><h2 id="pd-t" style="font-size:26px;margin-bottom:12px">Registrar pago</h2>
+  <div class="grid"><div class="full"><label for="pd-r">Cita</label><select id="pd-r"></select></div>
+  <div class="full"><label for="pd-tot">Valor total del servicio</label><input id="pd-tot" inputmode="numeric" autocomplete="off"></div>
+  <div><label for="pd-v">Pagó ahora</label><input id="pd-v" inputmode="numeric" autocomplete="off"></div>
+  <div><label for="pd-d">Fecha</label><input id="pd-d" type="date"></div>
+  <div class="full"><label for="pd-m">Medio de pago</label><select id="pd-m"><option>Nequi</option><option>Bancolombia</option><option>Bre-B</option><option>Efectivo</option><option>Daviplata</option><option>Otro</option></select></div></div>
+  <p id="pd-s" style="margin-top:12px;font-weight:500" aria-live="polite"></p>
+  <div class="row" style="margin-top:12px"><button class="btn" type="submit" id="pd-ok">Guardar pago</button><button class="btn line sm" type="button" id="pd-x">Cancelar</button></div>
+  <p class="msg" id="pd-msg" role="status"></p></form>
+</dialog>
+<dialog id="pz" aria-labelledby="pz-t" style="margin:auto;border:0;border-radius:22px;padding:22px;width:min(440px,94vw);max-height:94vh;overflow:auto;background:#fff;color:inherit">
+  <h2 id="pz-t" style="font-size:26px;margin-bottom:10px"></h2>
+  <canvas id="pz-c" role="img" aria-label="Imagen para enviar a la clienta" style="display:block;height:min(46vh,480px);width:auto;max-width:100%;margin:0 auto;border-radius:12px"></canvas>
+  <p id="pz-txt" style="white-space:pre-line;overflow-wrap:anywhere;font-size:14px;background:#F7F1E8;border-radius:12px;padding:12px;margin:12px 0"></p>
+  <p class="hint" id="pz-ay"></p>
+  <div class="row" style="margin-top:12px"><button class="btn wa" type="button" id="pz-ok">Enviar por WhatsApp</button><button class="btn line sm" type="button" id="pz-chat">Abrir chat con el enlace</button><button class="btn line sm" type="button" id="pz-dl">Descargar imagen</button><button class="btn line sm" type="button" id="pz-x">Cerrar</button></div>
+  <p class="msg" id="pz-msg" role="status"></p>
+</dialog>
 <script src="/mensajes.js"></script>
 <script>
 {
@@ -349,7 +383,9 @@ async function call(action, extra) {
   return r.json();
 }
 const first = (n) => String(n || "").split(" ")[0];
-function waLink(num, text) { let n = String(num || "").replace(/\D/g, ""); if (n.length === 10) n = "57" + n; return "https://wa.me/" + n + "?text=" + encodeURIComponent(text); }
+/* WhatsApp en computador daña los emojis de los enlaces: se quitan antes de abrir el chat. */
+const sinEmoji = (t) => String(t).replace(/([\p{L}\d}])[ ]*[\p{Extended_Pictographic}\uFE0F\u200D]+[ ]+(?=[\p{Lu}¿¡])/gu, "$1. ").replace(/[\p{Extended_Pictographic}\uFE0F\u200D]+[ ]?/gu, "");
+function waLink(num, text) { text = sinEmoji(text); let n = String(num || "").replace(/\D/g, ""); if (n.length === 10) n = "57" + n; return "https://wa.me/" + n + "?text=" + encodeURIComponent(text); }
 const activas = () => DATA.club.filter((c) => c.estado === "Activa");
 let IMPORTADAS = [], ENVIADOS = new Set();
 const fuente = () => (document.querySelector('input[name="fuente"]:checked') || {}).value || "club";
@@ -435,8 +471,9 @@ const linkCita = (r) => location.origin + "/cita.html#" + r.id + "." + r.clave;
 const hora12 = (h) => { if (!h) return ""; const [a, b] = h.split(":").map(Number); return (a % 12 || 12) + ":" + String(b).padStart(2, "0") + (a < 12 ? " a. m." : " p. m."); };
 const diaCita = (r) => r.fecha ? new Date(r.fecha + "T12:00:00").toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" }) : "Sin fecha";
 const cuando = (r) => diaCita(r) + (r.hora ? ", " + hora12(r.hora) : r.franja ? ", " + r.franja.toLowerCase() : "");
-const msgRecordar = (r) => `Hola ${first(r.nombre)} ✨ Te escribe Diana de Orolia para recordarte tu cita:\n\n📅 ${cuando(r)}\n💛 ${r.servicios}\n📍 ${[r.municipio, r.barrio].filter(Boolean).join(", ")}${r.saldo ? "\nSaldo por pagar ese día: " + pesos(r.saldo) : ""}\n\nConfírmame aquí, por favor:\n${linkCita(r)}\n\nRecuerda: no hacemos devolución de dinero, pero si nos avisas con mínimo 12 horas puedes usar tu abono para reprogramar la cita.`;
-const msgResena = (r) => `Hola ${first(r.nombre)} ✨ Gracias por elegir Orolia. ¿Me cuentas cómo te fue con tu ${r.servicios}? Tu opinión, tal como la sientas, me ayuda mucho. Es un minuto:\n${linkCita(r)}`;
+const msgRecordar = (r) => `Hola ${first(r.nombre)}. Te escribe Diana de Orolia para recordarte tu cita: ${cuando(r)}.\n\nConfírmame aquí, por favor:\n${linkCita(r)}`;
+const msgConfirmada = (r) => `Hola ${first(r.nombre)}. Tu cita en Orolia está confirmada: ${cuando(r)}. ¡Te espero!\n\nSi necesitas cambiarla, avísame aquí con mínimo 12 horas:\n${linkCita(r)}`;
+const msgResena = (r) => `Hola ${first(r.nombre)}. Gracias por elegir Orolia. ¿Me cuentas cómo te fue con tu ${r.servicios}? Tu opinión, tal como la sientas, me ayuda mucho. Es un minuto:\n${linkCita(r)}`;
 function renderCitas() {
   const ya = Date.now(), L = (DATA.reservas || []).slice().sort((a, b) => (a.inicio || 0) - (b.inicio || 0)), abiertas = L.filter((r) => !CERRADAS.includes(r.estado) && r.inicio > ya);
   const pend = abiertas.filter((r) => r.asistencia !== "Confirmada" && r.inicio - ya <= 3 * H24), prox = abiertas.filter((r) => !pend.includes(r)), pas = L.filter((r) => !["Cancelada", "Saldo a favor"].includes(r.estado) && r.inicio && r.inicio <= ya && ya - r.inicio < 30 * H24).reverse();
@@ -446,22 +483,93 @@ function renderCitas() {
       ${pasada ? "" : `<div class="row" style="margin-top:8px"><input type="date" data-cf="${esc(r.id)}" value="${esc(r.fecha)}" aria-label="Fecha de la cita" style="width:auto;padding:6px 10px"><input type="time" data-ch="${esc(r.id)}" value="${esc(r.hora || "")}" aria-label="Hora de la cita" style="width:auto;padding:6px 10px"><button class="btn line sm" data-cag="${esc(r.id)}">Guardar fecha y hora</button></div>`}</div>
       <div class="row"><span class="pill ${a === "Confirmada" ? "on" : "off"}">${a === "Confirmada" ? "Confirmó" : a || "Sin confirmar"}</span>${!pasada && a !== "Confirmada" ? `<span class="pill ${h < 24 ? "off" : ""}">${h < 24 ? "Faltan menos de 24 h" : "Faltan " + (h < 72 ? h + " h" : Math.floor(h / 24) + " días")}</span>` : ""}
       ${pasada ? (r.estado === "Realizada" ? (r.resena ? '<span class="pill on">Dejó reseña</span>' : `<a class="btn wa sm" target="_blank" rel="noopener" href="${esc(waLink(r.cel, msgResena(r)))}">Pedir reseña</a>`) : `<button class="btn line sm" data-checha="${esc(r.id)}">Marcar como realizada</button>`)
-        : `<a class="btn wa sm" data-crec="${esc(r.id)}" target="_blank" rel="noopener" href="${esc(waLink(r.cel, msgRecordar(r)))}">${r.recordado ? "Recordar de nuevo" : "Enviar recordatorio"}</a><button class="btn line sm" data-casi="${esc(r.id)}">${a === "Confirmada" ? "Quitar confirmación" : "Confirmó por chat"}</button>`}
+        : `${a === "Confirmada" ? `<button class="btn wa sm" data-cconf="${esc(r.id)}">Enviar confirmación</button>` : `<button class="btn wa sm" data-crec="${esc(r.id)}">${r.recordado ? "Recordar de nuevo" : "Enviar recordatorio"}</button>`}<button class="btn line sm" data-casi="${esc(r.id)}">${a === "Confirmada" ? "Quitar confirmación" : "Confirmó por chat"}</button>`}
       ${!pasada && r.recordado ? `<span class="hint">Recordada ${esc(fechaCorta(r.recordado))}</span>` : ""}</div></div>`; };
   const pinta = (id, x, vacio, p) => { $(id).innerHTML = x.length ? x.map((r) => fila(r, p)).join("") : `<p class="hint">${vacio}</p>`; };
   pinta("ci-hoy", pend, "No hay citas por recordar en los próximos 3 días."); pinta("ci-prox", prox, "No hay más citas."); pinta("ci-pas", pas, "Aquí verás las citas de los últimos 30 días para pedir la reseña.", true);
 }
 $("t-citas").addEventListener("click", async (e) => {
-  const b = e.target.closest("[data-crec],[data-casi],[data-cag],[data-checha]"); if (!b) return; const k = b.dataset, id = k.crec || k.casi || k.cag || k.checha, r = DATA.reservas.find((x) => x.id === id); if (!r) return;
+  const b = e.target.closest("[data-cconf],[data-crec],[data-casi],[data-cag],[data-checha]"); if (!b) return; const k = b.dataset, id = k.cconf || k.crec || k.casi || k.cag || k.checha, r = DATA.reservas.find((x) => x.id === id); if (!r) return;
+  if (k.cconf || k.crec) return abrirPieza(r, k.crec ? "recordatorio" : "confirmacion");
   let x; $("ci-msg").textContent = "";
   try {
-    if (k.crec) x = await call("admin_cita_recordada", { id });
     if (k.casi) x = await call("admin_cita_asistencia", { id, confirmada: r.asistencia !== "Confirmada" });
     if (k.checha) x = await call("admin_estado_reserva", { id, estado: "Realizada" });
     if (k.cag) x = await call("admin_cita_agendar", { id, fecha: document.querySelector(`[data-cf="${id}"]`).value, hora: document.querySelector(`[data-ch="${id}"]`).value });
   } catch (err) {}
-  if (x && x.ok) { await load(); if (k.cag) $("ci-msg").textContent = "Fecha y hora guardadas."; } else $("ci-msg").textContent = x && x.error && x.error !== "sesion" ? x.error : "No se pudo guardar. Actualiza e intenta de nuevo.";
+  if (x && x.ok) { await load(); if (k.cag) $("ci-msg").textContent = "Fecha y hora guardadas."; if (k.casi && r.asistencia !== "Confirmada") abrirPieza(DATA.reservas.find((y) => y.id === id) || r, "confirmacion"); } else $("ci-msg").textContent = x && x.error && x.error !== "sesion" ? x.error : "No se pudo guardar. Actualiza e intenta de nuevo.";
 });
+/* ---------- Pagos y cuentas ---------- */
+const diaBog = (v) => { const d = new Date(v); return isNaN(d) ? String(v || "").slice(0, 10) : new Date(d - 5 * 36e5).toISOString().slice(0, 10); };
+const esGift = (m) => /^Tarjeta de regalo/.test(m || "");
+/* Todo lo que entró. Un servicio pagado con tarjeta de regalo no suma: esa plata ya entró al vender la tarjeta. */
+function movimientos() {
+  const L = [], vistos = new Set();
+  for (const r of DATA.reservas || []) for (const p of r.pagos || []) { vistos.add(p.ref); if (p.estado === "APPROVED") L.push({ fecha: diaBog(p.fecha), orden: String(p.fecha), nombre: r.nombre, por: r.servicios, valor: num(p.valor), medio: p.medio, via: esGift(p.medio) ? "Tarjeta de regalo" : p.manual ? "Manual" : "Wompi", cuenta: esGift(p.medio) ? 0 : num(p.valor), ref: p.ref, rid: r.id, manual: !!p.manual }); }
+  for (const g of DATA.giftcards || []) if (g.code && g.estado !== "Anulada") { const w = /^Wompi/.test(g.medio || ""); vistos.add(g.ref); L.push({ fecha: diaBog(g.registro), orden: String(g.registro), nombre: g.comprador || "Sin nombre", por: "Venta de tarjeta de regalo " + g.code, valor: num(g.valor), medio: g.medio, via: w ? "Wompi" : "Manual", cuenta: num(g.valor), ref: g.ref }); }
+  for (const p of DATA.pagos || []) if (p.estado === "APPROVED" && p.tipo === "reserva" && !vistos.has(p.ref)) { const f = p.pagado_el || p.fecha; L.push({ fecha: diaBog(f), orden: String(f), nombre: "Sin reserva", por: "Pago en línea", valor: num(p.recibido || p.valor), medio: p.medio || "Wompi", via: "Wompi", cuenta: num(p.recibido || p.valor), ref: p.ref }); }
+  return L.sort((a, b) => (a.orden < b.orden ? 1 : -1));
+}
+const nomMes = (m) => { const t = new Date(m + "-15T12:00:00").toLocaleDateString("es-CO", { month: "long", year: "numeric" }); return t[0].toUpperCase() + t.slice(1); };
+const movMes = () => { const m = $("pg-mes").value; return movimientos().filter((x) => !m || x.fecha.slice(0, 7) === m); };
+const cuentasCitas = () => (DATA.reservas || []).slice().sort((a, b) => (a.fecha < b.fecha ? 1 : -1)).map((r) => ({ ...r, abierta: !["Cancelada", "Saldo a favor"].includes(r.estado), resta: ["Cancelada", "Saldo a favor"].includes(r.estado) ? 0 : r.saldo }));
+function renderPagos() {
+  const este = diaBog(Date.now()).slice(0, 7), T = movimientos(), sel = $("pg-mes"), val = sel.options.length ? sel.value : este;
+  sel.innerHTML = [...new Set([este, ...T.map((x) => x.fecha.slice(0, 7))])].sort().reverse().map((m) => `<option value="${m}">${esc(nomMes(m))}</option>`).join("") + '<option value="">Todo</option>'; sel.value = val;
+  const M = movMes(), C = cuentasCitas(), s = (l, k) => l.reduce((a, x) => a + (x[k] || 0), 0);
+  $("pg-tot").innerHTML = [["Total recibido", s(M, "cuenta")], ["Por Wompi", s(M.filter((x) => x.via === "Wompi"), "cuenta")], ["Anotado a mano", s(M.filter((x) => x.via === "Manual"), "cuenta")], ["Resta por cobrar", s(C, "resta")]].map(([t, v]) => `<div class="stat"><b>${pesos(v)}</b><span>${t}</span></div>`).join("");
+  $("pg-cu").innerHTML = C.length ? C.map((r) => `<tr><td>${esc(r.nombre)}</td><td>${esc(diaCita(r))}</td><td>${esc(r.servicios)}</td><td>${r.totalNum ? pesos(r.totalNum) : "Por definir"}</td><td><b>${pesos(r.pagado || 0)}</b></td><td><b style="color:${r.resta > 0 ? "#A63A2A" : "#2E7D4F"}">${pesos(r.resta)}</b></td>
+    <td><span class="pill ${r.abierta && r.totalNum && !r.resta ? "on" : "off"}">${!r.abierta ? esc(r.estado) : !r.totalNum ? "Falta el valor" : !r.resta ? "Pagada" : r.pagado ? "Con abono" : "Sin abono"}</span></td>
+    <td>${r.abierta ? `<button class="btn line sm" data-addpago="${esc(r.id)}">+ Pago</button>` : ""}</td></tr>`).join("") : '<tr><td colspan="8" class="hint">Todavía no hay reservas.</td></tr>';
+  $("pg-mv").innerHTML = M.length ? M.map((x) => `<tr><td>${esc(x.fecha.split("-").reverse().join("/"))}</td><td>${esc(x.nombre)}</td><td>${esc(x.por)}</td><td><b>${pesos(x.valor)}</b></td><td>${esc(x.medio)}</td><td><span class="pill ${x.via === "Wompi" ? "on" : ""}">${x.via === "Wompi" ? "Wompi" : x.via === "Manual" ? "Anotado por ti" : "No suma: ya pagado"}</span></td>
+    <td>${x.rid && x.manual ? `<button class="btn line sm" data-quitar="${esc(x.ref)}" data-r="${esc(x.rid)}">Quitar</button>` : ""}</td></tr>`).join("") : '<tr><td colspan="7" class="hint">No hay pagos en este período.</td></tr>';
+  const pe = (DATA.pagos || []).filter((p) => p.estado !== "APPROVED" && Date.now() - new Date(p.fecha) < 15 * H24).reverse();
+  $("pg-pe").innerHTML = pe.length ? '<p style="margin-top:12px;font-weight:500">Intentos en Wompi sin aprobar, últimos 15 días</p>' + pe.map((p) => { const r = (DATA.reservas || []).find((x) => x.id === p.reserva_id) || {}; return `<p class="hint">${esc(fechaCorta(p.fecha))} · ${esc(r.nombre || (p.tipo === "gift" ? "Tarjeta de regalo" : "Sin nombre"))} · ${pesos(p.valor)} · ${esc(p.estado === "PENDING" ? "Sin terminar o sin avisar" : ESTADO_PAGO[p.estado] || p.estado)} · ${esc(p.ref)}</p>`; }).join("") : "";
+}
+$("pg-mes").addEventListener("change", renderPagos);
+$("pg-nuevo").addEventListener("click", () => abrirPago(""));
+function pdResta() { const r = DATA.reservas.find((x) => x.id === $("pd-r").value); if (!r) return; const q = num($("pd-tot").value) - (r.pagado || 0) - num($("pd-v").value);
+  $("pd-s").textContent = "Ya había abonado: " + pesos(r.pagado || 0) + ". " + (q >= 0 ? "Resta: " + pesos(q) + "." : "Se pasa del valor del servicio por " + pesos(-q) + "."); }
+function pdLlena() { const r = DATA.reservas.find((x) => x.id === $("pd-r").value); if (!r) return; $("pd-tot").value = r.totalNum || ""; $("pd-v").value = r.pagado ? r.saldo || "" : num(r.abono) || r.saldo || ""; pdResta(); }
+function abrirPago(id) {
+  const L = cuentasCitas().filter((r) => r.abierta || r.id === id); if (!L.length) return alert("Todavía no hay reservas para registrar un pago.");
+  $("pd-r").innerHTML = L.map((r) => `<option value="${esc(r.id)}">${esc(r.nombre)} · ${esc(diaCita(r))} · resta ${pesos(r.resta)}</option>`).join(""); $("pd-r").value = id || (L.find((r) => r.resta > 0) || L[0]).id;
+  $("pd-d").value = $("pd-d").max = diaBog(Date.now()); $("pd-msg").textContent = ""; pdLlena(); $("pd").showModal();
+}
+$("pd-r").addEventListener("change", pdLlena); ["pd-tot", "pd-v"].forEach((i) => $(i).addEventListener("input", pdResta)); $("pd-x").addEventListener("click", () => $("pd").close());
+$("pd-f").addEventListener("submit", async (e) => { e.preventDefault(); const v = num($("pd-v").value), t = num($("pd-tot").value);
+  if (!t) return $("pd-msg").textContent = "Escribe el valor total del servicio."; if (!v) return $("pd-msg").textContent = "Escribe cuánto pagó.";
+  $("pd-ok").disabled = true; let x; try { x = await call("admin_registrar_pago", { id: $("pd-r").value, valor: v, total: t, medio: $("pd-m").value, fecha: $("pd-d").value }); } catch (err) {} $("pd-ok").disabled = false;
+  if (x && x.ok) { $("pd").close(); load(); } else $("pd-msg").textContent = (x && x.error) || "No se pudo guardar. Intenta de nuevo."; });
+$("pg-wf").addEventListener("submit", async (e) => { e.preventDefault(); const id = $("pg-wid").value.trim(), m = $("pg-wm"); if (!id) return m.textContent = "Escribe el número de transacción."; $("pg-wb").disabled = true; m.textContent = "Buscando…"; let x;
+  try { x = await call("confirmar_pago", { id }); } catch (err) {} $("pg-wb").disabled = false; if (!x || !x.ok) return m.textContent = "No encontré ese pago. Revisa el número.";
+  await load(); m.textContent = !x.propio ? "Ese pago existe en Wompi, pero no es de una reserva de Orolia. No se anotó." : x.estado === "APPROVED" ? "Listo. Quedó anotado: " + pesos(x.valor) + "." : "Wompi lo muestra como " + (ESTADO_PAGO[x.estado] || x.estado).toLowerCase() + ". No suma todavía."; });
+$("pg-xc").addEventListener("click", (e) => excel("Cuentas por cita", "Cuentas", [{ k: "nombre", t: "Clienta", w: 26 }, { k: "cel", t: "Celular", w: 15 }, { k: "fecha", t: "Fecha de la cita", w: 26, f: (v, r) => diaCita(r) }, { k: "servicios", t: "Servicio", w: 36 }, { k: "totalNum", t: "Valor del servicio", w: 18, num: true, f: (v) => Number(v) || 0 }, { k: "pagado", t: "Abonó", w: 14, num: true, f: (v) => Number(v) || 0 }, { k: "resta", t: "Resta", w: 14, num: true, f: (v) => Number(v) || 0 }, { k: "medios", t: "Medio de pago", w: 24 }, { k: "estado", t: "Estado", w: 20 }], cuentasCitas(), "Cuentas-Orolia.xlsx", e.currentTarget));
+$("pg-xp").addEventListener("click", (e) => excel("Pagos recibidos", "Pagos", [{ k: "fecha", t: "Fecha", w: 14 }, { k: "nombre", t: "Clienta", w: 26 }, { k: "por", t: "Por", w: 38 }, { k: "cuenta", t: "Valor", w: 15, num: true, f: (v) => Number(v) || 0 }, { k: "medio", t: "Medio", w: 26 }, { k: "via", t: "Registro", w: 18 }, { k: "ref", t: "Referencia", w: 24 }], movMes(), "Pagos-Orolia.xlsx", e.currentTarget));
+/* Recordatorio y confirmación con imagen */
+let PZ = null;
+async function abrirPieza(r, tipo) {
+  const OMs = window.OroliaMensajes, D = $("pz"), yo = PZ = { r, tipo, f: null, txt: tipo === "recordatorio" ? msgRecordar(r) : msgConfirmada(r) };
+  $("pz-t").textContent = (tipo === "recordatorio" ? "Recordatorio para " : "Confirmación para ") + first(r.nombre); $("pz-msg").textContent = ""; $("pz-txt").textContent = yo.txt; $("pz-ok").disabled = true;
+  if (!D.open) D.showModal();
+  await OMs.draw($("pz-c"), tipo, { nombre: r.nombre, servicio: r.servicios, fecha: diaCita(r), franja: r.hora ? hora12(r.hora) : r.franja, lugar: [r.municipio, r.barrio].filter(Boolean).join(", "), abono: r.pagado ? pesos(r.pagado) : "", saldo: r.saldo ? pesos(r.saldo) : "" });
+  const b = await new Promise((ok) => $("pz-c").toBlob(ok, "image/png")); if (PZ !== yo) return;
+  yo.f = new File([b], "orolia-" + tipo + ".png", { type: "image/png" }); $("pz-ok").disabled = false;
+  yo.movil = matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [yo.f] });
+  $("pz-ay").textContent = yo.movil ? "Elige WhatsApp y busca a " + first(r.nombre) + ". Si el enlace no sale junto a la imagen, toca \"Abrir chat con el enlace\"." : "Se copia la imagen y se abre el chat con el mensaje. Allá pega la imagen con Ctrl + V y envía.";
+}
+const pzHecho = async () => { const p = PZ; if (p.tipo !== "recordatorio" || p.listo) return; p.listo = 1; try { const x = await call("admin_cita_recordada", { id: p.r.id }); if (x && x.ok) return load(); } catch (e) {} p.listo = 0; $("pz-msg").textContent = "No se pudo anotar el recordatorio. Toca el botón otra vez."; };
+const pzChat = () => window.open(waLink(PZ.r.cel, PZ.txt), "_blank", "noopener");
+const pzBajar = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(PZ.f); a.download = PZ.f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+$("pz-ok").addEventListener("click", async () => {
+  const p = PZ;
+  if (p.movil) { try { await navigator.share({ files: [p.f], text: p.txt }); $("pz-msg").textContent = "Listo."; pzHecho(); return; } catch (e) { if (e.name === "AbortError") return; } }
+  let copiada = false; try { await navigator.clipboard.write([new ClipboardItem({ "image/png": p.f })]); copiada = true; } catch (e) { pzBajar(); }
+  pzChat(); $("pz-msg").textContent = copiada ? "Imagen copiada. En el chat, pégala con Ctrl + V y envía." : "Imagen descargada. En el chat, adjúntala con el clip y envía."; pzHecho();
+});
+$("pz-chat").addEventListener("click", () => { pzChat(); pzHecho(); });
+$("pz-dl").addEventListener("click", () => PZ.f && pzBajar());
+$("pz-x").addEventListener("click", () => $("pz").close());
 /* ---------- Resultados y reseñas ---------- */
 const TIPO_RES = { antes: "Antes y después", foto: "Foto", video: "Video", texto: "Reseña escrita" };
 function rfTipo() { const t = $("rf-tipo").value; ["antes", "despues", "foto", "video"].forEach((c) => document.querySelector(`[data-campo="rf-${c}"]`).classList.toggle("hide", !(c === t || (t === "antes" && c === "despues")))); }
@@ -587,7 +695,7 @@ function renderBonos() {
     <span class="hint">${b.minimo ? "Desde " + pesos(b.minimo) + " · " : ""}${b.vigencia ? "hasta " + esc(b.vigencia) + " · " : ""}usado ${b.usos || 0}${b.usosMax ? " de " + b.usosMax : ""} veces</span><br>
     <span class="pill ${b.activo ? "on" : "off"}">${b.activo ? "Activo" : "Inactivo"}</span> ${b.publico ? '<span class="pill on">En la página</span>' : '<span class="pill off">Privado</span>'} ${b.destacado ? '<span class="pill on">Bienvenida</span>' : ""}</div>
     <div class="row"><button class="btn sm" data-bimg="${esc(b.id)}">Descargar tarjeta</button>
-    <a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("🎁 " + b.titulo + ": " + offTxt(b) + " en Orolia (cejas, pestañas y labios a domicilio). Usa el código " + b.codigo + " al reservar en " + SITE + (b.vigencia ? ". Válido hasta " + b.vigencia : "") + ".")}">WhatsApp</a>
+    <a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(b.titulo + ": " + offTxt(b) + " en Orolia (cejas, pestañas y labios a domicilio). Usa el código " + b.codigo + " al reservar en " + SITE + (b.vigencia ? ". Válido hasta " + b.vigencia : "") + ".")}">WhatsApp</a>
     <button class="btn line sm" data-bedit="${esc(b.id)}">Editar</button><button class="btn line sm" data-bdel="${esc(b.id)}">Borrar</button></div></div>`).join("")
     : '<p class="hint">Todavía no hay bonos.</p>';
 }
@@ -625,6 +733,7 @@ function pagosHtml(r) {
 function render() {
   try { renderGift(); } catch (e) {}
   try { renderServicios(); renderResenas(); renderCitas(); renderCampanas(); } catch (e) {}
+  try { renderPagos(); } catch (e) { console.error(e); }
   try { renderCombos(); renderBonos(); } catch (e) {}
   try { renderNuevos(); } catch (e) {}
   $("s-club").textContent = activas().length;
@@ -669,7 +778,7 @@ function renderSend() {
 }
 document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
   document.querySelectorAll(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  ["t-promos","t-servicios","t-resenas","t-enviar","t-club","t-citas","t-reservas","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
+  ["t-promos","t-servicios","t-resenas","t-enviar","t-club","t-citas","t-reservas","t-pagos","t-combos","t-gift","t-img","t-nuevos"].forEach((t) => $(t).classList.toggle("hide", t !== b.dataset.tab));
 }));
 function logout() { TOKEN = ""; ls.del("orolia_sesion"); $("salir").classList.add("hide"); $("pin").value = ""; show("login"); }
 $("login").addEventListener("submit", async (e) => {
@@ -771,15 +880,10 @@ $("gift-body").addEventListener("click", async (e) => {
   const st = e.target.closest("[data-gestado]");
   if (st) { if (!confirm("¿Cambiar el estado de la tarjeta " + st.dataset.gestado + " a " + st.dataset.nuevo + "?")) return; await call("admin_gift_estado", { code: st.dataset.gestado, estado: st.dataset.nuevo }); load(); }
 });
-$("res-body").addEventListener("click", async (e) => {
+const clicPagos = async (e) => {
   const add = e.target.closest("[data-addpago]");
   if (add) {
-    const r = DATA.reservas.find((x) => x.id === add.dataset.addpago);
-    const valor = prompt("¿Cuánto pagó " + (r ? r.nombre : "la clienta") + "? (solo el número)" + (r && r.saldo ? "\nDebe: " + pesos(r.saldo) : ""), r && r.saldo ? String(r.saldo) : "");
-    if (!valor) return;
-    const medio = prompt("¿Por qué medio pagó? Escribe: Nequi, Bancolombia, Bre-B, Efectivo u otro", "Nequi");
-    if (!medio) return;
-    add.disabled = true; await call("admin_registrar_pago", { id: add.dataset.addpago, valor, medio }); load(); return;
+    return abrirPago(add.dataset.addpago);
   }
   const q = e.target.closest("[data-quitar]");
   if (q) {
@@ -787,7 +891,8 @@ $("res-body").addEventListener("click", async (e) => {
     if (!confirm("¿Quitar este pago registrado a mano?")) return;
     await call("admin_quitar_pago", { id: q.dataset.r, ref: q.dataset.quitar }); load();
   }
-});
+};
+["res-body", "pg-cu", "pg-mv"].forEach((t) => $(t).addEventListener("click", clicPagos));
 $("res-body").addEventListener("change", async (e) => {
   const s = e.target.closest("[data-res]"); if (!s) return;
   s.disabled = true; await call("admin_estado_reserva", { id: s.dataset.res, estado: s.value }); load();
@@ -976,7 +1081,7 @@ async function compartir(canal) {
   if (canal === "wa") {
     if (String($("im-cel").value).replace(/\D/g, "").length < 7) { $("im-msg").textContent = "Imagen descargada. Escribe el WhatsApp de la clienta para abrir el chat."; return; }
     window.open(waLink($("im-cel").value, txt), "_blank", "noopener");
-    $("im-msg").textContent = "Imagen descargada y chat abierto: adjunta la imagen (clip 📎) y envía.";
+    $("im-msg").textContent = "Imagen descargada y chat abierto: adjunta la imagen (clip) y envía.";
   } else {
     location.href = "mailto:" + encodeURIComponent($("im-correo").value || "") + "?subject=" + encodeURIComponent(M.PLANTILLAS[t].nombre + " · Orolia") + "&body=" + encodeURIComponent(txt + "\n\n(Adjunto tu imagen de Orolia)");
     $("im-msg").textContent = "Imagen descargada y correo abierto: adjunta la imagen y envía.";

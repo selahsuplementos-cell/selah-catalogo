@@ -904,7 +904,7 @@ footer .bottom{margin-top:56px;padding-top:24px;border-top:1px solid rgba(205,18
           a.href = c.toDataURL("image/jpeg", .92); a.download = "Tarjeta-regalo-Orolia-" + g.code + ".jpg"; out.appendChild(a);
           var w = document.createElement('a'); w.className = "btn send"; w.style.cssText = "width:100%;justify-content:center"; w.target = "_blank"; w.rel = "noopener";
           w.textContent = "Enviar por WhatsApp";
-          w.href = "https://wa.me/?text=" + encodeURIComponent("¡" + g.para + ", tienes una tarjeta de regalo de Orolia por " + fmt(g.valor) + "! 🎁 Código: " + g.code + ". Reserva tu cita en " + location.host + " o por WhatsApp 321 649 5458.");
+          w.href = "https://wa.me/?text=" + encodeURIComponent("¡" + g.para + ", tienes una tarjeta de regalo de Orolia por " + fmt(g.valor) + "! Código: " + g.code + ". Reserva tu cita en " + location.host + " o por WhatsApp 321 649 5458.");
           out.appendChild(w); out.hidden = false;
           document.getElementById('regalo').scrollIntoView({block:"start"});
           });

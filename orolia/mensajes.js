@@ -15,6 +15,7 @@
   };
   const PLANTILLAS = {
     confirmacion: { nombre: "Confirmación de cita", campos: ["nombre", "servicio", "fecha", "franja", "lugar", "abono", "saldo"] },
+    recordatorio: { nombre: "Recordatorio de cita", campos: ["nombre", "servicio", "fecha", "franja", "lugar", "saldo"] },
     pago: { nombre: "Pago recibido", campos: ["nombre", "servicio", "valor", "concepto", "saldo", "fecha"] },
     cuidados: { nombre: "Cuidados del procedimiento", campos: ["nombre", "procedimiento"] },
     cumple: { nombre: "Feliz cumpleaños", campos: ["nombre", "regalo"] },
@@ -77,17 +78,22 @@
     const dark = tipo === "pago" || tipo === "cumple";
     ctx.fillStyle = dark ? C.esp : C.cre; ctx.fillRect(0, 0, W, H);
 
-    if (tipo === "confirmacion") {
+    if (tipo === "confirmacion" || tipo === "recordatorio") {
+      const rec = tipo === "recordatorio";
       ctx.save(); ctx.beginPath(); const fx = 610, fy = 150, fw = 380, fh = 500; ctx.roundRect(fx, fy, fw, fh, [190, 190, 24, 24]); ctx.clip();
       if (foto) { const s = Math.max(fw / foto.width, fh / foto.height); ctx.drawImage(foto, fx + (fw - foto.width * s) / 2, fy, foto.width * s, foto.height * s); } else { ctx.fillStyle = C.are; ctx.fill(); }
       ctx.restore(); ctx.strokeStyle = C.dor; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(fx - 14, fy - 14, fw + 28, fh + 28, [204, 204, 32, 32]); ctx.stroke();
       wordmark(ctx, 96, 110, 330, C.esp);
-      label(ctx, "Tu cita está confirmada", 96, 300, C.ter);
+      label(ctx, rec ? "Recordatorio de tu cita" : "Tu cita está confirmada", 96, 300, C.ter);
       ctx.font = `500 86px ${SERIF}`; ctx.fillStyle = C.esp; ctx.textAlign = "left";
       ctx.fillText(nombre ? nombre + "," : "¡Te", 96, 400); ctx.font = `italic 500 86px ${SERIF}`; ctx.fillStyle = C.ter; ctx.fillText(nombre ? "te esperamos" : "esperamos!", 96, 490);
-      ctx.font = `400 30px ${SANS}`; ctx.fillStyle = C.sua; wrap(ctx, "Llevamos el kit y los productos. Ten listo un lugar cómodo para recostarte, con buena luz.", 440).forEach((l, i) => ctx.fillText(l, 96, 560 + i * 42));
-      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(96, 700, W - 192, 520, 28); ctx.fill();
-      rows(ctx, [["Servicio", d.servicio], ["Fecha", d.fecha], ["Hora", d.franja], ["Lugar", d.lugar], ["Abono recibido", d.abono], ["Saldo el día de la cita", d.saldo]], 140, 760, W - 280);
+      ctx.font = `400 27px ${SANS}`; ctx.fillStyle = C.sua;
+      wrap(ctx, rec ? "Si necesitas cambiarla, avísanos con mínimo 12 horas y usas tu abono para reprogramar. No hacemos devolución de dinero." : "Llevamos el kit y los productos. Ten listo un lugar cómodo para recostarte, con buena luz.", 440).forEach((l, i) => ctx.fillText(l, 96, 545 + i * 36));
+      const datos = [["Servicio", d.servicio], ["Fecha", d.fecha], ["Hora", d.franja], ["Lugar", d.lugar], ["Abono recibido", rec ? "" : d.abono], [rec ? "Saldo por pagar ese día" : "Saldo el día de la cita", d.saldo]];
+      const by = 700, tope = rec ? 390 : 520, alto = rows(ctx, datos, 140, by + 60, W - 280) - by - 26, z = Math.min(1, tope / alto), bh = alto * z;
+      ctx.fillStyle = C.cre; ctx.fillRect(90, by - 6, W - 180, H - by); ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.roundRect(96, by, W - 192, bh, 28); ctx.fill();
+      ctx.save(); ctx.translate(W / 2, by); ctx.scale(z, z); ctx.translate(-W / 2, -by); rows(ctx, datos, 140, by + 60, W - 280); ctx.restore();
+      if (rec) { ctx.fillStyle = C.esp; ctx.beginPath(); ctx.roundRect(96, by + bh + 26, W - 192, 84, 42); ctx.fill(); ctx.fillStyle = C.cre; ctx.textAlign = "center"; ctx.font = `500 32px ${SANS}`; ctx.fillText("Confirma tu cita en el enlace del mensaje", W / 2, by + bh + 79); }
       footer(ctx, false);
     }
 
@@ -269,10 +275,11 @@
 
   function texto(tipo, d) {
     const n = String(d.nombre || "").trim().split(" ")[0];
-    if (tipo === "confirmacion") return `Hola ${n} ✨ Tu cita en Orolia está confirmada.\n\n${d.servicio || ""}\n${d.fecha || ""} · ${d.franja || ""}\n${d.lugar || ""}\n\nAbono recibido: ${d.abono || "-"}\nSaldo el día de la cita: ${d.saldo || "-"}\n\nTen listo un lugar cómodo donde puedas recostarte (cama, sofá o silla reclinable), con buena luz y cerca de un tomacorriente; por ahora no llevamos camilla. ¡Te esperamos!`;
-    if (tipo === "pago") return `Hola ${n} ✨ Recibimos tu pago de ${d.valor || ""} (${d.concepto || ""}) por ${d.servicio || "tu servicio"}. ¡Gracias!${d.saldo ? "\nSaldo pendiente: " + d.saldo : ""}\n\nRecuerda: si reprogramas con 12 horas o más, tu abono queda como saldo a favor.`;
-    if (tipo === "cuidados") return `Hola ${n} ✨ Estos son tus cuidados después de ${d.procedimiento || ""}:\n\n` + (CUIDADOS[d.procedimiento] || []).map((t, i) => `${i + 1}. ${t}`).join("\n") + `\n\nTodos nuestros productos tienen registro INVIMA, pero cada persona es diferente: si notas alguna reacción, escríbenos.`;
-    if (tipo === "cumple") return `¡Feliz cumpleaños, ${n}! 🎉✨ Gracias por dejarnos ser parte de tu belleza. Tu regalo: ${d.regalo || DEF.regalo}. Agenda respondiendo este mensaje.`;
+    if (tipo === "confirmacion") return `Hola ${n}. Tu cita en Orolia está confirmada.\n\n${d.servicio || ""}\n${d.fecha || ""} · ${d.franja || ""}\n${d.lugar || ""}\n\nAbono recibido: ${d.abono || "-"}\nSaldo el día de la cita: ${d.saldo || "-"}\n\nTen listo un lugar cómodo donde puedas recostarte (cama, sofá o silla reclinable), con buena luz y cerca de un tomacorriente; por ahora no llevamos camilla. ¡Te esperamos!`;
+    if (tipo === "recordatorio") return `Hola ${n}. Te escribe Diana de Orolia para recordarte tu cita: ${d.fecha || ""}${d.franja ? ", " + d.franja : ""}. ¿Me confirmas, por favor?`;
+    if (tipo === "pago") return `Hola ${n}. Recibimos tu pago de ${d.valor || ""} (${d.concepto || ""}) por ${d.servicio || "tu servicio"}. ¡Gracias!${d.saldo ? "\nSaldo pendiente: " + d.saldo : ""}\n\nRecuerda: si reprogramas con 12 horas o más, tu abono queda como saldo a favor.`;
+    if (tipo === "cuidados") return `Hola ${n}. Estos son tus cuidados después de ${d.procedimiento || ""}:\n\n` + (CUIDADOS[d.procedimiento] || []).map((t, i) => `${i + 1}. ${t}`).join("\n") + `\n\nTodos nuestros productos tienen registro INVIMA, pero cada persona es diferente: si notas alguna reacción, escríbenos.`;
+    if (tipo === "cumple") return `¡Feliz cumpleaños, ${n}! Gracias por dejarnos ser parte de tu belleza. Tu regalo: ${d.regalo || DEF.regalo}. Agenda respondiendo este mensaje.`;
     return "";
   }
 
