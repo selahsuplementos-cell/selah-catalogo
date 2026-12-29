@@ -257,15 +257,19 @@ export default async (req) => {
       d.pagos.push({ ref, tipo: "gift", valor, fecha: now(), estado: "PENDING" });
       await save(); return json({ ok: true, url: link, ref });
     }
-    if (action === "confirmar_pago") {
-      const id = String(b.id || "").trim(); if (!id) return json({ ok: false });
+    // wompi_evento: aviso automático de Wompi (URL de eventos). No se confía en lo que trae: con el id se consulta el pago en Wompi.
+    if (action === "confirmar_pago" || action === "wompi_evento") {
+      const evento = action === "wompi_evento", tx = evento ? b.data && b.data.transaction : null;
+      if (evento && !(b.event === "transaction.updated" && tx && /^OR[OG]-/.test(String(tx.reference || "")))) return json({ ok: true, ignorado: true });
+      const id = String((evento ? tx.id : b.id) || "").trim(); if (!id) return json({ ok: false });
       const t = (await (await fetch(WOMPI_API + encodeURIComponent(id))).json()).data;
-      if (!t) return json({ ok: false });
+      if (!t) return json({ ok: false }, evento ? 503 : 200); // con 503 Wompi vuelve a avisar más tarde
       const { d, save } = await db();
       const p = d.pagos.find((x) => x.ref === t.reference);
       if (!p) return json({ ok: true, estado: t.status, valor: Math.round(t.amount_in_cents / 100), medio: MEDIOS[t.payment_method_type] || t.payment_method_type });
       const valor = Math.round(t.amount_in_cents / 100), medio = "Wompi · " + (MEDIOS[t.payment_method_type] || t.payment_method_type || "");
       const estado = t.status === "APPROVED" && valor >= p.valor ? "APPROVED" : t.status === "APPROVED" ? "ERROR" : t.status;
+      if (evento && p.estado === estado && p.tx === t.id) return json({ ok: true });
       if (p.estado !== estado) p.pagado_el = now(); p.estado = estado; p.tx = t.id; p.medio = medio; p.recibido = valor;
       if (p.tipo === "reserva" && p.reserva_id) {
         const r = d.reservas.find((x) => x.id === p.reserva_id);
@@ -273,7 +277,7 @@ export default async (req) => {
       }
       if (p.tipo === "gift" && estado === "APPROVED") {
         const g = d.giftcards.find((x) => x.ref === p.ref);
-        if (g && !g.code) { g.code = "OR" + crypto.randomBytes(3).toString("hex").toUpperCase(); g.estado = "Activa"; g.medio = medio;
+        if (g && !g.code) { g.code = "OR" + sha(secret() + ":" + g.ref).slice(0, 6).toUpperCase(); g.estado = "Activa"; g.medio = medio;
           const v = new Date(); v.setMonth(v.getMonth() + 6); g.vence = v.toISOString().slice(0, 10); }
       }
       if (p.tipo === "reserva" && estado === "APPROVED") {
