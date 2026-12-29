@@ -260,6 +260,11 @@ export default async (req) => {
     // wompi_evento: aviso automático de Wompi (URL de eventos). No se confía en lo que trae: con el id se consulta el pago en Wompi.
     if (action === "confirmar_pago" || action === "wompi_evento") {
       const evento = action === "wompi_evento", tx = evento ? b.data && b.data.transaction : null;
+      // Pagos de Selah (mismo comercio de Wompi): su Apps Script consulta el pago y actualiza la hoja "Pagos en linea".
+      if (evento && b.event === "transaction.updated" && tx && /^SELAH/.test(String(tx.reference || "")) && /^[\w-]{5,80}$/.test(String(tx.id || ""))) {
+        const r = await fetch(WOMPI_SCRIPT + "?accion=wompi_estado&id=" + encodeURIComponent(tx.id), { redirect: "follow", signal: AbortSignal.timeout(9000) }).then((x) => x.json()).catch(() => null);
+        return json({ ok: !!(r && r.ok), selah: true }, r ? 200 : 503);
+      }
       if (evento && !(b.event === "transaction.updated" && tx && /^OR[OG]-/.test(String(tx.reference || "")))) return json({ ok: true, ignorado: true });
       const id = String((evento ? tx.id : b.id) || "").trim(); if (!id) return json({ ok: false });
       const t = (await (await fetch(WOMPI_API + encodeURIComponent(id))).json()).data;
